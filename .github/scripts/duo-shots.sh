@@ -6,13 +6,15 @@
 #       글자 읽기 도구를 만들고, 빌드한 앱의 상태를 적는다.
 #   duo-shots.sh device <라벨> <기기 이름> <런타임 글자> [inner]
 #       그 시뮬레이터를 켜고 앱을 깔아 실행해 본다. 앱이 살아 있는지, 화면에 무엇이 보이는지,
-#       죽었다면 왜 죽었는지를 적는다. inner 를 붙이면 접는 기기의 안쪽 화면도 켜 본다.
+#       죽었다면 왜 죽었는지를 적는다. inner 를 붙이면 접는 기기의 두 화면(바깥·안쪽)을 다 찍는다.
 #   duo-shots.sh signed <라벨> <기기 이름> <런타임 글자>
 #       앞에서 앱이 죽었는데 까닭이 화면 방식(UIScene)이 아닐 때만: 서명을 붙여 다시 해 본다.
+#   duo-shots.sh foldinfo
+#       접기·펼치기를 명령으로 할 수 있는지 — simctl 명령 목록, 도구 안의 낱말, 기기 종류 설정을 적는다.
 #   duo-shots.sh explore
-#       시뮬레이터 앱의 메뉴와 기기 설정에서 접기·펼치기 방법을 찾아보고, 찾으면 눌러 본다.
-#   duo-shots.sh verdict <라벨>
-#       그 라벨의 기기에서 앱이 떠 있었으면 성공, 아니면 실패로 끝낸다.
+#       시뮬레이터 앱을 띄워 메뉴와 창의 단추에서 접기·펼치기를 찾아보고, 찾으면 눌러 본다.
+#   duo-shots.sh verdict <라벨>…
+#       그 라벨의 기기 모두에서 앱이 떠 있었으면 성공, 하나라도 아니면 실패로 끝낸다.
 #   duo-shots.sh lognote <제목> <기록 파일>
 #       실패한 단계(prebuild·빌드)의 기록에서 오류 줄과 끝부분을 주석으로 남긴다.
 #
@@ -149,6 +151,7 @@ cmd_prepare() {
 실행 파일 $exe — $(file -b "$APP_PATH/$exe" 2>&1 | cut -c1-140)
 버전 $("$PB" -c "Print CFBundleShortVersionString" "$plist" 2>&1) / 가장 낮은 iOS $("$PB" -c "Print MinimumOSVersion" "$plist" 2>&1) / SDK $("$PB" -c "Print DTSDKName" "$plist" 2>&1) / Xcode $("$PB" -c "Print DTXcode" "$plist" 2>&1)
 패키지 expo $(ver expo) / expo-modules-core $(ver expo-modules-core) / expo-build-properties $(ver expo-build-properties) / expo-router $(ver expo-router) / react-native $(ver react-native)
+아이콘 메뉴 보정(patches/) — 들어간 곳 $(cat node_modules/expo-quick-actions/ios/AppDelegate.swift node_modules/expo-quick-actions/ios/ExpoQuickActionsModule.swift 2>/dev/null | grep -c 'hasQuickActionListener') 곳 (4 곳이어야 한다)
 새 화면 방식(UIScene) 설정 — Info.plist 의 UIApplicationSceneManifest: $("$PB" -c "Print UIApplicationSceneManifest" "$plist" 2>&1 | flat | cut -c1-360)
 새 화면 방식(UIScene) 코드 — AppDelegate 에 ExpoReactNativeFactoryProvider $(grep -c 'ExpoReactNativeFactoryProvider' "$delegate" 2>/dev/null) 곳 / 예전 방식 창 만들기 $(grep -c 'UIWindow(frame' "$delegate" 2>/dev/null) 곳
 화면 방향 $("$PB" -c "Print UISupportedInterfaceOrientations" "$plist" 2>&1 | flat)
@@ -162,6 +165,11 @@ cmd_device() {
   local label="$1" name="$2" runtime="$3" mode="${4:-}" app="${5:-$APP_PATH}"
   local udid
   udid=$(pick "$name" "$runtime")
+  if [ -z "$udid" ]; then
+    # 그 iOS 판에 그 기기가 없으면 이름만으로 고른다 (5회차: iOS 27.1 에는 듀오만 있어서 비교 기기를 못 찾았다)
+    udid=$(pick "$name" "")
+    if [ -n "$udid" ]; then runtime="$runtime 에는 없어서 다른 iOS 판"; fi
+  fi
   if [ -z "$udid" ]; then
     note warning "$label 기기 없음" "'$name' ($runtime) 시뮬레이터를 찾지 못했어요."
     echo "$label 기기없음" >> "$STATUS"
@@ -249,31 +257,12 @@ cmd_device() {
   death_lines=$(LC_ALL=C grep -a -i -E 'exit|terminat|crash|abort|signal|denied|fatal|exception|not allowed|assert' "shots/$label-log.txt" | tail -10 | LC_ALL=C cut -c1-230)
   note notice "$label 로그" "화면 방식(scene)을 말하는 줄$NL$scene_lines${NL}죽음·오류와 관련된 줄$NL$death_lines${NL}앱이 찍은 글자의 끝$NL$(tail -c 500 "shots/$label-stderr.txt" 2>/dev/null)"
 
-  # 4) 접는 기기: 안쪽 화면을 켜 본다 — 4회차에서 안쪽 화면 사진이 전부 까맸다
+  # 4) 접는 기기: 화면(디스플레이) 목록과 상태만 적어 둔다.
+  #    5회차에서 화면 전원(screenConfig power)을 켜고 꺼 봤지만 안쪽 화면은 계속 까맸고, 그 뒤로는
+  #    바깥 화면 사진까지 까매졌다. 그래서 여기서는 건드리지 않는다 — 접기·펼치기는 explore 에서 찾는다.
   if [ "$mode" = "inner" ]; then
-    local I=""
-    xcrun simctl io "$udid" screenConfig > shots/screenconfig-help.txt 2>&1
-    out=$(limit 60 xcrun simctl io "$udid" screenConfig --display=3 power on 2>&1)
-    rc=$?
-    I="${I}안쪽 화면 켜기 exit $rc $(printf '%s' "$out" | tail -2 | flat | cut -c1-200)$NL"
-    sleep 8
-    snap "$udid" "shots/$label-3-inner-on" 1 3
-    I="${I}$(read_shots)$NL"
-    out=$(limit 60 xcrun simctl io "$udid" screenConfig --display=1 power off 2>&1)
-    rc=$?
-    I="${I}바깥 화면 끄기 exit $rc $(printf '%s' "$out" | tail -2 | flat | cut -c1-200)$NL"
-    sleep 8
-    snap "$udid" "shots/$label-4-outer-off" 1 3
-    I="${I}$(read_shots)$NL"
-    # 화면 상태를 바꾼 채로 앱을 다시 켜 본다
-    xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
-    launch "$udid"
-    sleep 20
-    snap "$udid" "shots/$label-5-inner-relaunch" 1 3
-    I="${I}[화면을 바꾼 채 앱을 다시 켬] 앱이 살아 있나 $(alive "$udid")$NL$(read_shots)$NL"
-    limit 60 xcrun simctl io "$udid" screenConfig --display=1 power on >/dev/null 2>&1
-    I="${I}screenConfig 도움말 $(flat < shots/screenconfig-help.txt | cut -c1-500)"
-    note notice "$label 안쪽 화면 시험" "$I"
+    limit 60 xcrun simctl io "$udid" enumerate > "shots/$label-io.txt" 2>&1
+    note notice "$label 화면 목록" "$(LC_ALL=C grep -a -i -E 'screen|display|power|class|port|size|scale|state' "shots/$label-io.txt" | head -70 | LC_ALL=C cut -c1-150)"
   fi
   return 0
 }
@@ -312,18 +301,42 @@ click_menu() {
   fi
 }
 
-cmd_explore() {
-  local udid
+# fold_words 제목 파일 — 도구 안에 접힘과 관련된 낱말이 있나 (명령 이름·메뉴 이름의 단서)
+fold_words() {
+  local found
+  if [ ! -f "$2" ]; then
+    note notice "$1" "파일 없음 — $2"
+    return
+  fi
+  found=$(limit 180 strings -a "$2" 2>/dev/null | LC_ALL=C grep -a -i -E 'fold|hinge|posture|clamshell' | LC_ALL=C grep -a -v -i -E 'folder|scaffold|manifold|twofold|threefold' | LC_ALL=C sort -u | head -60 | LC_ALL=C cut -c1-110)
+  note notice "$1" "$2$NL${found:-(그런 낱말이 없음)}"
+}
+
+# 접기·펼치기를 명령으로 할 수 있는지 — 사진은 찍지 않고 적어 두기만 한다
+cmd_foldinfo() {
+  local udid dev simapp bundle f
   udid=$(pick "iPhone Duo" "iOS-27-2")
   if [ -z "$udid" ]; then udid=$(pick "iPhone Duo" ""); fi
-  if [ -z "$udid" ]; then
-    echo "듀오 시뮬레이터가 없어요."
-    return 0
-  fi
-  if ! xcrun simctl list devices 2>/dev/null | grep "$udid" | grep -q Booted; then boot "$udid"; fi
+  dev=$(xcode-select -p 2>/dev/null)
+  simapp="$dev/Applications/Simulator.app"
 
-  # 1) 기기 종류의 설정에 접힘·화면 이야기가 있나
-  local bundle f
+  # 1) simctl 에 어떤 명령이 있나
+  xcrun simctl help > shots/simctl-help.txt 2>&1
+  note notice "simctl 명령 목록" "$(LC_ALL=C awk '/^[[:space:]]+[a-z_]+[[:space:]]/ {print $1}' shots/simctl-help.txt | flat | cut -c1-1500)"
+  if [ -n "$udid" ]; then
+    xcrun simctl io "$udid" > shots/simctl-io-help.txt 2>&1
+    note notice "simctl io 도움말" "$(LC_ALL=C grep -a -v -E '^[[:space:]]*$' shots/simctl-io-help.txt | LC_ALL=C cut -c1-200 | head -70)"
+    xcrun simctl ui "$udid" > shots/ui-help.txt 2>&1
+    note notice "simctl ui 선택지" "$(LC_ALL=C grep -a -E '^    [a-z_]+' shots/ui-help.txt | flat | cut -c1-900)"
+  fi
+
+  # 2) 도구 안의 낱말
+  fold_words "접힘 낱말 simctl" "$(xcrun -f simctl 2>/dev/null)"
+  fold_words "접힘 낱말 시뮬레이터 앱" "$simapp/Contents/MacOS/Simulator"
+  fold_words "접힘 낱말 CoreSimulator" "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/CoreSimulator"
+  fold_words "접힘 낱말 SimulatorKit" "$dev/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit"
+
+  # 3) 기기 종류의 설정에 접힘·화면 이야기가 있나
   bundle=$(xcrun simctl list devicetypes -j 2>/dev/null | node "$HERE/sim-tools.mjs" typepath "iPhone Duo" 2>/dev/null)
   {
     echo "묶음 $bundle"
@@ -335,12 +348,41 @@ cmd_explore() {
     done
   } > shots/devicetype.txt 2>&1
   note notice "듀오 기기 종류 설정" "$(head -3 shots/devicetype.txt | cut -c1-400)$NL$(LC_ALL=C grep -a -i -E 'fold|hinge|posture|angle|display|screen|chrome|flex' shots/devicetype.txt | head -45 | LC_ALL=C cut -c1-150)"
-  xcrun simctl ui "$udid" > shots/ui-help.txt 2>&1
-  note notice "simctl ui 선택지" "$(LC_ALL=C grep -a -E '^    [a-z_]+' shots/ui-help.txt | flat | cut -c1-900)"
+  return 0
+}
 
-  # 2) 시뮬레이터 앱을 띄워 메뉴 이름을 읽는다
-  open -a Simulator --args -CurrentDeviceUDID "$udid" >/dev/null 2>&1
-  sleep 40
+cmd_explore() {
+  local udid out rc
+  udid=$(pick "iPhone Duo" "iOS-27-2")
+  if [ -z "$udid" ]; then udid=$(pick "iPhone Duo" ""); fi
+  if [ -z "$udid" ]; then
+    echo "듀오 시뮬레이터가 없어요."
+    return 0
+  fi
+  if ! xcrun simctl list devices 2>/dev/null | grep "$udid" | grep -q Booted; then boot "$udid"; fi
+
+  # 1) 시뮬레이터 앱을 띄운다. 5회차에서는 뜨지 않았는데 오류를 버려서 까닭을 몰랐다 —
+  #    이번에는 지금 쓰는 Xcode 안의 경로로 열고, 떴는지까지 적는다.
+  local dev simapp opened=""
+  dev=$(xcode-select -p 2>/dev/null)
+  simapp="$dev/Applications/Simulator.app"
+  if [ -d "$simapp" ]; then opened="앱 경로 $simapp (있음)$NL"; else opened="앱 경로 $simapp (없음)$NL"; fi
+  out=$(open -a "$simapp" --args -CurrentDeviceUDID "$udid" 2>&1)
+  rc=$?
+  opened="${opened}열기 exit $rc $(printf '%s' "$out" | flat | cut -c1-300)$NL"
+  sleep 25
+  if ! pgrep -f 'Simulator.app/Contents/MacOS/Simulator' >/dev/null 2>&1; then
+    out=$(open "$simapp" 2>&1)
+    rc=$?
+    opened="${opened}다시 열기 exit $rc $(printf '%s' "$out" | flat | cut -c1-300)$NL"
+    sleep 25
+  fi
+  opened="${opened}떠 있는 시뮬레이터 앱 $(pgrep -lf 'Simulator.app/Contents/MacOS/Simulator' 2>&1 | flat | cut -c1-300)$NL"
+  limit 30 osascript -e 'tell application "Simulator" to activate' >/dev/null 2>&1
+  sleep 5
+  opened="${opened}화면에 보이는 앱 $(limit 30 osascript -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | flat | cut -c1-400)$NL"
+
+  # 2) 메뉴 이름을 읽는다
   limit 120 osascript > shots/simulator-menus.tsv 2> shots/simulator-menus-error.txt <<'APPLESCRIPT'
 tell application "System Events"
   tell process "Simulator"
@@ -368,12 +410,61 @@ tell application "System Events"
 end tell
 APPLESCRIPT
   local menus
-  menus=$(awk -F'\t' 'NF>=2 { v = $2; if (NF > 2) v = $2 " > " $3; if (!($1 in a)) { n++; order[n] = $1 }; a[$1] = a[$1] " / " v } END { for (k = 1; k <= n; k++) print order[k] " —" a[order[k]] }' shots/simulator-menus.tsv | LC_ALL=C cut -c1-1100)
-  note notice "시뮬레이터 앱 메뉴" "$menus$NL$(head -c 400 shots/simulator-menus-error.txt)"
+  menus=$(awk -F'\t' 'NF>=2 { v = $2; if (NF > 2) v = $2 " > " $3; if (!($1 in a)) { n++; order[n] = $1 }; a[$1] = a[$1] " / " v } END { for (k = 1; k <= n; k++) print order[k] " —" a[order[k]] }' shots/simulator-menus.tsv | LC_ALL=C cut -c1-2600)
+  note notice "시뮬레이터 앱 메뉴" "$opened$menus$NL$(head -c 400 shots/simulator-menus-error.txt)"
+
+  # 3) 창에 달린 단추를 읽는다 (창 > 그 안의 것 > 또 그 안의 것, 두 겹까지)
+  limit 120 osascript > shots/simulator-window.txt 2> shots/simulator-window-error.txt <<'APPLESCRIPT'
+tell application "System Events"
+  tell process "Simulator"
+    set out to ""
+    repeat with w in windows
+      try
+        set out to out & "창: " & (name of w as text) & linefeed
+      end try
+      try
+        repeat with e in (UI elements of w)
+          set d to ""
+          try
+            set d to d & (role of e as text)
+          end try
+          try
+            set d to d & " / " & (description of e as text)
+          end try
+          try
+            set d to d & " / " & (title of e as text)
+          end try
+          set out to out & "  " & d & linefeed
+          try
+            repeat with b in (UI elements of e)
+              set d2 to ""
+              try
+                set d2 to d2 & (role of b as text)
+              end try
+              try
+                set d2 to d2 & " / " & (description of b as text)
+              end try
+              try
+                set d2 to d2 & " / " & (title of b as text)
+              end try
+              try
+                set d2 to d2 & " / " & (help of b as text)
+              end try
+              set out to out & "    " & d2 & linefeed
+            end repeat
+          end try
+        end repeat
+      end try
+    end repeat
+    return out
+  end tell
+end tell
+APPLESCRIPT
+  note notice "시뮬레이터 창의 단추" "$(head -c 2800 shots/simulator-window.txt)$NL$(head -c 400 shots/simulator-window-error.txt)"
   defaults read com.apple.iphonesimulator > shots/simulator-defaults.txt 2>&1
   note notice "시뮬레이터 앱 설정" "$(LC_ALL=C grep -a -v -E '^[[:space:]]*$' shots/simulator-defaults.txt | head -60 | LC_ALL=C cut -c1-160)"
 
-  # 3) 접기·펼치기로 보이는 메뉴가 있으면 눌러 보고, 두 화면이 어떻게 바뀌는지 본다
+  # 4) 접기·펼치기로 보이는 메뉴·단추가 있으면 눌러 보고, 두 화면이 어떻게 바뀌는지 본다
   local T="" m i s n=0
   xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
   launch "$udid"
@@ -388,10 +479,45 @@ APPLESCRIPT
     snap "$udid" "shots/explore-$n" 1 3
     T="${T}$(read_shots)$NL"
   done 3< <(node "$HERE/sim-tools.mjs" menu-candidates shots/simulator-menus.tsv 2>/dev/null)
-  if [ "$n" = "0" ]; then T="${T}접기·펼치기로 보이는 메뉴를 찾지 못했어요.$NL"; fi
+  if LC_ALL=C grep -a -i -q -E 'fold|hinge|posture' shots/simulator-window.txt 2>/dev/null; then
+    n=$((n + 1))
+    limit 60 osascript > shots/explore-click.txt 2>&1 <<'APPLESCRIPT'
+tell application "System Events"
+  tell process "Simulator"
+    repeat with w in windows
+      repeat with e in (UI elements of w)
+        repeat with b in (UI elements of e)
+          set t to ""
+          try
+            set t to t & (description of b as text)
+          end try
+          try
+            set t to t & " " & (title of b as text)
+          end try
+          try
+            set t to t & " " & (help of b as text)
+          end try
+          if t contains "fold" or t contains "hinge" or t contains "posture" then
+            click b
+            return "눌렀음: " & t
+          end if
+        end repeat
+      end repeat
+    end repeat
+    return "누를 단추를 못 찾음"
+  end tell
+end tell
+APPLESCRIPT
+    out=$(cat shots/explore-click.txt 2>/dev/null)
+    T="${T}[창의 단추] $(printf '%s' "$out" | flat | cut -c1-200)$NL"
+    sleep 8
+    snap "$udid" "shots/explore-$n" 1 3
+    T="${T}$(read_shots)$NL"
+  fi
+  if [ "$n" = "0" ]; then T="${T}접기·펼치기로 보이는 메뉴나 단추를 찾지 못했어요.$NL"; fi
   note notice "접기·펼치기 눌러 보기" "$T"
 
-  # 맥 화면 전체 — 시뮬레이터 창에 접기·펼치기 단추가 있는지 보려고
+  # 맥 화면 전체 — 시뮬레이터 창이 어떻게 생겼는지 보려고
   limit 60 screencapture -x shots/host-screen.png >/dev/null 2>&1
   if [ -s shots/host-screen.png ] && [ -x "$OCR" ]; then
     note notice "맥 화면에 보이는 글자" "$(limit 180 "$OCR" shots/host-screen.png 2>&1 | LC_ALL=en_US.UTF-8 cut -c1-1200)"
@@ -400,16 +526,20 @@ APPLESCRIPT
   return 0
 }
 
+# cmd_verdict 라벨… — 그 기기들 모두에서 앱이 떠 있었나
 cmd_verdict() {
-  local label="${1:-duo}"
+  local label bad=0
   echo "== 기기별 결과 =="
   cat "$STATUS" 2>/dev/null
-  if grep -E "^$label" "$STATUS" 2>/dev/null | grep -q "처음=예 홈=예"; then
-    echo "$label: 앱이 떠 있었어요. 사진에 무엇이 찍혔는지는 주석의 '결과'를 보세요."
-    return 0
-  fi
-  note error "$label 에서 앱이 뜨지 않음" "$(cat "$STATUS" 2>/dev/null)"
-  return 1
+  for label in "$@"; do
+    if grep -E "^$label " "$STATUS" 2>/dev/null | grep -q "처음=예 홈=예"; then
+      echo "$label: 앱이 떠 있었어요. 사진에 무엇이 찍혔는지는 주석의 '결과'를 보세요."
+    else
+      note error "$label 에서 앱이 뜨지 않음" "$(cat "$STATUS" 2>/dev/null)"
+      bad=1
+    fi
+  done
+  return $bad
 }
 
 cmd_lognote() {
@@ -422,11 +552,12 @@ case "${1:-}" in
   prepare) cmd_prepare ;;
   device) shift; cmd_device "$@" ;;
   signed) shift; cmd_signed "$@" ;;
+  foldinfo) cmd_foldinfo ;;
   explore) cmd_explore ;;
   verdict) shift; cmd_verdict "$@" ;;
   lognote) shift; cmd_lognote "$@" ;;
   *)
-    echo "쓰는 법: duo-shots.sh prepare | device <라벨> <기기> <런타임> [inner] | signed <라벨> <기기> <런타임> | explore | verdict <라벨> | lognote <제목> <파일>"
+    echo "쓰는 법: duo-shots.sh prepare | device <라벨> <기기> <런타임> [inner] | signed <라벨> <기기> <런타임> | foldinfo | explore | verdict <라벨>… | lognote <제목> <파일>"
     exit 2
     ;;
 esac

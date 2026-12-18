@@ -8,12 +8,13 @@
 #   우리 Cloudflare 서버만 부른다) 이 저장소는 공개라 기록도 공개된다. 여기에 키를 넣지 말 것.
 # - 스토어에 올리는 앱과는 관계없다. 정식 빌드는 지금처럼 EAS 로 한다.
 #
-# 5회차: 4회차 사진에는 앱이 아니라 기기 홈 화면만 찍혔다(설치·실행은 오류 없이 끝났는데도).
-#   Xcode 27(iOS 27 SDK)로 빌드한 앱은 새 화면 방식(UIScene life cycle)을 쓰지 않으면 켜질 때 멈춘다고
-#   엑스포 코드에 적혀 있다. 그래서 두 가지를 나란히 돌려 본다.
-#     now   = 저장소에 있는 그대로 — 왜 꺼지는지 증거를 잡는다
-#     scene = 엑스포를 57.0.34 로 올리고 expo-build-properties 의 ios.enableSceneSupport 를 켠 것
-#             (이 실행 안에서만 바꾼다. 저장소의 package.json·app.json 은 그대로다)
+# 5회차에서 까닭이 확정됐다: Xcode 27(iOS 27 SDK)로 빌드한 앱은 새 화면 방식(UIScene life cycle)을
+#   쓰지 않으면 켜자마자 꺼진다. 엑스포 57.0.34 + expo-build-properties 의 ios.enableSceneSupport 로
+#   고친 것은 듀오에서 켜졌다. 그 고침은 이제 저장소(package.json · app.json)에 들어 있다.
+#
+# 6회차: 저장소 그대로 한 갈래만 돌린다.
+#   - 일반 아이폰(iPhone 18 Pro)에서도 켜지는지 같이 본다 (5회차에서는 iOS 판을 잘못 골라 못 봤다)
+#   - 펼친 안쪽 화면을 찍는 방법을 찾는다 (5회차에서는 시뮬레이터 앱이 뜨지 않았고, 안쪽 화면 사진이 까맸다)
 
 name: 아이폰 듀오 스크린샷
 
@@ -38,13 +39,9 @@ env:
 
 jobs:
   screenshots:
-    name: 듀오 (${{ matrix.variant }})
+    name: 듀오 스크린샷
     runs-on: xcode-27
     timeout-minutes: 110
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [now, scene]
     steps:
       - uses: actions/checkout@v4
 
@@ -62,30 +59,11 @@ jobs:
             xcrun simctl list devicetypes | grep -i duo || echo "(없음)"
             echo "== 쓸 수 있는 기기 =="
             xcrun simctl list devices available
-            echo "== simctl 명령 목록 =="
-            xcrun simctl help 2>&1 | head -80
           } | tee shots/simulator-info.txt
 
+      # 설치가 끝나면 patches/ 의 보정이 자동으로 들어간다 (package.json 의 postinstall)
       - name: 패키지 설치
         run: npm ci
-
-      - name: (scene) 엑스포를 올리고 새 화면 방식 켜기 — 이 실행 안에서만
-        if: matrix.variant == 'scene'
-        env:
-          CI: "1"
-        run: |
-          npm install --no-audit --no-fund --save-exact expo@57.0.34 \
-            || npm install --no-audit --no-fund --save-exact --legacy-peer-deps expo@57.0.34
-          npx expo install --fix || echo "::warning title=expo install --fix 실패::expo 만 올린 채로 계속해요."
-          node -e '
-            const fs = require("fs");
-            const json = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            const plugin = json.expo.plugins.find((p) => Array.isArray(p) && p[0] === "expo-build-properties");
-            plugin[1].ios = { ...(plugin[1].ios || {}), enableSceneSupport: true };
-            fs.writeFileSync("app.json", JSON.stringify(json, null, 2) + "\n");
-            console.log("expo-build-properties:", JSON.stringify(plugin[1].ios));
-          '
-          git --no-pager diff --stat -- package.json app.json | tail -4
 
       - name: iOS 프로젝트 만들기 (prebuild)
         env:
@@ -126,25 +104,23 @@ jobs:
       - name: 준비 (글자 읽기 도구 · 빌드한 앱 상태)
         run: bash .github/scripts/duo-shots.sh prepare
 
-      - name: 일반 아이폰에서 켜 보기 (비교)
-        run: bash .github/scripts/duo-shots.sh device "${{ matrix.variant }}-ctrl" "iPhone 18 Pro" "iOS-27-1"
+      - name: 일반 아이폰에서 켜 보기
+        run: bash .github/scripts/duo-shots.sh device "iphone" "iPhone 18 Pro" "iOS-27-2"
 
       - name: 듀오에서 켜 보기
-        run: bash .github/scripts/duo-shots.sh device "${{ matrix.variant }}-duo" "iPhone Duo" "iOS-27-2" inner
+        run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
 
-      - name: (now) 까닭이 화면 방식이 아니면 서명을 붙여 다시
-        if: matrix.variant == 'now'
-        run: bash .github/scripts/duo-shots.sh signed "now-signed" "iPhone Duo" "iOS-27-2"
+      - name: 접기·펼치기 단서 찾기 (명령·낱말·기기 설정)
+        run: bash .github/scripts/duo-shots.sh foldinfo
 
-      - name: (scene) 접기·펼치기 방법 찾기
-        if: matrix.variant == 'scene'
+      - name: 접기·펼치기 눌러 보기 (시뮬레이터 앱의 메뉴·단추)
         run: bash .github/scripts/duo-shots.sh explore
 
       - name: 사진 크기 정리
         if: always()
         run: |
           {
-            echo "### 아이폰 듀오 스크린샷 (${{ matrix.variant }})"
+            echo "### 아이폰 듀오 스크린샷"
             echo ""
             echo "| 파일 | 가로 | 세로 |"
             echo "|---|---|---|"
@@ -155,17 +131,16 @@ jobs:
               echo "| $(basename "$f") | $w | $h |"
             done
             echo ""
-            echo "스토어가 요구하는 크기(기록): 바깥 1398×2034, 안쪽 1878×2670"
+            echo "애플이 받는 듀오 사진 크기: 바깥 1398×2034, 안쪽 2007×2853 (App Store Connect 도움말의 Screenshot specifications, 2026-12-18 확인)"
           } | tee -a "$GITHUB_STEP_SUMMARY" shots/sizes.md
 
       - name: 결과 올리기
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: duo-screenshots-${{ matrix.variant }}
+          name: duo-screenshots
           path: shots/
           if-no-files-found: warn
 
-      - name: (scene) 판정 — 듀오에서 앱이 떠 있었나
-        if: matrix.variant == 'scene'
-        run: bash .github/scripts/duo-shots.sh verdict "scene-duo"
+      - name: 판정 — 두 기기 모두에서 앱이 떠 있었나
+        run: bash .github/scripts/duo-shots.sh verdict "iphone" "duo"

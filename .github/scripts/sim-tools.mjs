@@ -83,9 +83,14 @@ function menuCandidates(file) {
     .map((line) => line.split('\t'))
     .filter((r) => r.length >= 2 && r[1]);
   const isParent = (r) => r.length === 2 && rows.some((o) => o.length === 3 && o[0] === r[0] && o[1] === r[1]);
-  const want = /fold|posture|hinge|flex|tent|flat/i;
+  // 기기와 관련된 메뉴(Device · I/O · Features)에서는 넓게, 그 밖의 메뉴에서는 접힘을 바로 말하는 낱말만 본다
+  const deviceMenu = /^(device|i\/o|features|hardware)$/i;
+  const wide = /fold|posture|hinge|flex|tent|flat|inner|outer|cover|half/i;
+  const narrow = /fold|posture|hinge|inner display|outer display|cover display/i;
+  const notThis = /folder/i; // "New Folder" 같은 것은 접기가 아니다
   return rows
-    .filter((r) => !isParent(r) && want.test(r.slice(1).join(' ')))
+    .filter((r) => !isParent(r) && !notThis.test(r.slice(1).join(' ')))
+    .filter((r) => (deviceMenu.test(r[0]) ? wide : narrow).test(r.slice(1).join(' ')))
     .slice(0, 6)
     .map((r) => r.join('\t'))
     .join('\n');
