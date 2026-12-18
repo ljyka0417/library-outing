@@ -31,8 +31,8 @@
       "config": { "usesNonExemptEncryption": false },
       "infoPlist": {
         "//": "canOpenURL 로 지도앱 설치 여부를 확인하려면 iOS 는 반드시 화이트리스트 등록이 필요하다.",
-        "//UISupportedInterfaceOrientations": "아이폰은 세로만 (orientation 이 default 라 그대로 두면 아이폰도 돈다).",
-        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+        "//UISupportedInterfaceOrientations": "아이폰도 모든 방향을 허락하고, 작은 화면이면 app/_layout.tsx 가 세로로 잠근다 (접는 아이폰 듀오의 펼친 화면은 가로가 기본이라 돌아야 한다).",
+        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
         "LSApplicationQueriesSchemes": [
           "nmap",
           "kakaomap"
