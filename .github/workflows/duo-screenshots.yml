@@ -6,15 +6,22 @@
 #
 # - 키·인증서를 쓰지 않는다. (시뮬레이터 빌드는 서명이 필요 없고, 앱은 키 없이
 #   우리 Cloudflare 서버만 부른다) 이 저장소는 공개라 기록도 공개된다. 여기에 키를 넣지 말 것.
+#   하나만 예외: 찍은 사진을 저장소의 duo-shots-out 가지에 올릴 때, GitHub 가 이 실행에만 내주는
+#   임시 표(github.token)를 쓴다. 우리가 만든 키가 아니고 실행이 끝나면 없어진다.
 # - 스토어에 올리는 앱과는 관계없다. 정식 빌드는 지금처럼 EAS 로 한다.
 #
 # 5회차에서 까닭이 확정됐다: Xcode 27(iOS 27 SDK)로 빌드한 앱은 새 화면 방식(UIScene life cycle)을
 #   쓰지 않으면 켜자마자 꺼진다. 엑스포 57.0.34 + expo-build-properties 의 ios.enableSceneSupport 로
 #   고친 것은 듀오에서 켜졌다. 그 고침은 이제 저장소(package.json · app.json)에 들어 있다.
 #
-# 6회차: 저장소 그대로 한 갈래만 돌린다.
-#   - 일반 아이폰(iPhone 18 Pro)에서도 켜지는지 같이 본다 (5회차에서는 iOS 판을 잘못 골라 못 봤다)
-#   - 펼친 안쪽 화면을 찍는 방법을 찾는다 (5회차에서는 시뮬레이터 앱이 뜨지 않았고, 안쪽 화면 사진이 까맸다)
+# 6회차: 저장소 그대로 한 갈래만 돌려, 일반 아이폰과 듀오에서 켜지는지 봤다.
+#
+# 7회차: 스토어에 올릴 사진을 찍는다 — 바깥 화면(1398×2034)과 펼친 안쪽 화면(2007×2853 또는 2853×2007).
+#   - 펼치기: simctl 에는 명령이 없어서, 경첩 각도 신호를 직접 보내는 도구를 만들어 쓴다 (hinge-sim.m · hinge-host.m).
+#     접힌 채로는 안쪽 화면이 꺼져 있어 사진이 까맣다 — 5회차에서 본 것이 그것이다.
+#   - 화면 옮기기: 시뮬레이터에는 손가락이 없어서, "켜지면 이 화면으로" 쪽지를 읽는 촬영용 길잡이를
+#     여기서만 앱 소스에 끼워 넣는다 (shot-hook.mjs). 스토어에 올리는 앱에는 들어가지 않는다.
+#   - 찍은 사진은 Artifacts 말고도 저장소의 duo-shots-out 가지에 올린다 (로그인 없이 바로 볼 수 있게).
 
 name: 아이폰 듀오 스크린샷
 
@@ -28,7 +35,8 @@ on:
       - .github/scripts/**
 
 permissions:
-  contents: read
+  # 찍은 사진을 duo-shots-out 가지에 올리려면 쓰기가 필요하다
+  contents: write
 
 concurrency:
   group: duo-screenshots-${{ github.ref }}
@@ -75,6 +83,13 @@ jobs:
             exit 1
           }
 
+      # 여기서만 넣는다. 저장소의 앱 코드와 스토어에 올리는 앱에는 없다.
+      # (prebuild 뒤에 넣는다 — 앱의 화면 코드는 다음 단계인 빌드에서 묶인다)
+      - name: 촬영용 길잡이 끼우기
+        run: |
+          node .github/scripts/shot-hook.mjs
+          git diff --stat -- app/_layout.tsx
+
       - name: 시뮬레이터용 앱 빌드 (Release)
         run: |
           WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
@@ -104,17 +119,15 @@ jobs:
       - name: 준비 (글자 읽기 도구 · 빌드한 앱 상태)
         run: bash .github/scripts/duo-shots.sh prepare
 
-      - name: 일반 아이폰에서 켜 보기
-        run: bash .github/scripts/duo-shots.sh device "iphone" "iPhone 18 Pro" "iOS-27-2"
+      - name: 접기·펼치기 도구 만들기
+        run: bash .github/scripts/duo-shots.sh tools
 
       - name: 듀오에서 켜 보기
         run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
 
-      - name: 접기·펼치기 단서 찾기 (명령·낱말·기기 설정)
-        run: bash .github/scripts/duo-shots.sh foldinfo
-
-      - name: 접기·펼치기 눌러 보기 (시뮬레이터 앱의 메뉴·단추)
-        run: bash .github/scripts/duo-shots.sh explore
+      # 앞의 iOS 판에서 펼치기가 안 되면 다음 판으로 넘어간다
+      - name: 스토어 사진 찍기 (바깥 화면 · 펼친 안쪽 화면)
+        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
 
       - name: 사진 크기 정리
         if: always()
@@ -131,7 +144,9 @@ jobs:
               echo "| $(basename "$f") | $w | $h |"
             done
             echo ""
-            echo "애플이 받는 듀오 사진 크기: 바깥 1398×2034, 안쪽 2007×2853 (App Store Connect 도움말의 Screenshot specifications, 2026-12-18 확인)"
+            echo "애플이 받는 듀오 사진 크기: 바깥 1398×2034 (가로로는 2034×1398), 안쪽 2007×2853 (가로로는 2853×2007) — App Store Connect 도움말의 Screenshot specifications, 2026-12-18 확인"
+            echo ""
+            echo "스토어에 올릴 사진은 이름이 store- 로 시작한다: store-outer-(바깥) · store-inner-(안쪽) · store-inner-turned-(안쪽, 기기를 돌려서)"
           } | tee -a "$GITHUB_STEP_SUMMARY" shots/sizes.md
 
       - name: 결과 올리기
@@ -142,5 +157,38 @@ jobs:
           path: shots/
           if-no-files-found: warn
 
-      - name: 판정 — 두 기기 모두에서 앱이 떠 있었나
-        run: bash .github/scripts/duo-shots.sh verdict "iphone" "duo"
+      # 로그인 없이 볼 수 있게, 사진과 적어 둔 글만 따로 가지에 올린다 (그 가지는 매번 새로 덮어쓴다)
+      - name: 사진을 duo-shots-out 가지에 올리기
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OUT="$RUNNER_TEMP/shots-out"
+          rm -rf "$OUT"
+          mkdir -p "$OUT"
+          cp shots/store-*.png shots/duo-[0-9]*.png shots/duo-hub-*.png "$OUT/" 2>/dev/null || true
+          cp shots/notes.txt shots/sizes.md shots/status.txt shots/ocr.txt shots/hub-ui.txt "$OUT/" 2>/dev/null || true
+          cd "$OUT"
+          if [ -z "$(ls 2>/dev/null)" ]; then
+            echo "올릴 것이 없어요."
+            exit 0
+          fi
+          git init -q
+          git checkout -q -b duo-shots-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in *.png *.txt *.md; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          git commit -q -m "듀오 스크린샷 — 실행 ${GITHUB_RUN_NUMBER} (${GITHUB_SHA})"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" duo-shots-out
+          echo "올렸어요: https://github.com/${GITHUB_REPOSITORY}/tree/duo-shots-out"
+          ls -l
+
+      - name: 판정 — 듀오에서 앱이 떠 있었나
+        run: bash .github/scripts/duo-shots.sh verdict "duo"
+
+      - name: 판정 — 바깥·안쪽 사진이 다 찍혔나
+        if: always()
+        run: bash .github/scripts/duo-shots.sh shotverdict

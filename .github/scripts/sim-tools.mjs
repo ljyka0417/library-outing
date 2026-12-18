@@ -12,6 +12,9 @@
  *
  *   node sim-tools.mjs menu-candidates <메뉴.tsv>
  *       시뮬레이터 앱의 메뉴 목록(메뉴<탭>항목[<탭>아래 항목])에서 접기·펼치기로 보이는 항목만 찍는다.
+ *
+ *   node sim-tools.mjs displays <화면정보.json>
+ *       xcrun devicectl device info displays 가 쓴 JSON 에서 화면(디스플레이)마다 한 토막씩 추려 한 줄로 찍는다.
  */
 import { readFileSync } from 'node:fs';
 
@@ -96,13 +99,37 @@ function menuCandidates(file) {
     .join('\n');
 }
 
+function displays(file) {
+  const json = JSON.parse(readFileSync(file, 'utf8'));
+  const found = [];
+  // 모양을 모르므로, displayId 나 (name + active)를 가진 것을 화면으로 본다
+  const walk = (v) => {
+    if (Array.isArray(v)) {
+      v.forEach(walk);
+    } else if (v && typeof v === 'object') {
+      if ('displayId' in v || ('active' in v && 'name' in v)) found.push(v);
+      else Object.values(v).forEach(walk);
+    }
+  };
+  walk(json);
+  if (!found.length) return `(화면 정보를 못 찾음) ${JSON.stringify(json).slice(0, 300)}`;
+  return found
+    .map(
+      (d) =>
+        `${d.name ?? '?'}#${d.displayId ?? '?'} 주화면=${d.primary} 켜짐=${d.active} 불빛=${d.backlightState ?? '?'} ` +
+        `방향=${d.currentOrientation ?? '?'} 크기=${JSON.stringify(d.nativeSize ?? d.bounds ?? '?')}`,
+    )
+    .join(' / ');
+}
+
 try {
   if (cmd === 'pick') process.stdout.write(`${pick(args[0], args[1] ?? '')}\n`);
   else if (cmd === 'typepath') process.stdout.write(`${typepath(args[0])}\n`);
   else if (cmd === 'crash') process.stdout.write(`${crash(args[0])}\n`);
   else if (cmd === 'menu-candidates') process.stdout.write(`${menuCandidates(args[0])}\n`);
+  else if (cmd === 'displays') process.stdout.write(`${displays(args[0])}\n`);
   else {
-    process.stderr.write('쓰는 법: sim-tools.mjs pick <이름> [런타임] | typepath <이름> | crash <파일> | menu-candidates <파일>\n');
+    process.stderr.write('쓰는 법: sim-tools.mjs pick <이름> [런타임] | typepath <이름> | crash <파일> | menu-candidates <파일> | displays <파일>\n');
     process.exit(2);
   }
 } catch (e) {

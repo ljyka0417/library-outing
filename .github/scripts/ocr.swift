@@ -4,6 +4,7 @@
 // 찍은 사진을 내려받지 않아도 "앱 화면인지, 기기 홈 화면인지, 까만 화면인지" 알 수 있게 하려는 것이다.
 //
 //   swiftc -O ocr.swift -o ocr && ./ocr a.png b.png
+//   ./ocr --light a.png b.png      ← 글자는 읽지 않고 "파일이름 밝기" 만 (빠르다)
 
 import CoreGraphics
 import Foundation
@@ -72,10 +73,20 @@ func text(_ image: CGImage) -> String {
     return "(글자 읽기 실패: \(why))"
 }
 
-for path in CommandLine.arguments.dropFirst() {
+var paths = Array(CommandLine.arguments.dropFirst())
+let lightOnly = paths.first == "--light"
+if lightOnly {
+    paths.removeFirst()
+}
+
+for path in paths {
     let name = (path as NSString).lastPathComponent
     guard let image = load(path) else {
-        print("\(name): (사진을 못 읽음)")
+        print(lightOnly ? "\(name) -1" : "\(name): (사진을 못 읽음)")
+        continue
+    }
+    if lightOnly {
+        print("\(name) \(brightness(image))")
         continue
     }
     let seen = String(text(image).prefix(700))
