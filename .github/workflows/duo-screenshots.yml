@@ -124,11 +124,9 @@ jobs:
           }
           shot() {
             sleep "${2:-8}"
-            try "사진 $1" xcrun simctl io "$UDID" screenshot "shots/$1.png" && return 0
-            # 화면이 둘(바깥·안쪽)이라 어느 화면인지 말해 줘야 할 수 있다
-            for d in internal external; do
-              try "사진 $1 --display=$d" xcrun simctl io "$UDID" screenshot --display="$d" "shots/$1-$d.png"
-            done
+            # 듀오는 화면이 둘이라 번호로 골라야 한다 (2회차에서 확인): 1 = 바깥 1398x2034, 3 = 안쪽 2007x2853
+            try "사진 $1 바깥" xcrun simctl io "$UDID" screenshot --display=1 "shots/$1-outer.png"
+            try "사진 $1 안쪽" xcrun simctl io "$UDID" screenshot --display=3 "shots/$1-inner.png"
           }
           note notice "화면 목록(io enumerate)" "$(xcrun simctl io "$UDID" enumerate 2>&1 | head -60)"
           note notice "io 도움말" "$(xcrun simctl io 2>&1 | head -45)"
