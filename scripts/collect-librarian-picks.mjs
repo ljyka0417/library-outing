@@ -50,6 +50,9 @@ const field = (block, tag) => {
   return entities(entities(m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '')).replace(/<[^>]+>/g, ' '))
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
+    // 태그를 지운 자리에 남는 빈칸 — 『 읽지 않는 사람들 』, "할까 ?" 를 붙여 쓴다
+    .replace(/([『「《〈(“‘])\s+/g, '$1')
+    .replace(/\s+([』」》〉)”’.,?!])/g, '$1')
     .trim();
 };
 const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s);

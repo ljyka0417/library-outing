@@ -515,7 +515,7 @@ const ko = {
   'trend.kwTitle': "이달의 키워드",
   'trend.kwSub': "{month}월 한 달 동안 도서관에서 많이 빌린 책의 키워드",
   'trend.kwCaption': "「{word}」 낱말이 제목에 든 많이 빌린 책",
-  'picks.title': '사서가 추천하는 책',
+  'picks.title': '도서관 사서가 추천하는 책',
   'picks.sub': '국립중앙도서관 사서추천도서',
   'picks.field.all': "전체",
   'picks.field.literature': "어문학",
