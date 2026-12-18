@@ -1,92 +1,18 @@
 {
   "_readme": "정보나루 나이대별 대출 순위(최근 3개월, 전국)와 이달의 키워드. 직접 고치지 마세요 — npm run collect-trend-books 가 덮어씁니다.",
-  "_generatedAt": "2026-10-03T17:25:19.223Z",
+  "_generatedAt": "2026-12-18T06:26:56.678Z",
   "_period": {
-    "start": "2026-07-05",
-    "end": "2026-10-03"
+    "start": "2026-09-19",
+    "end": "2026-12-18"
   },
   "ages": {
     "kids": {
       "all": [
         {
-          "title": "수박 수영장",
+          "title": "복숭아와 애벌레",
           "author": "안녕달",
-          "isbn": "9788936446819",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
-        },
-        {
-          "title": "구멍청",
-          "author": "백희나",
-          "isbn": "9791194344438",
-          "coverImageUrl": "https://image.aladin.co.kr/product/39169/48/cover200/k622138169_1.jpg"
-        },
-        {
-          "title": "할머니의 여름휴가",
-          "author": "안녕달",
-          "isbn": "9788936454951",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/107/500/10750051.jpg?type=m1&udate=20170712"
-        },
-        {
-          "title": "오싹오싹 크레용!",
-          "author": "에런 레이놀즈",
-          "isbn": "9788964964767",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30021/16/cover/8964964764_1.jpg"
-        },
-        {
-          "title": "건전지 엄마",
-          "author": "강인숙",
-          "isbn": "9788936429010",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31538/50/cover/8936429019_1.jpg"
-        },
-        {
-          "title": "브로콜리지만 사랑받고 싶어",
-          "author": "별다름",
-          "isbn": "9791157855506",
-          "coverImageUrl": "https://image.aladin.co.kr/product/28501/13/cover/k982835625_1.jpg"
-        },
-        {
-          "title": "오싹오싹 팬티!",
-          "author": "에런 레이놀즈",
-          "isbn": "9788964963678",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/138/342/13834257.jpg?type=m1&udate=20180801"
-        },
-        {
-          "title": "호랭떡집",
-          "author": "글·그림: 서현",
-          "isbn": "9791169811163",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30883/30/cover/k962831389_1.jpg"
-        },
-        {
-          "title": "당근 할머니",
-          "author": "안녕달",
-          "isbn": "9788936429232",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33840/0/cover200/893642923x_1.jpg"
-        },
-        {
-          "title": "흔한남매",
-          "author": "흔한남매",
-          "isbn": "9791164131686",
-          "coverImageUrl": "https://image.aladin.co.kr/product/19404/61/cover/k712635217_1.jpg"
-        }
-      ],
-      "female": [
-        {
-          "title": "수박 수영장",
-          "author": "안녕달",
-          "isbn": "9788936446819",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
-        },
-        {
-          "title": "할머니의 여름휴가",
-          "author": "안녕달",
-          "isbn": "9788936454951",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/107/500/10750051.jpg?type=m1&udate=20170712"
-        },
-        {
-          "title": "브로콜리지만 사랑받고 싶어",
-          "author": "별다름",
-          "isbn": "9791157855506",
-          "coverImageUrl": "https://image.aladin.co.kr/product/28501/13/cover/k982835625_1.jpg"
+          "isbn": "9788936429690",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39725/90/cover200/8936429698_1.jpg"
         },
         {
           "title": "구멍청",
@@ -101,84 +27,22 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/19404/61/cover/k712635217_1.jpg"
         },
         {
-          "title": "당근 할머니",
-          "author": "안녕달",
-          "isbn": "9788936429232",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33840/0/cover200/893642923x_1.jpg"
-        },
-        {
-          "title": "당근 유치원",
-          "author": "안녕달",
-          "isbn": "9788936455484",
-          "coverImageUrl": "https://image.aladin.co.kr/product/24011/82/cover/8936455486_1.jpg"
-        },
-        {
           "title": "오싹오싹 크레용!",
           "author": "에런 레이놀즈",
           "isbn": "9788964964767",
           "coverImageUrl": "https://image.aladin.co.kr/product/30021/16/cover/8964964764_1.jpg"
         },
         {
-          "title": "건전지 엄마",
-          "author": "강인숙",
-          "isbn": "9788936429010",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31538/50/cover/8936429019_1.jpg"
-        },
-        {
-          "title": "호랭떡집",
-          "author": "글·그림: 서현",
-          "isbn": "9791169811163",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30883/30/cover/k962831389_1.jpg"
-        }
-      ],
-      "male": [
-        {
-          "title": "수박 수영장",
+          "title": "겨울 이불",
           "author": "안녕달",
-          "isbn": "9788936446819",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
+          "isbn": "9788936455965",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30722/20/cover/8936455966_1.jpg"
         },
         {
-          "title": "에그박사",
-          "author": "에그박사",
-          "isbn": "9791164139750",
-          "coverImageUrl": "https://image.aladin.co.kr/product/28259/9/cover/k882835381_1.jpg"
-        },
-        {
-          "title": "건전지 엄마",
-          "author": "강인숙",
-          "isbn": "9788936429010",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31538/50/cover/8936429019_1.jpg"
-        },
-        {
-          "title": "오싹오싹 크레용!",
-          "author": "에런 레이놀즈",
-          "isbn": "9788964964767",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30021/16/cover/8964964764_1.jpg"
-        },
-        {
-          "title": "구멍청",
-          "author": "백희나",
-          "isbn": "9791194344438",
-          "coverImageUrl": "https://image.aladin.co.kr/product/39169/48/cover200/k622138169_1.jpg"
-        },
-        {
-          "title": "오싹오싹 팬티!",
-          "author": "에런 레이놀즈",
-          "isbn": "9788964963678",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/138/342/13834257.jpg?type=m1&udate=20180801"
-        },
-        {
-          "title": "이파라파냐무냐무",
-          "author": "글·그림: 이지은",
-          "isbn": "9791160946673",
-          "coverImageUrl": "https://image.aladin.co.kr/product/24215/5/cover/k352630161_1.jpg"
-        },
-        {
-          "title": "할머니의 여름휴가",
-          "author": "안녕달",
-          "isbn": "9788936454951",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/107/500/10750051.jpg?type=m1&udate=20170712"
+          "title": "브로콜리지만 사랑받고 싶어",
+          "author": "별다름",
+          "isbn": "9791157855506",
+          "coverImageUrl": "https://image.aladin.co.kr/product/28501/13/cover/k982835625_1.jpg"
         },
         {
           "title": "고양이 해결사 깜냥",
@@ -187,10 +51,146 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg"
         },
         {
-          "title": "늪 100층짜리 집",
-          "author": "글·그림: 이와이 도시오",
-          "isbn": "9788966351985",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33669/37/cover/8966351980_1.jpg"
+          "title": "건전지 엄마",
+          "author": "강인숙",
+          "isbn": "9788936429010",
+          "coverImageUrl": "https://image.aladin.co.kr/product/31538/50/cover/8936429019_1.jpg"
+        },
+        {
+          "title": "끝까지 해 보자, 때밀이 장갑!",
+          "author": "유설화",
+          "isbn": "9791158366179",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39034/95/cover200/k272137044_1.jpg"
+        },
+        {
+          "title": "수박 수영장",
+          "author": "안녕달",
+          "isbn": "9788936446819",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
+        }
+      ],
+      "female": [
+        {
+          "title": "복숭아와 애벌레",
+          "author": "안녕달",
+          "isbn": "9788936429690",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39725/90/cover200/8936429698_1.jpg"
+        },
+        {
+          "title": "흔한남매",
+          "author": "흔한남매",
+          "isbn": "9791164131686",
+          "coverImageUrl": "https://image.aladin.co.kr/product/19404/61/cover/k712635217_1.jpg"
+        },
+        {
+          "title": "구멍청",
+          "author": "백희나",
+          "isbn": "9791194344438",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39169/48/cover200/k622138169_1.jpg"
+        },
+        {
+          "title": "겨울 이불",
+          "author": "안녕달",
+          "isbn": "9788936455965",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30722/20/cover/8936455966_1.jpg"
+        },
+        {
+          "title": "수국 찻집",
+          "author": "김지안",
+          "isbn": "9788936429669",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39375/38/cover200/8936429663_1.jpg"
+        },
+        {
+          "title": "당근 유치원",
+          "author": "안녕달",
+          "isbn": "9788936455484",
+          "coverImageUrl": "https://image.aladin.co.kr/product/24011/82/cover/8936455486_1.jpg"
+        },
+        {
+          "title": "당근 할머니",
+          "author": "안녕달",
+          "isbn": "9788936429232",
+          "coverImageUrl": "https://image.aladin.co.kr/product/33840/0/cover200/893642923x_1.jpg"
+        },
+        {
+          "title": "오싹오싹 크레용!",
+          "author": "에런 레이놀즈",
+          "isbn": "9788964964767",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30021/16/cover/8964964764_1.jpg"
+        },
+        {
+          "title": "브로콜리지만 사랑받고 싶어",
+          "author": "별다름",
+          "isbn": "9791157855506",
+          "coverImageUrl": "https://image.aladin.co.kr/product/28501/13/cover/k982835625_1.jpg"
+        },
+        {
+          "title": "수박 수영장",
+          "author": "안녕달",
+          "isbn": "9788936446819",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
+        }
+      ],
+      "male": [
+        {
+          "title": "복숭아와 애벌레",
+          "author": "안녕달",
+          "isbn": "9788936429690",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39725/90/cover200/8936429698_1.jpg"
+        },
+        {
+          "title": "구멍청",
+          "author": "백희나",
+          "isbn": "9791194344438",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39169/48/cover200/k622138169_1.jpg"
+        },
+        {
+          "title": "에그박사",
+          "author": "에그박사",
+          "isbn": "9791164137435",
+          "coverImageUrl": "https://image.aladin.co.kr/product/26236/31/cover/k012738287_1.jpg"
+        },
+        {
+          "title": "오싹오싹 크레용!",
+          "author": "에런 레이놀즈",
+          "isbn": "9788964964767",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30021/16/cover/8964964764_1.jpg"
+        },
+        {
+          "title": "건전지 엄마",
+          "author": "강인숙",
+          "isbn": "9788936429010",
+          "coverImageUrl": "https://image.aladin.co.kr/product/31538/50/cover/8936429019_1.jpg"
+        },
+        {
+          "title": "오싹오싹 팬티!",
+          "author": "에런 레이놀즈",
+          "isbn": "9788964963678",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/138/342/13834257.jpg?type=m1&udate=20180801"
+        },
+        {
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화",
+          "isbn": "9788936447694",
+          "coverImageUrl": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg"
+        },
+        {
+          "title": "끝까지 해 보자, 때밀이 장갑!",
+          "author": "유설화",
+          "isbn": "9791158366179",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39034/95/cover200/k272137044_1.jpg"
+        },
+        {
+          "title": "흔한남매",
+          "author": "흔한남매",
+          "isbn": "9791164131686",
+          "coverImageUrl": "https://image.aladin.co.kr/product/19404/61/cover/k712635217_1.jpg"
+        },
+        {
+          "title": "브로콜리지만 사랑받고 싶어",
+          "author": "별다름",
+          "isbn": "9791157855506",
+          "coverImageUrl": "https://image.aladin.co.kr/product/28501/13/cover/k982835625_1.jpg"
         }
       ]
     },
@@ -199,32 +199,50 @@
         {
           "title": "흔한남매",
           "author": "흔한남매",
-          "isbn": "9791168418011",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33815/12/cover200/k832930683_1.jpg"
+          "isbn": "9791173473968",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36208/50/cover200/k712038303_1.jpg"
+        },
+        {
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화",
+          "isbn": "9788936450533",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39375/36/cover200/8936450530_1.jpg"
         },
         {
           "title": "흔한남매의 흔한 호기심",
           "author": "흔한남매",
-          "isbn": "9791168416598",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32697/1/cover/k462936662_1.jpg"
-        },
-        {
-          "title": "흔한남매 이상한 나라의 고전 읽기",
-          "author": "최재훈",
-          "isbn": "9791168416314",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32387/47/cover/k882935883_1.jpg"
+          "isbn": "9791173471780",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36019/61/cover200/k872037826_1.jpg"
         },
         {
           "title": "흔한남매 과학 탐험대",
           "author": "흔한남매",
-          "isbn": "9791173324123",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37906/10/cover200/k712033833_1.jpg"
+          "isbn": "9791173325953",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39117/44/cover200/k652137351_2.jpg"
+        },
+        {
+          "title": "흔한남매 이상한 나라의 고전 읽기",
+          "author": "최재훈",
+          "isbn": "9791175485334",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38204/99/cover200/k192034812_1.jpg"
         },
         {
           "title": "흔한남매 이무기",
           "author": "흔한남매",
-          "isbn": "9791168418516",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34240/43/cover200/k252931432_2.jpg"
+          "isbn": "9791173477263",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36709/19/cover200/k892030791_1.jpg"
+        },
+        {
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석",
+          "isbn": "9791194616634",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39380/14/cover200/k682139776_2.jpg"
+        },
+        {
+          "title": "다판다 편의점",
+          "author": "강효미",
+          "isbn": "9791130677415",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39448/53/cover200/k752139497_1.jpg"
         },
         {
           "title": "놓지 마 과학!",
@@ -233,28 +251,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/34155/83/cover200/k032931590_1.jpg"
         },
         {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화",
-          "isbn": "9788936448950",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36670/38/cover200/8936448951_1.jpg"
-        },
-        {
-          "title": "다판다 편의점",
-          "author": "강효미",
-          "isbn": "9791130673738",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38361/19/cover200/k002135362_1.jpg"
-        },
-        {
-          "title": "똥볶이 할멈",
-          "author": "강효미",
-          "isbn": "9791198948793",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38239/56/cover200/k782034524_1.jpg"
-        },
-        {
-          "title": "설민석의 한국사 대모험",
-          "author": "설민석",
-          "isbn": "9791194616627",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38655/90/cover200/k442136514_1.jpg"
+          "title": "흔한남매 방방곡곡 한국사",
+          "author": "흔한남매",
+          "isbn": "9791175487468",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38882/24/cover200/k102137303_1.jpg"
         }
       ],
       "female": [
@@ -265,58 +265,58 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/33815/12/cover200/k832930683_1.jpg"
         },
         {
-          "title": "흔한남매의 흔한 호기심",
-          "author": "흔한남매",
-          "isbn": "9791168414488",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33398/15/cover/k562938512_1.jpg"
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화",
+          "isbn": "9788936450533",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39375/36/cover200/8936450530_1.jpg"
         },
         {
           "title": "흔한남매 이상한 나라의 고전 읽기",
           "author": "최재훈",
-          "isbn": "9791168416314",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32387/47/cover/k882935883_1.jpg"
+          "isbn": "9791175485334",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38204/99/cover200/k192034812_1.jpg"
         },
         {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화",
-          "isbn": "9788936448950",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36670/38/cover200/8936448951_1.jpg"
+          "title": "흔한남매의 흔한 호기심",
+          "author": "흔한남매",
+          "isbn": "9791173471780",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36019/61/cover200/k872037826_1.jpg"
+        },
+        {
+          "title": "의사 어벤저스",
+          "author": "고희정",
+          "isbn": "9791168091573",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6001678/60016780941.20260514084824.jpg"
         },
         {
           "title": "생일엔 마라탕",
           "author": "류미정",
-          "isbn": "9788965467519",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36623/11/cover200/8965467519_1.jpg"
+          "isbn": "9788965467762",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38353/14/cover200/8965467764_1.jpg"
         },
         {
-          "title": "위풍당당 여우 꼬리",
-          "author": "손원평",
-          "isbn": "9788936448264",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30178/38/cover/8936448269_1.jpg"
+          "title": "미래 헌책방",
+          "author": "강효미",
+          "isbn": "9791156337867",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39598/97/cover200/k862130772_1.jpg"
+        },
+        {
+          "title": "무지개 목욕탕",
+          "author": "강효미",
+          "isbn": "9791199368484",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_5898531/58985315593.20260220201933.jpg"
+        },
+        {
+          "title": "시간 고양이",
+          "author": "박미연",
+          "isbn": "9791124035290",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39132/25/cover200/k672137557_1.jpg"
         },
         {
           "title": "다판다 편의점",
           "author": "강효미",
           "isbn": "9791130673738",
           "coverImageUrl": "https://image.aladin.co.kr/product/38361/19/cover200/k002135362_1.jpg"
-        },
-        {
-          "title": "당연하게도 나는 너를",
-          "author": "이꽃님",
-          "isbn": "9791167550972",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg"
-        },
-        {
-          "title": "흔한남매 이무기",
-          "author": "흔한남매",
-          "isbn": "9791168418516",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34240/43/cover200/k252931432_2.jpg"
-        },
-        {
-          "title": "똥볶이 할멈",
-          "author": "강효미",
-          "isbn": "9791198948793",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38239/56/cover200/k782034524_1.jpg"
         }
       ],
       "male": [
@@ -327,10 +327,16 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36208/50/cover200/k712038303_1.jpg"
         },
         {
+          "title": "흔한남매 과학 탐험대",
+          "author": "흔한남매",
+          "isbn": "9791173325953",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39117/44/cover200/k652137351_2.jpg"
+        },
+        {
           "title": "흔한남매의 흔한 호기심",
           "author": "흔한남매",
-          "isbn": "9791168416598",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32697/1/cover/k462936662_1.jpg"
+          "isbn": "9791173471780",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36019/61/cover200/k872037826_1.jpg"
         },
         {
           "title": "놓지 마 과학!",
@@ -339,34 +345,40 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/34155/83/cover200/k032931590_1.jpg"
         },
         {
-          "title": "흔한남매 과학 탐험대",
-          "author": "흔한남매",
-          "isbn": "9791173324123",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37906/10/cover200/k712033833_1.jpg"
-        },
-        {
           "title": "에그박사",
           "author": "에그박사",
-          "isbn": "9791173479946",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37144/64/cover200/k182031479_2.jpg"
+          "isbn": "9791175487598",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39090/69/cover200/k422137052_1.jpg"
         },
         {
-          "title": "마법천자문",
-          "author": "스튜디오시리얼",
-          "isbn": "9791173577079",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38157/3/cover200/k452034402_1.jpg"
-        },
-        {
-          "title": "흔한남매 이무기",
-          "author": "흔한남매",
-          "isbn": "9791168415577",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32095/72/cover/k502834901_1.jpg"
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화",
+          "isbn": "9788936450533",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39375/36/cover200/8936450530_1.jpg"
         },
         {
           "title": "슈뻘맨의 숨은 과학 찾기",
           "author": "슈뻘맨",
-          "isbn": "9791168417786",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33334/30/cover/k722938698_1.jpg"
+          "isbn": "9791173111686",
+          "coverImageUrl": "https://image.aladin.co.kr/product/35090/86/cover200/k962934495_1.jpg"
+        },
+        {
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석",
+          "isbn": "9791194616634",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39380/14/cover200/k682139776_2.jpg"
+        },
+        {
+          "title": "흔한남매 이상한 나라의 고전 읽기",
+          "author": "최재훈",
+          "isbn": "9791168416314",
+          "coverImageUrl": "https://image.aladin.co.kr/product/32387/47/cover/k882935883_1.jpg"
+        },
+        {
+          "title": "마법천자문",
+          "author": "스튜디오시리얼",
+          "isbn": "9791173578410",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38835/21/cover200/k822137382_1.jpg"
         }
       ]
     },
@@ -385,34 +397,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/27407/79/cover/k362732558_1.jpg"
         },
         {
-          "title": "당연하게도 나는 너를",
-          "author": "이꽃님",
-          "isbn": "9791167550972",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg"
-        },
-        {
-          "title": "세상의 마지막 기차역",
-          "author": "무라세 다케시",
-          "isbn": "9791191043754",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29442/51/cover/k762837520_1.jpg"
-        },
-        {
-          "title": "지구 끝의 온실",
-          "author": "김초엽",
-          "isbn": "9791191824001",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27692/63/cover/k082733434_1.jpg"
-        },
-        {
-          "title": "어느 날, 내 죽음에 네가 들어왔다",
-          "author": "세이카 료겐",
-          "isbn": "9791191043723",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29396/69/cover/k402837513_1.jpg"
-        },
-        {
-          "title": "달러구트 꿈 백화점",
-          "author": "이미예",
-          "isbn": "9791165341909",
-          "coverImageUrl": "https://image.aladin.co.kr/product/24512/70/cover/k392630952_1.jpg"
+          "title": "절창",
+          "author": "구병모",
+          "isbn": "9791141602451",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
         },
         {
           "title": "선량한 차별주의자",
@@ -421,16 +409,40 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/19874/76/cover/8936477196_1.jpg"
         },
         {
-          "title": "채식주의자",
-          "author": "한강",
-          "isbn": "9788936434595",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg"
+          "title": "급류",
+          "author": "정대건",
+          "isbn": "9788937473401",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
         },
         {
-          "title": "불편한 편의점",
-          "author": "김호연",
-          "isbn": "9791161571188",
-          "coverImageUrl": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg"
+          "title": "작별하지 않는다",
+          "author": "한강",
+          "isbn": "9788954682152",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
+        },
+        {
+          "title": "지구 끝의 온실",
+          "author": "김초엽",
+          "isbn": "9791191824001",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27692/63/cover/k082733434_1.jpg"
+        },
+        {
+          "title": "자몽살구클럽",
+          "author": "한로로",
+          "isbn": "9791199305304",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
+        },
+        {
+          "title": "종의 기원",
+          "author": "정유정",
+          "isbn": "9788956609959",
+          "coverImageUrl": "https://image.aladin.co.kr/product/7492/9/cover/8956609950_2.jpg"
+        },
+        {
+          "title": "우리가 빛의 속도로 갈 수 없다면",
+          "author": "김초엽",
+          "isbn": "9791190090018",
+          "coverImageUrl": "https://image.aladin.co.kr/product/19359/16/cover/s972635417_1.jpg"
         }
       ],
       "female": [
@@ -441,10 +453,16 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "당연하게도 나는 너를",
-          "author": "이꽃님",
-          "isbn": "9791167550972",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg"
+          "title": "절창",
+          "author": "구병모",
+          "isbn": "9791141602451",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
+        },
+        {
+          "title": "급류",
+          "author": "정대건",
+          "isbn": "9788937473401",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
         },
         {
           "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
@@ -453,55 +471,43 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/27407/79/cover/k362732558_1.jpg"
         },
         {
-          "title": "지구 끝의 온실",
-          "author": "김초엽",
-          "isbn": "9791191824001",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27692/63/cover/k082733434_1.jpg"
+          "title": "선량한 차별주의자",
+          "author": "김지혜",
+          "isbn": "9788936477196",
+          "coverImageUrl": "https://image.aladin.co.kr/product/19874/76/cover/8936477196_1.jpg"
         },
         {
-          "title": "트로피컬 나이트",
-          "author": "조예은",
-          "isbn": "9791160408331",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29946/7/cover/k962838741_1.jpg"
+          "title": "작별하지 않는다",
+          "author": "한강",
+          "isbn": "9788954682152",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
         },
         {
-          "title": "세상의 마지막 기차역",
-          "author": "무라세 다케시",
-          "isbn": "9791191043754",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29442/51/cover/k762837520_1.jpg"
+          "title": "파과",
+          "author": "구병모",
+          "isbn": "9791162203620",
+          "coverImageUrl": "https://image.aladin.co.kr/product/14224/40/cover/k872532537_1.jpg"
+        },
+        {
+          "title": "종의 기원",
+          "author": "정유정",
+          "isbn": "9788956609959",
+          "coverImageUrl": "https://image.aladin.co.kr/product/7492/9/cover/8956609950_2.jpg"
+        },
+        {
+          "title": "자몽살구클럽",
+          "author": "한로로",
+          "isbn": "9791199305304",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
         },
         {
           "title": "해가 지는 곳으로",
           "author": "최진영",
           "isbn": "9788937473166",
           "coverImageUrl": "https://image.aladin.co.kr/product/11281/18/cover/893747316x_1.jpg"
-        },
-        {
-          "title": "채식주의자",
-          "author": "한강",
-          "isbn": "9788936434595",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg"
-        },
-        {
-          "title": "율의 시선",
-          "author": "김민서",
-          "isbn": "9788936457259",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33858/83/cover200/893645725x_1.jpg"
-        },
-        {
-          "title": "치즈 이야기",
-          "author": "조예은",
-          "isbn": "9791141602567",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36890/78/cover200/k672030717_1.jpg"
         }
       ],
       "male": [
-        {
-          "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
-          "author": "이치조 미사키",
-          "isbn": "9791191043297",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27407/79/cover/k362732558_1.jpg"
-        },
         {
           "title": "소년이 온다",
           "author": "한강",
@@ -509,40 +515,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "어느 날, 내 죽음에 네가 들어왔다",
-          "author": "세이카 료겐",
-          "isbn": "9791191043723",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29396/69/cover/k402837513_1.jpg"
-        },
-        {
-          "title": "불편한 편의점",
-          "author": "김호연",
-          "isbn": "9791161571188",
-          "coverImageUrl": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg"
-        },
-        {
-          "title": "오늘 밤, 세계에서 이 눈물이 사라진다 해도",
+          "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
           "author": "이치조 미사키",
-          "isbn": "9791191043976",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/225/848/22584874.jpg?type=m1&udate=20220714"
-        },
-        {
-          "title": "세상의 마지막 기차역",
-          "author": "무라세 다케시",
-          "isbn": "9791191043754",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29442/51/cover/k762837520_1.jpg"
-        },
-        {
-          "title": "달러구트 꿈 백화점",
-          "author": "이미예",
-          "isbn": "9791165341909",
-          "coverImageUrl": "https://image.aladin.co.kr/product/24512/70/cover/k392630952_1.jpg"
-        },
-        {
-          "title": "비스킷",
-          "author": "김선미",
-          "isbn": "9791168127630",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32443/92/cover/k002935195_1.jpg"
+          "isbn": "9791191043297",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27407/79/cover/k362732558_1.jpg"
         },
         {
           "title": "정의란 무엇인가",
@@ -551,10 +527,46 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/10826/23/cover/k742530554_1.jpg"
         },
         {
-          "title": "공정하다는 착각",
-          "author": "마이클 샌델",
-          "isbn": "9791164136452",
-          "coverImageUrl": "https://image.aladin.co.kr/product/25470/6/cover/k092633826_1.jpg"
+          "title": "미적분의 쓸모",
+          "author": "한화택",
+          "isbn": "9791165215491",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27073/68/cover/k012731588_2.jpg"
+        },
+        {
+          "title": "불편한 편의점",
+          "author": "김호연",
+          "isbn": "9791161571188",
+          "coverImageUrl": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg"
+        },
+        {
+          "title": "어느 날, 내 죽음에 네가 들어왔다",
+          "author": "세이카 료겐",
+          "isbn": "9791191043723",
+          "coverImageUrl": "https://image.aladin.co.kr/product/29396/69/cover/k402837513_1.jpg"
+        },
+        {
+          "title": "오늘 밤, 세계에서 이 눈물이 사라진다 해도",
+          "author": "이치조 미사키",
+          "isbn": "9791191043976",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/225/848/22584874.jpg?type=m1&udate=20220714"
+        },
+        {
+          "title": "순례 주택",
+          "author": "유은실",
+          "isbn": "9788949123493",
+          "coverImageUrl": "https://image.aladin.co.kr/product/26674/56/cover/8949123495_1.jpg"
+        },
+        {
+          "title": "죽이고 싶은 아이",
+          "author": "이꽃님",
+          "isbn": "9791167552723",
+          "coverImageUrl": "https://image.aladin.co.kr/product/34179/34/cover200/k122931213_1.jpg"
+        },
+        {
+          "title": "아몬드",
+          "author": "손원평",
+          "isbn": "9788936434267",
+          "coverImageUrl": "https://image.aladin.co.kr/product/16839/4/cover/k492534773_1.jpg"
         }
       ]
     },
@@ -567,16 +579,28 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
         },
         {
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
           "title": "소년이 온다",
           "author": "한강",
           "isbn": "9788936434120",
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "모순",
+          "title": "급류",
+          "author": "정대건",
+          "isbn": "9788937473401",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
+        },
+        {
+          "title": "나는 소망한다 내게 금지된 것을",
           "author": "양귀자",
-          "isbn": "9788998441012",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+          "isbn": "9788998441074",
+          "coverImageUrl": "https://image.aladin.co.kr/product/18936/52/cover/8998441071_1.jpg"
         },
         {
           "title": "혼모노",
@@ -591,34 +615,22 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
         },
         {
-          "title": "나는 소망한다 내게 금지된 것을",
-          "author": "양귀자",
-          "isbn": "9788998441074",
-          "coverImageUrl": "https://image.aladin.co.kr/product/18936/52/cover/8998441071_1.jpg"
+          "title": "채식주의자",
+          "author": "한강",
+          "isbn": "9788936434595",
+          "coverImageUrl": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg"
         },
         {
-          "title": "급류",
-          "author": "정대건",
-          "isbn": "9788937473401",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
+          "title": "자몽살구클럽",
+          "author": "한로로",
+          "isbn": "9791199305304",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
         },
         {
           "title": "작별하지 않는다",
           "author": "한강",
           "isbn": "9788954682152",
           "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "여름은 고작 계절",
-          "author": "김서해",
-          "isbn": "9791171713929",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36659/27/cover200/k712030086_1.jpg"
-        },
-        {
-          "title": "종의 기원",
-          "author": "정유정",
-          "isbn": "9788956609959",
-          "coverImageUrl": "https://image.aladin.co.kr/product/7492/9/cover/8956609950_2.jpg"
         }
       ],
       "female": [
@@ -641,16 +653,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/18936/52/cover/8998441071_1.jpg"
         },
         {
-          "title": "홍학의 자리",
-          "author": "정해연",
-          "isbn": "9788954681155",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
-        },
-        {
-          "title": "혼모노",
-          "author": "성해나",
-          "isbn": "9788936439743",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
+          "title": "급류",
+          "author": "정대건",
+          "isbn": "9788937473401",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
         },
         {
           "title": "소년이 온다",
@@ -659,28 +665,34 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "급류",
-          "author": "정대건",
-          "isbn": "9788937473401",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
         },
         {
-          "title": "여름은 고작 계절",
-          "author": "김서해",
-          "isbn": "9791171713929",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36659/27/cover200/k712030086_1.jpg"
+          "title": "홍학의 자리",
+          "author": "정해연",
+          "isbn": "9788954681155",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
         },
         {
-          "title": "지구에서 한아뿐",
-          "author": "정세랑",
-          "isbn": "9791188862290",
-          "coverImageUrl": "https://image.aladin.co.kr/product/19804/82/cover/k072635131_1.jpg"
+          "title": "한국사 이상현상 연구원",
+          "author": "최인서",
+          "isbn": "9791124137635",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40090/97/cover200/k962130440_2.jpg"
         },
         {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
+          "title": "자몽살구클럽",
+          "author": "한로로",
+          "isbn": "9791199305304",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
+        },
+        {
+          "title": "주와 연",
+          "author": "청예",
+          "isbn": "9791168343887",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6064140/60641400804.20260630090120.jpg"
         }
       ],
       "male": [
@@ -691,10 +703,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "아주 작은 습관의 힘",
-          "author": "제임스 클리어",
-          "isbn": "9791162540640",
-          "coverImageUrl": "https://image.aladin.co.kr/product/18228/51/cover/k832534441_1.jpg"
+          "title": "정의란 무엇인가",
+          "author": "마이클 샌델",
+          "isbn": "9788937834790",
+          "coverImageUrl": "https://image.aladin.co.kr/product/10826/23/cover/k742530554_1.jpg"
         },
         {
           "title": "세이노의 가르침",
@@ -709,56 +721,56 @@
           "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/097/807/09780781.jpg?type=m1&udate=20180721"
         },
         {
+          "title": "괴테는 모든 것을 말했다",
+          "author": "스즈키 유이",
+          "isbn": "9791194530701",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37676/59/cover200/k212032349_1.jpg"
+        },
+        {
+          "title": "자본주의",
+          "author": "EBS MEDIA 기획",
+          "isbn": "9788957365793",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/073/148/07314866.jpg?type=m1&udate=20170801"
+        },
+        {
+          "title": "도파민네이션",
+          "author": "애나 렘키",
+          "isbn": "9788965965046",
+          "coverImageUrl": "https://image.aladin.co.kr/product/29125/5/cover/8965965047_1.jpg"
+        },
+        {
+          "title": "돈의 심리학",
+          "author": "모건 하우절",
+          "isbn": "9791191056372",
+          "coverImageUrl": "https://image.aladin.co.kr/product/25967/85/cover/k412737326_1.jpg"
+        },
+        {
           "title": "돈의 속성",
           "author": "김승호",
           "isbn": "9791188331796",
           "coverImageUrl": "https://image.aladin.co.kr/product/24191/64/cover/k562639753_1.jpg"
         },
         {
-          "title": "돈의 심리학",
-          "author": "모건 하우절",
-          "isbn": "9791191056372",
-          "coverImageUrl": "https://image.aladin.co.kr/product/25967/85/cover/k412737326_1.jpg"
-        },
-        {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "녹나무의 파수꾼",
-          "author": "히가시노 게이고",
-          "isbn": "9791165075064",
-          "coverImageUrl": "https://image.aladin.co.kr/product/23456/86/cover/k362638685_1.jpg"
-        },
-        {
-          "title": "자몽살구클럽",
-          "author": "한로로",
-          "isbn": "9791199305304",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
-        },
-        {
-          "title": "가면산장 살인사건",
-          "author": "히가시노 게이고",
-          "isbn": "9788990982575",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4745/51/cover/899098257x_2.jpg"
+          "title": "아주 작은 습관의 힘",
+          "author": "제임스 클리어",
+          "isbn": "9791162540640",
+          "coverImageUrl": "https://image.aladin.co.kr/product/18228/51/cover/k832534441_1.jpg"
         }
       ]
     },
     "30s": {
       "all": [
         {
-          "title": "혼모노",
-          "author": "성해나",
-          "isbn": "9788936439743",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
-        },
-        {
           "title": "모순",
           "author": "양귀자",
           "isbn": "9788998441012",
           "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
         },
         {
           "title": "홍학의 자리",
@@ -767,16 +779,22 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
         },
         {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+          "title": "절창",
+          "author": "구병모",
+          "isbn": "9791141602451",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
         },
         {
-          "title": "수박 수영장",
-          "author": "안녕달",
-          "isbn": "9788936446819",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
+          "title": "주와 연",
+          "author": "청예",
+          "isbn": "9791168343887",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6064140/60641400804.20260630090120.jpg"
+        },
+        {
+          "title": "빵충 사육 준수 사항",
+          "author": "김혜영",
+          "isbn": "9791194891178",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39872/66/cover200/k242130313_1.jpg"
         },
         {
           "title": "안녕이라 그랬어",
@@ -785,37 +803,25 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
         },
         {
-          "title": "절창",
-          "author": "구병모",
-          "isbn": "9791141602451",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
+          "title": "소년이 온다",
+          "author": "한강",
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+        },
+        {
+          "title": "한국사 이상현상 연구원",
+          "author": "최인서",
+          "isbn": "9791124137635",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40090/97/cover200/k962130440_2.jpg"
         },
         {
           "title": "프로젝트 헤일메리",
           "author": "앤디 위어",
           "isbn": "9788925588735",
           "coverImageUrl": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg"
-        },
-        {
-          "title": "자몽살구클럽",
-          "author": "한로로",
-          "isbn": "9791199305304",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
-        },
-        {
-          "title": "엄마가 유령이 되었어!",
-          "author": "노부미",
-          "isbn": "9788955823509",
-          "coverImageUrl": "https://image.aladin.co.kr/product/8350/97/cover/8955823509_1.jpg"
         }
       ],
       "female": [
-        {
-          "title": "혼모노",
-          "author": "성해나",
-          "isbn": "9788936439743",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
-        },
         {
           "title": "모순",
           "author": "양귀자",
@@ -823,10 +829,16 @@
           "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
         },
         {
-          "title": "홍학의 자리",
-          "author": "정해연",
-          "isbn": "9788954681155",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
+        },
+        {
+          "title": "주와 연",
+          "author": "청예",
+          "isbn": "9791168343887",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6064140/60641400804.20260630090120.jpg"
         },
         {
           "title": "절창",
@@ -835,54 +847,66 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg"
         },
         {
+          "title": "빵충 사육 준수 사항",
+          "author": "김혜영",
+          "isbn": "9791194891178",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39872/66/cover200/k242130313_1.jpg"
+        },
+        {
+          "title": "홍학의 자리",
+          "author": "정해연",
+          "isbn": "9788954681155",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
+        },
+        {
           "title": "안녕이라 그랬어",
           "author": "김애란",
           "isbn": "9791141602376",
           "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
         },
         {
-          "title": "수박 수영장",
-          "author": "안녕달",
-          "isbn": "9788936446819",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/093/451/09345174.jpg?type=m1&udate=20180718"
+          "title": "한국사 이상현상 연구원",
+          "author": "최인서",
+          "isbn": "9791124137635",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40090/97/cover200/k962130440_2.jpg"
+        },
+        {
+          "title": "인비인",
+          "author": "성해나",
+          "isbn": "9791172134297",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39581/25/cover200/k692139247_2.jpg"
         },
         {
           "title": "소년이 온다",
           "author": "한강",
           "isbn": "9788936434120",
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
-        },
-        {
-          "title": "자몽살구클럽",
-          "author": "한로로",
-          "isbn": "9791199305304",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
-        },
-        {
-          "title": "엄마가 유령이 되었어!",
-          "author": "노부미",
-          "isbn": "9788955823509",
-          "coverImageUrl": "https://image.aladin.co.kr/product/8350/97/cover/8955823509_1.jpg"
-        },
-        {
-          "title": "급류",
-          "author": "정대건",
-          "isbn": "9788937473401",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30769/24/cover/8937473402_1.jpg"
         }
       ],
       "male": [
         {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+          "title": "나의 첫 번째 부동산 교과서",
+          "author": "송희구",
+          "isbn": "9791193904435",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39443/32/cover200/k392139397_1.jpg"
         },
         {
           "title": "돈의 심리학",
           "author": "모건 하우절",
           "isbn": "9791191056372",
           "coverImageUrl": "https://image.aladin.co.kr/product/25967/85/cover/k412737326_1.jpg"
+        },
+        {
+          "title": "소년이 온다",
+          "author": "한강",
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+        },
+        {
+          "title": "프로젝트 헤일메리",
+          "author": "앤디 위어",
+          "isbn": "9788925588735",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg"
         },
         {
           "title": "돈의 방정식",
@@ -897,40 +921,28 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/24191/64/cover/k562639753_1.jpg"
         },
         {
-          "title": "프로젝트 헤일메리",
-          "author": "앤디 위어",
-          "isbn": "9788925588735",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg"
+          "title": "사피엔스",
+          "author": "유발 하라리",
+          "isbn": "9788934972464",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/097/807/09780781.jpg?type=m1&udate=20180721"
         },
         {
-          "title": "위버멘쉬",
-          "author": "프리디리히 니체",
-          "isbn": "9791192372730",
-          "coverImageUrl": "https://image.aladin.co.kr/product/35902/54/cover200/k962037084_1.jpg"
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
         },
         {
-          "title": "나의 첫 번째 부동산 교과서",
-          "author": "송희구",
-          "isbn": "9791193904435",
-          "coverImageUrl": "https://image.aladin.co.kr/product/39443/32/cover200/k392139397_1.jpg"
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
         },
         {
-          "title": "다크 심리학",
-          "author": "다크 사이드 프로젝트",
-          "isbn": "9791198754080",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36844/27/cover200/k742030204_1.jpg"
-        },
-        {
-          "title": "아주 작은 습관의 힘",
-          "author": "제임스 클리어",
-          "isbn": "9791162540640",
-          "coverImageUrl": "https://image.aladin.co.kr/product/18228/51/cover/k832534441_1.jpg"
-        },
-        {
-          "title": "불편한 편의점",
-          "author": "김호연",
-          "isbn": "9791161571188",
-          "coverImageUrl": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg"
+          "title": "삼체",
+          "author": "류츠신",
+          "isbn": "9788954442695",
+          "coverImageUrl": "https://image.aladin.co.kr/product/28912/65/cover/8954442692_1.jpg"
         }
       ]
     },
@@ -973,28 +985,28 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36208/50/cover200/k712038303_1.jpg"
         },
         {
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
+          "title": "홍학의 자리",
+          "author": "정해연",
+          "isbn": "9788954681155",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
+        },
+        {
           "title": "순례 주택",
           "author": "유은실",
           "isbn": "9788949123493",
           "coverImageUrl": "https://image.aladin.co.kr/product/26674/56/cover/8949123495_1.jpg"
         },
         {
-          "title": "자몽살구클럽",
-          "author": "한로로",
-          "isbn": "9791199305304",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
-        },
-        {
-          "title": "나의 완벽한 장례식",
-          "author": "조현선",
-          "isbn": "9791124038192",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38357/53/cover200/k952135368_1.jpg"
-        },
-        {
-          "title": "긴긴밤",
-          "author": "루리",
-          "isbn": "9788954677158",
-          "coverImageUrl": "https://image.aladin.co.kr/product/26302/71/cover/8954677150_1.jpg"
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
         }
       ],
       "female": [
@@ -1017,6 +1029,18 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
         },
         {
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
+          "title": "홍학의 자리",
+          "author": "정해연",
+          "isbn": "9788954681155",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
+        },
+        {
           "title": "불편한 편의점",
           "author": "김호연",
           "isbn": "9791161571188",
@@ -1027,6 +1051,12 @@
           "author": "한강",
           "isbn": "9788936434120",
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+        },
+        {
+          "title": "찌니주의보",
+          "author": "정지아",
+          "isbn": "9788936439996",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40013/75/cover200/8936439995_1.jpg"
         },
         {
           "title": "순례 주택",
@@ -1035,54 +1065,36 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/26674/56/cover/8949123495_1.jpg"
         },
         {
-          "title": "자몽살구클럽",
-          "author": "한로로",
-          "isbn": "9791199305304",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg"
-        },
-        {
-          "title": "나의 완벽한 장례식",
-          "author": "조현선",
-          "isbn": "9791124038192",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38357/53/cover200/k952135368_1.jpg"
-        },
-        {
-          "title": "흔한남매",
-          "author": "흔한남매",
-          "isbn": "9791173473968",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36208/50/cover200/k712038303_1.jpg"
-        },
-        {
-          "title": "홍학의 자리",
-          "author": "정해연",
-          "isbn": "9788954681155",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg"
+          "title": "아코디언",
+          "author": "천명관",
+          "isbn": "9788936439965",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg"
         }
       ],
       "male": [
         {
           "title": "흔한남매",
           "author": "흔한남매",
-          "isbn": "9791168416369",
-          "coverImageUrl": "https://image.aladin.co.kr/product/32459/74/cover/k622935200_1.jpg"
+          "isbn": "9791168418011",
+          "coverImageUrl": "https://image.aladin.co.kr/product/33815/12/cover200/k832930683_1.jpg"
         },
         {
           "title": "흔한남매의 흔한 호기심",
           "author": "흔한남매",
-          "isbn": "9791168414488",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33398/15/cover/k562938512_1.jpg"
-        },
-        {
-          "title": "흔한남매 이상한 나라의 고전 읽기",
-          "author": "최재훈",
-          "isbn": "9791168415034",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31222/3/cover/k112831250_1.jpg"
+          "isbn": "9791173471780",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36019/61/cover200/k872037826_1.jpg"
         },
         {
           "title": "흔한남매 과학 탐험대",
           "author": "흔한남매",
-          "isbn": "9788934905851",
-          "coverImageUrl": "https://image.aladin.co.kr/product/33970/53/cover200/8934905859_1.jpg"
+          "isbn": "9791173321610",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36215/39/cover200/k562038627_2.jpg"
+        },
+        {
+          "title": "흔한남매 이상한 나라의 고전 읽기",
+          "author": "최재훈",
+          "isbn": "9791168416314",
+          "coverImageUrl": "https://image.aladin.co.kr/product/32387/47/cover/k882935883_1.jpg"
         },
         {
           "title": "불편한 편의점",
@@ -1097,16 +1109,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "흔한남매 과학 탐험대 5",
-          "author": "흔한남매",
-          "isbn": "9788934940753",
-          "coverImageUrl": "https://image.aladin.co.kr/product/29615/64/cover/8934940751_1.jpg"
-        },
-        {
-          "title": "별난 세계 여행",
-          "author": "흔한남매",
-          "isbn": "9791168415355",
-          "coverImageUrl": "https://image.aladin.co.kr/product/31704/70/cover/k952833687_1.jpg"
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화",
+          "isbn": "9788936447694",
+          "coverImageUrl": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg"
         },
         {
           "title": "흔한남매 이무기",
@@ -1115,10 +1121,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/32095/72/cover/k502834901_1.jpg"
         },
         {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화",
-          "isbn": "9788936447694",
-          "coverImageUrl": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg"
+          "title": "에그박사",
+          "author": "에그박사",
+          "isbn": "9791173479946",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37144/64/cover200/k182031479_2.jpg"
         }
       ]
     },
@@ -1131,140 +1137,40 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
         },
         {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
-        },
-        {
-          "title": "혼모노",
-          "author": "성해나",
-          "isbn": "9788936439743",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
-        },
-        {
-          "title": "괴테는 모든 것을 말했다",
-          "author": "스즈키 유이",
-          "isbn": "9791194530701",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37676/59/cover200/k212032349_1.jpg"
-        },
-        {
           "title": "모순",
           "author": "양귀자",
           "isbn": "9788998441012",
           "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
         },
         {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "나의 완벽한 장례식",
-          "author": "조현선",
-          "isbn": "9791124038192",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38357/53/cover200/k952135368_1.jpg"
-        },
-        {
-          "title": "이중 하나는 거짓말",
-          "author": "김애란",
-          "isbn": "9791141601300",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34474/76/cover200/k292932634_1.jpg"
-        },
-        {
-          "title": "아버지의 해방일지",
+          "title": "찌니주의보",
           "author": "정지아",
-          "isbn": "9788936438838",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg"
-        },
-        {
-          "title": "박곰희 연금 부자 수업",
-          "author": "박곰희",
-          "isbn": "9791168342941",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36661/52/cover200/k972030181_1.jpg"
-        }
-      ],
-      "female": [
-        {
-          "title": "안녕이라 그랬어",
-          "author": "김애란",
-          "isbn": "9791141602376",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
-        },
-        {
-          "title": "혼모노",
-          "author": "성해나",
-          "isbn": "9788936439743",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
+          "isbn": "9788936439996",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40013/75/cover200/8936439995_1.jpg"
         },
         {
           "title": "소년이 온다",
           "author": "한강",
           "isbn": "9788936434120",
           "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
-        },
-        {
-          "title": "모순",
-          "author": "양귀자",
-          "isbn": "9788998441012",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
-        },
-        {
-          "title": "괴테는 모든 것을 말했다",
-          "author": "스즈키 유이",
-          "isbn": "9791194530701",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37676/59/cover200/k212032349_1.jpg"
-        },
-        {
-          "title": "나의 완벽한 장례식",
-          "author": "조현선",
-          "isbn": "9791124038192",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38357/53/cover200/k952135368_1.jpg"
-        },
-        {
-          "title": "이중 하나는 거짓말",
-          "author": "김애란",
-          "isbn": "9791141601300",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34474/76/cover200/k292932634_1.jpg"
-        },
-        {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "단 한 번의 삶",
-          "author": "김영하",
-          "isbn": "9791191114768",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36114/12/cover200/s602038067_1.jpg"
         },
         {
           "title": "시간의 감촉",
           "author": "은희경",
           "isbn": "9791141617226",
           "coverImageUrl": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg"
-        }
-      ],
-      "male": [
-        {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
-          "title": "진보를 위한 주식투자",
-          "author": "이광수",
-          "isbn": "9791173576577",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37968/56/cover200/k712034767_1.jpg"
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
         },
         {
-          "title": "제미나이 주식투자",
-          "author": "조성호",
-          "isbn": "9791140718368",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38933/28/cover200/k632137911_1.jpg"
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
         },
         {
           "title": "인생을 위한 최소한의 생각",
@@ -1273,104 +1179,16 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/38548/11/cover200/k192135753_1.jpg"
         },
         {
-          "title": "돈의 방정식",
-          "author": "모건 하우절",
-          "isbn": "9791193904671",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38325/60/cover200/k952034340_2.jpg"
+          "title": "세네카, 오늘을 빼앗기고 있는 당신에게",
+          "author": "루키우스 안나이우스 세네카",
+          "isbn": "9791199489561",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6056845/60568459498.20260623201840.jpg"
         },
         {
-          "title": "위버멘쉬",
-          "author": "프리디리히 니체",
-          "isbn": "9791192372730",
-          "coverImageUrl": "https://image.aladin.co.kr/product/35902/54/cover200/k962037084_1.jpg"
-        },
-        {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "세종의 나라 1",
-          "author": "김진명",
-          "isbn": "9791167764119",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38600/67/cover200/k562136472_2.jpg"
-        },
-        {
-          "title": "캔들차트 하나로 끝내는 추세추종 투자",
-          "author": "성승현",
-          "isbn": "9791194634737",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38343/7/cover200/k422135168_1.jpg"
-        },
-        {
-          "title": "AI, 신의 탄생 인간의 종말",
-          "author": "엘리에저 유드코스키",
-          "isbn": "9791124248256",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38931/87/cover200/k032137816_1.jpg"
-        }
-      ]
-    },
-    "60s": {
-      "all": [
-        {
-          "title": "안녕이라 그랬어",
-          "author": "김애란",
-          "isbn": "9791141602376",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
-        },
-        {
-          "title": "할매",
-          "author": "황석영",
-          "isbn": "9788936439880",
-          "coverImageUrl": "https://image.aladin.co.kr/product/37966/51/cover200/893643988x_1.jpg"
-        },
-        {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
-        },
-        {
-          "title": "작별하지 않는다",
-          "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
-        },
-        {
-          "title": "세종의 나라 2",
-          "author": "김진명",
-          "isbn": "9791167764126",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38600/68/cover200/k532136472_1.jpg"
-        },
-        {
-          "title": "세종의 나라 1",
-          "author": "김진명",
-          "isbn": "9791167764119",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38600/67/cover200/k562136472_2.jpg"
-        },
-        {
-          "title": "아버지의 해방일지",
-          "author": "정지아",
-          "isbn": "9788936438838",
-          "coverImageUrl": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg"
-        },
-        {
-          "title": "단 한 번의 삶",
-          "author": "김영하",
-          "isbn": "9791191114768",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36114/12/cover200/s602038067_1.jpg"
-        },
-        {
-          "title": "모순",
-          "author": "양귀자",
-          "isbn": "9788998441012",
-          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
-        },
-        {
-          "title": "이중 하나는 거짓말",
-          "author": "김애란",
-          "isbn": "9791141601300",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34474/76/cover200/k292932634_1.jpg"
+          "title": "아코디언",
+          "author": "천명관",
+          "isbn": "9788936439965",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg"
         }
       ],
       "female": [
@@ -1381,10 +1199,160 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
         },
         {
+          "title": "찌니주의보",
+          "author": "정지아",
+          "isbn": "9788936439996",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40013/75/cover200/8936439995_1.jpg"
+        },
+        {
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
+          "title": "시간의 감촉",
+          "author": "은희경",
+          "isbn": "9791141617226",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg"
+        },
+        {
+          "title": "혼모노",
+          "author": "성해나",
+          "isbn": "9788936439743",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg"
+        },
+        {
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
+        },
+        {
+          "title": "아코디언",
+          "author": "천명관",
+          "isbn": "9788936439965",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg"
+        },
+        {
+          "title": "그랬다고 적었다",
+          "author": "김애란",
+          "isbn": "9791141618575",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40019/36/cover200/k742130236_1.jpg"
+        },
+        {
+          "title": "소년이 온다",
+          "author": "한강",
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+        },
+        {
+          "title": "세네카, 오늘을 빼앗기고 있는 당신에게",
+          "author": "루키우스 안나이우스 세네카",
+          "isbn": "9791199489561",
+          "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6056845/60568459498.20260623201840.jpg"
+        }
+      ],
+      "male": [
+        {
+          "title": "인생을 위한 최소한의 생각",
+          "author": "신영준",
+          "isbn": "9791124248171",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38548/11/cover200/k192135753_1.jpg"
+        },
+        {
+          "title": "소년이 온다",
+          "author": "한강",
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
+        },
+        {
+          "title": "위버멘쉬",
+          "author": "프리디리히 니체",
+          "isbn": "9791192372730",
+          "coverImageUrl": "https://image.aladin.co.kr/product/35902/54/cover200/k962037084_1.jpg"
+        },
+        {
+          "title": "문해내공",
+          "author": "신종호",
+          "isbn": "9791124248515",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39876/18/cover200/k752130413_1.jpg"
+        },
+        {
+          "title": "니체의 초월자",
+          "author": "프리드리히 니체",
+          "isbn": "9791192559100",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37539/55/cover200/k392032120_1.jpg"
+        },
+        {
+          "title": "제미나이 주식투자",
+          "author": "조성호",
+          "isbn": "9791140718368",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38933/28/cover200/k632137911_1.jpg"
+        },
+        {
+          "title": "아주 작은 습관의 힘",
+          "author": "제임스 클리어",
+          "isbn": "9791162540640",
+          "coverImageUrl": "https://image.aladin.co.kr/product/18228/51/cover/k832534441_1.jpg"
+        },
+        {
+          "title": "부의 갈림길",
+          "author": "오건영",
+          "isbn": "9791124591048",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39443/89/cover200/k232139499_1.jpg"
+        },
+        {
+          "title": "세종의 나라",
+          "author": "김진명",
+          "isbn": "9791167764119",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38600/67/cover200/k562136472_2.jpg"
+        },
+        {
+          "title": "돈의 방정식",
+          "author": "모건 하우절",
+          "isbn": "9791193904671",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38325/60/cover200/k952034340_2.jpg"
+        }
+      ]
+    },
+    "60s": {
+      "all": [
+        {
+          "title": "서리꽃",
+          "author": "조정래",
+          "isbn": "9791167141644",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40064/80/cover200/k062130041_1.jpg"
+        },
+        {
+          "title": "안녕이라 그랬어",
+          "author": "김애란",
+          "isbn": "9791141602376",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
+        },
+        {
           "title": "할매",
           "author": "황석영",
           "isbn": "9788936439880",
           "coverImageUrl": "https://image.aladin.co.kr/product/37966/51/cover200/893643988x_1.jpg"
+        },
+        {
+          "title": "세종의 나라",
+          "author": "김진명",
+          "isbn": "9791167764119",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38600/67/cover200/k562136472_2.jpg"
+        },
+        {
+          "title": "시간의 감촉",
+          "author": "은희경",
+          "isbn": "9791141617226",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg"
+        },
+        {
+          "title": "소년이 온다",
+          "author": "한강",
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
           "title": "작별하지 않는다",
@@ -1393,10 +1361,54 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
         },
         {
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
+        },
+        {
+          "title": "모순",
+          "author": "양귀자",
+          "isbn": "9788998441012",
+          "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
+        },
+        {
           "title": "아버지의 해방일지",
           "author": "정지아",
           "isbn": "9788936438838",
           "coverImageUrl": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg"
+        }
+      ],
+      "female": [
+        {
+          "title": "서리꽃",
+          "author": "조정래",
+          "isbn": "9791167141644",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40064/80/cover200/k062130041_1.jpg"
+        },
+        {
+          "title": "시간의 감촉",
+          "author": "은희경",
+          "isbn": "9791141617226",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg"
+        },
+        {
+          "title": "안녕이라 그랬어",
+          "author": "김애란",
+          "isbn": "9791141602376",
+          "coverImageUrl": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg"
+        },
+        {
+          "title": "할매",
+          "author": "황석영",
+          "isbn": "9788936439880",
+          "coverImageUrl": "https://image.aladin.co.kr/product/37966/51/cover200/893643988x_1.jpg"
+        },
+        {
+          "title": "찌니주의보",
+          "author": "정지아",
+          "isbn": "9788936439996",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40013/75/cover200/8936439995_1.jpg"
         },
         {
           "title": "소년이 온다",
@@ -1411,48 +1423,36 @@
           "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801"
         },
         {
-          "title": "단 한 번의 삶",
-          "author": "김영하",
-          "isbn": "9791191114768",
-          "coverImageUrl": "https://image.aladin.co.kr/product/36114/12/cover200/s602038067_1.jpg"
+          "title": "작별하지 않는다",
+          "author": "한강",
+          "isbn": "9788954682152",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
         },
         {
-          "title": "시간의 감촉",
-          "author": "은희경",
-          "isbn": "9791141617226",
-          "coverImageUrl": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg"
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
         },
         {
-          "title": "이중 하나는 거짓말",
-          "author": "김애란",
-          "isbn": "9791141601300",
-          "coverImageUrl": "https://image.aladin.co.kr/product/34474/76/cover200/k292932634_1.jpg"
-        },
-        {
-          "title": "세종의 나라 2",
-          "author": "김진명",
-          "isbn": "9791167764126",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38600/68/cover200/k532136472_1.jpg"
+          "title": "아버지의 해방일지",
+          "author": "정지아",
+          "isbn": "9788936438838",
+          "coverImageUrl": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg"
         }
       ],
       "male": [
         {
-          "title": "세종의 나라 1",
+          "title": "서리꽃",
+          "author": "조정래",
+          "isbn": "9791167141644",
+          "coverImageUrl": "https://image.aladin.co.kr/product/40064/80/cover200/k062130041_1.jpg"
+        },
+        {
+          "title": "세종의 나라",
           "author": "김진명",
           "isbn": "9791167764119",
           "coverImageUrl": "https://image.aladin.co.kr/product/38600/67/cover200/k562136472_2.jpg"
-        },
-        {
-          "title": "세종의 나라 2",
-          "author": "김진명",
-          "isbn": "9791167764126",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38600/68/cover200/k532136472_1.jpg"
-        },
-        {
-          "title": "소년이 온다",
-          "author": "한강",
-          "isbn": "9788936434120",
-          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
           "title": "할매",
@@ -1461,10 +1461,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/37966/51/cover200/893643988x_1.jpg"
         },
         {
-          "title": "작별하지 않는다",
+          "title": "소년이 온다",
           "author": "한강",
-          "isbn": "9788954682152",
-          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
+          "isbn": "9788936434120",
+          "coverImageUrl": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg"
         },
         {
           "title": "황금종이",
@@ -1473,10 +1473,10 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/32875/68/cover/k682936112_1.jpg"
         },
         {
-          "title": "천년의 질문",
-          "author": "조정래",
-          "isbn": "9788965746829",
-          "coverImageUrl": "https://image.aladin.co.kr/product/19386/11/cover/8965746825_1.jpg"
+          "title": "작별하지 않는다",
+          "author": "한강",
+          "isbn": "9788954682152",
+          "coverImageUrl": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg"
         },
         {
           "title": "풍수전쟁",
@@ -1485,10 +1485,16 @@
           "coverImageUrl": "https://image.aladin.co.kr/product/31685/47/cover/k222833481_2.jpg"
         },
         {
-          "title": "AI, 신의 탄생 인간의 종말",
-          "author": "엘리에저 유드코스키",
-          "isbn": "9791124248256",
-          "coverImageUrl": "https://image.aladin.co.kr/product/38931/87/cover200/k032137816_1.jpg"
+          "title": "투명한 나선",
+          "author": "히가시노 게이고",
+          "isbn": "9791170614043",
+          "coverImageUrl": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg"
+        },
+        {
+          "title": "인생을 위한 최소한의 생각",
+          "author": "신영준",
+          "isbn": "9791124248171",
+          "coverImageUrl": "https://image.aladin.co.kr/product/38548/11/cover200/k192135753_1.jpg"
         },
         {
           "title": "안녕이라 그랬어",
@@ -1500,333 +1506,235 @@
     }
   },
   "keywords": {
-    "month": "2026-09",
+    "month": "2026-11",
     "items": [
       {
-        "word": "테오",
+        "word": "설민석의 한국사 대모험",
         "books": [
           {
-            "title": "테오도루 24번지",
-            "author": "손서은",
-            "isbn": "9788954639446",
-            "coverImageUrl": "https://image.aladin.co.kr/product/7605/78/cover/8954639445_1.jpg"
-          },
-          {
-            "title": "빈센트 반 고흐, 영혼의 그림과 편지들 - 세상에서 나를 이해하는 유일한 사람, 내 동생 테오에게",
-            "author": "빈센트 반 고흐",
-            "isbn": "9791164456598",
-            "coverImageUrl": "https://image.aladin.co.kr/product/31396/41/cover/k112832107_1.jpg"
-          },
-          {
-            "title": "테오",
-            "author": "앨런 레비",
-            "isbn": "9791175772892",
-            "coverImageUrl": "https://shopping-phinf.pstatic.net/main_6055035/60550358682.20260623071214.jpg"
-          },
-          {
-            "title": "테오의 여행",
-            "author": "카트린 클레망",
-            "isbn": "9788972884224",
-            "coverImageUrl": "https://image.aladin.co.kr/product/2443/58/cover/8972884227_1.jpg"
-          },
-          {
-            "title": "테오는 용감해",
-            "author": "에르하르트 디틀",
-            "isbn": "9788982813979",
-            "coverImageUrl": "https://image.aladin.co.kr/product/28/50/cover/8982813977_1.gif"
-          },
-          {
-            "title": "테오와 그림자",
-            "author": "에바 무스친스키",
-            "isbn": "9788991296794",
-            "coverImageUrl": "https://image.aladin.co.kr/product/65/16/cover/8991296793_2.jpg"
-          },
-          {
-            "title": "테오와 할머니의 정원",
-            "author": "드니 피에르 필리피",
-            "isbn": "9788937810824",
-            "coverImageUrl": "https://image.aladin.co.kr/product/27/60/cover/8937810824_1.gif"
-          },
-          {
-            "title": "테오 엡스타인에게 배우는 33역량",
-            "author": "신호종",
-            "isbn": "9791161650012",
-            "coverImageUrl": "https://image.aladin.co.kr/product/10835/44/cover/k992530653_1.jpg"
+            "title": "설민석의 한국사 대모험",
+            "author": "설민석",
+            "isbn": "9791195794799",
+            "coverImageUrl": "https://image.aladin.co.kr/product/10016/32/cover/k512536564_2.jpg"
           }
         ]
       },
       {
-        "word": "독서",
+        "word": "단어",
         "books": [
           {
-            "title": "공부머리 독서법",
-            "author": "최승필",
-            "isbn": "9791196316808",
-            "coverImageUrl": "https://image.aladin.co.kr/product/14131/58/cover/k722532337_1.jpg"
+            "title": "여덟 단어",
+            "author": "박웅현",
+            "isbn": "9788956056531",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/072/024/07202413.jpg?type=m1&udate=20140911"
           },
           {
-            "title": "청춘의 독서",
-            "author": "유시민",
-            "isbn": "9788901101569",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/060/964/06096491.jpg?type=m1&udate=20170801"
+            "title": "단어수집가",
+            "author": "피터 레이놀즈",
+            "isbn": "9788954651721",
+            "coverImageUrl": "https://image.aladin.co.kr/product/15220/30/cover/8954651720_1.jpg"
           },
           {
-            "title": "독서 천재가 된 홍대리",
-            "author": "이지성",
-            "isbn": "9788963706320",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/067/251/06725154.jpg?type=m1&udate=20130405"
+            "title": "단어의 여왕",
+            "author": "신소영",
+            "isbn": "9788949121963",
+            "coverImageUrl": "https://image.aladin.co.kr/product/28756/71/cover/8949121964_1.jpg"
           },
           {
-            "title": "쾌락독서",
-            "author": "문유석",
-            "isbn": "9788954653848",
-            "coverImageUrl": "https://image.aladin.co.kr/product/17554/20/cover/8954653847_1.jpg"
+            "title": "놓지 마 초등 영단어",
+            "author": "신태훈",
+            "isbn": "9791190786768",
+            "coverImageUrl": "https://image.aladin.co.kr/product/24249/81/cover/k502630360_1.jpg"
           },
           {
-            "title": "1시간에 1권 퀀텀 독서법",
-            "author": "김병완",
-            "isbn": "9788935211609",
-            "coverImageUrl": "https://image.aladin.co.kr/product/10539/30/cover/8935211605_1.jpg"
+            "title": "아이 마음을 읽는 단어",
+            "author": "새벽달",
+            "isbn": "9791188700493",
+            "coverImageUrl": "https://image.aladin.co.kr/product/20406/86/cover/k142635253_1.jpg"
           },
           {
-            "title": "이동진 독서법",
-            "author": "이동진",
-            "isbn": "9788959135264",
-            "coverImageUrl": "https://image.aladin.co.kr/product/11061/76/cover/8959135267_2.jpg"
+            "title": "보편의 단어",
+            "author": "이기주",
+            "isbn": "9791195522170"
           },
           {
-            "title": "독서 퀴즈 대회",
-            "author": "전은지",
-            "isbn": "9791158360566",
-            "coverImageUrl": "https://image.aladin.co.kr/product/12281/92/cover/k792531959_1.jpg"
+            "title": "영어는 3단어로",
+            "author": "나카야마 유키코",
+            "isbn": "9791186560464",
+            "coverImageUrl": "https://image.aladin.co.kr/product/11256/39/cover/k012531792_3.jpg"
           },
           {
-            "title": "아홉 살 독서 수업",
-            "author": "한미화",
-            "isbn": "9791190030137",
-            "coverImageUrl": "https://image.aladin.co.kr/product/19832/23/cover/k412635045_1.jpg"
+            "title": "이적의 단어들",
+            "author": "이적",
+            "isbn": "9788934978831",
+            "coverImageUrl": "https://image.aladin.co.kr/product/31728/67/cover/893497883x_2.jpg"
           }
         ]
       },
       {
-        "word": "아들",
+        "word": "생물",
         "books": [
           {
-            "title": "아들 때문에 미쳐버릴 것 같은 엄마들에게",
-            "author": "최민준",
-            "isbn": "9788952234650",
-            "coverImageUrl": "https://image.aladin.co.kr/product/9029/34/cover/8952234650_1.jpg"
+            "title": "미생물 세계에서 살아남기",
+            "author": "곰돌이 co.",
+            "isbn": "9788937839887",
+            "coverImageUrl": "https://image.aladin.co.kr/product/9029/52/cover/8937839881_1.jpg"
           },
           {
-            "title": "아들아, 돈 공부해야 한다",
-            "author": "정선용",
-            "isbn": "9788925588902",
-            "coverImageUrl": "https://image.aladin.co.kr/product/26802/15/cover/8925588900_1.jpg"
+            "title": "생물도감",
+            "author": "누마가사 와타리",
+            "isbn": "9788934995302",
+            "coverImageUrl": "https://image.aladin.co.kr/product/18995/76/cover/8934995300_1.jpg"
           },
           {
-            "title": "최민준의 아들코칭 백과",
-            "author": "최민준",
-            "isbn": "9791168127531",
-            "coverImageUrl": "https://image.aladin.co.kr/product/32359/47/cover/k882935466_1.jpg"
+            "title": "위험 생물 대백과",
+            "author": "감수: 이마이즈미 타다아키",
+            "isbn": "9791170183945",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/128/796/12879646.jpg?type=m1&udate=20171212"
           },
           {
-            "title": "아빠와 아들",
-            "author": "고대영",
-            "isbn": "9788955820720",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/029/300/02930044.jpg?type=m1&udate=20180619"
+            "title": "괴기 생물 대백과",
+            "author": "크리에이티브·스위트",
+            "isbn": "9791170184072",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/132/580/13258098.jpg?type=m1&udate=20180207"
           },
           {
-            "title": "아들 성교육 하는 법",
-            "author": "손경이",
-            "isbn": "9791130616322",
-            "coverImageUrl": "https://image.aladin.co.kr/product/13821/88/cover/k002532125_1.jpg"
+            "title": "생물학 카페",
+            "author": "이은희",
+            "isbn": "9788988804674",
+            "coverImageUrl": "https://image.aladin.co.kr/product/36/76/cover/8988804678_2.jpg"
           },
           {
-            "title": "아들의 뇌",
-            "author": "곽윤정",
-            "isbn": "9791191347456",
-            "coverImageUrl": "https://image.aladin.co.kr/product/28061/73/cover/k552734635_1.jpg"
+            "title": "Why? 미생물",
+            "author": "허순봉",
+            "isbn": "9788930202602",
+            "coverImageUrl": "https://image.aladin.co.kr/product/716/58/cover/8930202608_1.jpg"
           },
           {
-            "title": "엄마는 아들을 너무 모른다",
-            "author": "창랑",
-            "isbn": "9788991731783",
-            "coverImageUrl": "https://image.aladin.co.kr/product/3561/38/cover/8991731783_2.jpg"
+            "title": "미생물",
+            "author": "봄봄 스토리",
+            "isbn": "9788937887598",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/097/713/09771358.jpg?type=m1&udate=20160215"
           },
           {
-            "title": "아들 도키오",
-            "author": "히가시노 게이고",
-            "isbn": "9788934977056",
-            "coverImageUrl": "https://image.aladin.co.kr/product/23860/56/cover/8934977051_1.jpg"
+            "title": "정브르의 맹독 생물 일기 - 생생체험 자연관찰",
+            "author": "정브르",
+            "isbn": "9791169238397",
+            "coverImageUrl": "https://image.aladin.co.kr/product/32736/67/cover/k522936076_1.jpg"
           }
         ]
       },
       {
-        "word": "야옹이 수영 교실",
+        "word": "하루키",
         "books": [
           {
-            "title": "야옹이 수영 교실",
-            "author": "신현경",
-            "isbn": "9791168341180",
-            "coverImageUrl": "https://image.aladin.co.kr/product/32130/71/cover/k662834301_1.jpg"
+            "title": "무라카미 하루키 잡문집",
+            "author": "무라카미 하루키",
+            "isbn": "9788994343501",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/067/650/06765000.jpg?type=m1&udate=20120903"
           }
         ]
       },
       {
-        "word": "호기심",
+        "word": "가호",
         "books": [
           {
-            "title": "흔한남매의 흔한 호기심",
-            "author": "흔한남매",
-            "isbn": "9791164136032",
-            "coverImageUrl": "https://image.aladin.co.kr/product/25055/39/cover/k002632646_1.jpg"
+            "title": "가호",
+            "author": "무라카미 하루키",
+            "isbn": "9791141691370",
+            "coverImageUrl": "https://image.aladin.co.kr/product/40321/63/cover200/k242131684_2.jpg"
           },
           {
-            "title": "쿠키런 호기심 과학 상식",
-            "author": "임우영",
-            "isbn": "9788926380734",
-            "coverImageUrl": "https://image.aladin.co.kr/product/17687/67/cover/8926380734_1.jpg"
-          },
-          {
-            "title": "호기심 대장",
-            "author": "서지원",
-            "isbn": "9788928307029",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/070/413/07041347.jpg?type=m1&udate=20150803"
-          },
-          {
-            "title": "자두의 호기심 일기장",
-            "author": "캐릭터 원작: 이빈",
-            "isbn": "9791125672241",
-            "coverImageUrl": "https://image.aladin.co.kr/product/10129/12/cover/k212536378_1.jpg"
-          },
-          {
-            "title": "과학 호기심 딱지",
-            "author": "방콕고양이",
-            "isbn": "9788954754057",
-            "coverImageUrl": "https://image.aladin.co.kr/product/25751/79/cover/8954754058_1.jpg"
-          },
-          {
-            "title": "호기심 상식",
-            "author": "박은혜",
-            "isbn": "9788926380826",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/133/485/13348537.jpg?type=m1&udate=20180515"
+            "title": "성 히에로니무스의 가호 아래",
+            "author": "발레리 라르보",
+            "isbn": "9788957332689",
+            "coverImageUrl": "https://image.aladin.co.kr/product/2230/93/cover/8957332685_1.jpg"
           }
         ]
       },
       {
-        "word": "과학",
+        "word": "한국사",
         "books": [
           {
-            "title": "놓지 마 과학!",
-            "author": "글·그림: 신태훈",
-            "isbn": "9788960869646",
-            "coverImageUrl": "https://image.aladin.co.kr/product/8781/70/cover/8960869643_1.jpg"
+            "title": "설민석의 한국사 대모험",
+            "author": "설민석",
+            "isbn": "9791195794799",
+            "coverImageUrl": "https://image.aladin.co.kr/product/10016/32/cover/k512536564_2.jpg"
           },
           {
-            "title": "흔한남매 과학 탐험대",
-            "author": "흔한남매",
-            "isbn": "9788934989257",
-            "coverImageUrl": "https://image.aladin.co.kr/product/27081/54/cover/s542731834_1.jpg"
+            "title": "용선생 만화 한국사",
+            "author": "정상민",
+            "isbn": "9788964359167",
+            "coverImageUrl": "https://image.aladin.co.kr/product/9869/38/cover/896435916x_1.jpg"
           },
           {
-            "title": "놓지 마 과학! 7 - 정신이 모험에 정신 놓다",
-            "author": "신태훈|나승훈",
-            "isbn": "9791162205624",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/135/602/13560214.jpg?type=m1&udate=20180430"
+            "title": "무도 한국사 특강",
+            "author": "설민석",
+            "isbn": "9788954623773",
+            "coverImageUrl": "https://image.aladin.co.kr/product/3501/62/cover/8954623778_2.jpg"
           },
           {
-            "title": "흔한남매 과학 탐험대 3",
-            "author": "흔한남매",
-            "isbn": "9788934983439",
-            "coverImageUrl": "https://image.aladin.co.kr/product/28386/25/cover/8934983434_1.jpg"
+            "title": "그림으로 보는 한국사",
+            "author": "최종순",
+            "isbn": "9788953315433",
+            "coverImageUrl": "https://image.aladin.co.kr/product/2171/28/cover/8953315433_2.jpg"
           },
           {
-            "title": "흔한남매 과학 탐험대 4",
-            "author": "흔한남매",
-            "isbn": "9788934930549",
-            "coverImageUrl": "https://image.aladin.co.kr/product/28932/34/cover/8934930543_1.jpg"
-          }
-        ]
-      },
-      {
-        "word": "퀴즈",
-        "books": [
-          {
-            "title": "어린이 퀴즈",
-            "author": "글·그림: 한날",
-            "isbn": "9791158681609",
-            "coverImageUrl": "https://image.aladin.co.kr/product/18763/25/cover/k532635371_1.jpg"
+            "title": "용선생 처음 한국사",
+            "author": "사회평론 역사연구소",
+            "isbn": "9791162730270",
+            "coverImageUrl": "https://image.aladin.co.kr/product/17779/61/cover/k642534226_1.jpg"
           },
           {
             "title": "어린이 한국사 퀴즈",
             "author": "글·그림: 한날",
             "isbn": "9791158682248",
             "coverImageUrl": "https://image.aladin.co.kr/product/28489/22/cover/k312835124_1.jpg"
-          },
-          {
-            "title": "어린이 세계사 퀴즈",
-            "author": "글·그림 : 한날",
-            "isbn": "9791158682637",
-            "coverImageUrl": "https://image.aladin.co.kr/product/31864/63/cover/k942833426_1.jpg"
-          },
-          {
-            "title": "퀴즈! 과학상식",
-            "author": "신혜영",
-            "isbn": "9791170182856",
-            "coverImageUrl": "https://image.aladin.co.kr/product/8695/57/cover/k102535389_1.jpg"
           }
         ]
       },
       {
-        "word": "아버지",
+        "word": "이상한 지도",
         "books": [
           {
-            "title": "아버지의 해방일지",
-            "author": "정지아",
-            "isbn": "9788936438838",
-            "coverImageUrl": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg"
+            "title": "이상한 지도",
+            "author": "우케쓰",
+            "isbn": "9791192738888",
+            "coverImageUrl": "https://image.aladin.co.kr/product/40065/82/cover200/k122130043_1.jpg"
+          }
+        ]
+      },
+      {
+        "word": "82년생 김지영",
+        "books": [
+          {
+            "title": "82년생 김지영",
+            "author": "조남주",
+            "isbn": "9788937473135",
+            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/112/111/11211133.jpg?type=m1&udate=20180530"
           },
           {
-            "title": "아버지에게 갔었어",
-            "author": "신경숙",
-            "isbn": "9788936434465",
-            "coverImageUrl": "https://image.aladin.co.kr/product/26602/37/cover/8936434462_1.jpg"
+            "title": "82년생 김지영 그리고 74년생 유시민",
+            "author": "이상윤",
+            "isbn": "9791160556193",
+            "coverImageUrl": "https://image.aladin.co.kr/product/13415/73/cover/k262532408_1.jpg"
           },
           {
-            "title": "나의 아버지",
-            "author": "강경수",
-            "isbn": "9791186825044",
-            "coverImageUrl": "https://image.aladin.co.kr/product/8230/68/cover/k602434952_1.jpg"
+            "title": "82년생 김지영 그리고 90년생 김지훈",
+            "author": "이상윤",
+            "isbn": "9791160556278",
+            "coverImageUrl": "https://image.aladin.co.kr/product/17814/43/cover/k572534326_1.jpg"
           },
           {
-            "title": "아버지의 편지",
-            "author": "정약용",
-            "isbn": "9788990369307",
-            "coverImageUrl": "https://image.aladin.co.kr/product/48/92/cover/8990369304_3.jpg"
+            "title": "Kim Jiyoung, Born 1982 (Paperback) - '82년생 김지영' 영문판",
+            "author": "CHO NAM JOO",
+            "isbn": "9781471184307",
+            "coverImageUrl": "https://image.aladin.co.kr/product/17707/42/cover/9781471184307_1.jpg"
           },
           {
-            "title": "나비를 잡는 아버지",
-            "author": "현덕",
-            "isbn": "9788986621860",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/001/804/00180429.jpg?type=m1&udate=20170218"
-          },
-          {
-            "title": "녹색아버지가 떴다",
-            "author": "홍민정",
-            "isbn": "9791187903314",
-            "coverImageUrl": "https://image.aladin.co.kr/product/22897/46/cover/k422636942_1.jpg"
-          },
-          {
-            "title": "아버지의 자전거",
-            "author": "이철환",
-            "isbn": "9788937844867",
-            "coverImageUrl": "https://image.aladin.co.kr/product/328/12/cover/8937844869_1.jpg"
-          },
-          {
-            "title": "책 만들어 주는 아버지",
-            "author": "설흔",
-            "isbn": "9788936455019",
-            "coverImageUrl": "https://bookthumb-phinf.pstatic.net/cover/112/229/11222912.jpg?type=m1&udate=20170723"
+            "title": "82년생 김지영 - 세상 절반의 이야기 - SBS 스페셜",
+            "author": "SBS프로덕션",
+            "isbn": "8809537235969"
           }
         ]
       }

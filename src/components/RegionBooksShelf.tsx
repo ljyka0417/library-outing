@@ -6,6 +6,7 @@ import { BookCard } from './BookCard';
 import { WhereToBorrowSheet } from './WhereToBorrowSheet';
 import { loanLookupEnabled } from '@/api/loanStatus';
 import { booksForRegion, regionsWithBooks } from '@/data/regionBooks';
+import { useHomeFeedVersion } from '@/data/homeFeed';
 import { SIDO_LIST } from '@/data/categories';
 import { bleedRow, useLayout, MODAL_ORIENTATIONS } from '@/hooks/useLayout';
 import { regionName, useT } from '@/i18n';
@@ -36,6 +37,8 @@ export function RegionBooksShelf({
   // 누른 책 — "어디서 빌릴 수 있나요?" 판을 띄운다
   const [asking, setAsking] = useState<Book | null>(null);
   const router = useRouter();
+  // 서버에서 새 자료가 오면 다시 그린다
+  useHomeFeedVersion();
   const books = booksForRegion(region);
   if (!region || books.length === 0) return null;
 

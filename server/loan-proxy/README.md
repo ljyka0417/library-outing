@@ -36,3 +36,13 @@
   책 검색은 하루. 정보나루 하루 500건 한도를 아낀다. KV 무료 한도는 읽기 하루 10만, 쓰기 하루 1천
   (쓰기는 정보나루에 실제로 물은 만큼만 생기므로 500건 한도보다 적다). 처음 만들 때:
   `npx wrangler kv namespace create LOAN_KV` 로 만들고 나온 id 를 wrangler.toml 에 적는다
+
+## 홈 책장 자료 자동 갱신 (`/home`)
+
+홈의 지역별·나이대별 많이 빌린 책, 이달의 키워드, 사서추천을 서버가 6시간마다 한 조각씩 모아 KV 에 둔다(`src/home.js`, 이틀에 한 바퀴). 앱은 `/home` 으로 읽기만 하고, 못 받으면 앱에 담긴 자료를 쓴다.
+
+- 예약 실행은 `wrangler.toml` 의 `[triggers] crons` 다. `npx wrangler deploy` 하면 함께 올라간다.
+- 사서추천에는 비밀 변수가 하나 더 필요하다: `npx wrangler secret put NL_KEY` (없으면 사서추천만 건너뛴다)
+- 새 키워드는 Workers AI(`wrangler.toml` 의 `[ai]`)로 영어·일본어·중국어로 옮겨 함께 둔다. 따로 넣을 키는 없다. 앱에 손으로 옮겨 둔 말(`src/i18n/library-text/keywords.json`)이 있으면 앱은 그것을 먼저 쓴다.
+- 올린 뒤 처음 이틀은 조각이 다 모이지 않았을 수 있다. 그동안 앱은 앱에 담긴 자료를 보여 준다.
+- 바로 한 번 돌려 보려면 Cloudflare 대시보드 → Workers → larchive-loan → Settings → Trigger Events 의 예약 실행에서 실행한다.

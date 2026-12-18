@@ -10,10 +10,12 @@ import {
   booksForAge,
   GENDER_KEYS,
   keywordItems,
+  keywordLabel,
   keywordMonth,
   type AgeKey,
   type GenderKey,
 } from '@/data/trendBooks';
+import { useHomeFeedVersion } from '@/data/homeFeed';
 import { libText } from '@/i18n/libraryText';
 import { bleedRow, useLayout } from '@/hooks/useLayout';
 import { useT, type MessageKey } from '@/i18n';
@@ -71,12 +73,17 @@ export function TrendBooksShelf({
   const router = useRouter();
   const [age, setAge] = useState<AgeKey>(agesWithBooks.includes('20s') ? '20s' : agesWithBooks[0]);
   const [gender, setGender] = useState<GenderKey>('all');
-  const [word, setWord] = useState(keywordItems[0]?.word);
+  // 서버에서 새 자료가 오면 다시 그린다
+  useHomeFeedVersion();
+  const kwItems = keywordItems();
+  const [pickedWord, setWord] = useState<string | undefined>(undefined);
+  // 고른 낱말이 새 달 목록에 없으면 첫 낱말로
+  const word = kwItems.some((k) => k.word === pickedWord) ? pickedWord : kwItems[0]?.word;
   const [asking, setAsking] = useState<Book | null>(null);
 
   const ageBooks = age ? booksForAge(age, gender) : [];
-  const keyword = keywordItems.find((k) => k.word === word);
-  const monthNum = Number(keywordMonth.slice(5, 7));
+  const keyword = kwItems.find((k) => k.word === word);
+  const monthNum = Number(keywordMonth().slice(5, 7));
   const month = lang === 'en' ? MONTH_NAMES[monthNum - 1] ?? String(monthNum) : String(monthNum);
 
   return (
@@ -117,22 +124,25 @@ export function TrendBooksShelf({
         </View>
       ) : null}
 
-      {keywordItems.length ? (
+      {kwItems.length ? (
         <View style={styles.section}>
           <View style={[styles.header, { paddingHorizontal: layout.gutter }]}>
             <Text style={styles.title}>{t('trend.kwTitle')}</Text>
             <Text style={styles.subtitle}>{t('trend.kwSub', { month })}</Text>
           </View>
           <ChipRow contentStyle={styles.chips} style={styles.chipRow}>
-            {keywordItems.map((k) => (
-              <Chip key={k.word} label={`#${libText(k.word, lang)}`} selected={k.word === word} onPress={() => setWord(k.word)} />
+            {kwItems.map((k) => (
+              <Chip key={k.word} label={`#${keywordLabel(k, lang)}`} selected={k.word === word} onPress={() => setWord(k.word)} />
             ))}
           </ChipRow>
           {keyword ? (
             <>
               <Text style={[styles.caption, { paddingHorizontal: layout.gutter }]}>
                 {/* 책 제목은 한국어라, 외국어 화면에서도 제목에 든 한국어 낱말을 함께 적는다 */}
-                {t('trend.kwCaption', { word: lang === 'ko' ? keyword.word : `${keyword.word} (${libText(keyword.word, lang)})` })}
+                {/* 옮긴 말이 없는 낱말은 한국어 낱말만 */}
+                {t('trend.kwCaption', {
+                  word: keywordLabel(keyword, lang) === keyword.word ? keyword.word : `${keyword.word} (${keywordLabel(keyword, lang)})`,
+                })}
               </Text>
               <BookRow books={keyword.books} rowKey={keyword.word} onAsk={setAsking} />
             </>

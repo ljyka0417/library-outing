@@ -11,3 +11,12 @@ compatibility_date = "2026-09-01"
 [[kv_namespaces]]
 binding = "LOAN_KV"
 id = "5a175265d50640debb8a20eb734753bf"
+
+# 홈 책장 자료(지역별·나이대별 많이 빌린 책, 이달의 키워드, 사서추천)를 6시간마다 한 조각씩 모은다 (이틀에 한 바퀴) — src/home.js
+# 사서추천에는 비밀 변수 NL_KEY 가 필요하다: npx wrangler secret put NL_KEY
+[triggers]
+crons = ["0 */6 * * *"]
+
+# 새 키워드를 영어·일본어·중국어로 옮길 때 쓴다 (Workers AI, 무료 한도 안 — 한 달에 낱말 8개쯤) — src/home.js
+[ai]
+binding = "AI"

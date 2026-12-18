@@ -70,11 +70,13 @@ for (const [name, code] of Object.entries(REGIONS)) {
 }
 
 const OUT = path.join(ROOT, 'src/data/region-books.generated.json');
+// 이번에 못 받은 지역은 지난 자료를 그대로 둔다 (정보나루가 한 지역만 빈 응답을 줄 때가 있다 — 그 지역이 책장에서 사라지지 않게)
+const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).regions ?? {} : {};
 fs.writeFileSync(OUT, JSON.stringify({
   _readme: '정보나루 지역별 대출 순위(최근 3개월). 직접 고치지 마세요 — npm run collect-region-books 가 덮어씁니다.',
   _generatedAt: new Date().toISOString(),
   _period: { start: ymd(start), end: ymd(end) },
-  regions,
+  regions: { ...prev, ...regions },
 }, null, 2) + '\n');
 console.log(`\n지역 ${Object.keys(regions).length}/${Object.keys(REGIONS).length}곳 → ${path.relative(ROOT, OUT)}`);
 if (failed.length) console.log(`못 받은 곳: ${failed.join(', ')}`);

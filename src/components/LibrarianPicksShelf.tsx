@@ -6,6 +6,7 @@ import { Chip, ChipRow } from './common';
 import { WhereToBorrowSheet } from './WhereToBorrowSheet';
 import { loanLookupEnabled } from '@/api/loanStatus';
 import { librarianPicks, pickFields, type PickField } from '@/data/librarianPicks';
+import { useHomeFeedVersion } from '@/data/homeFeed';
 import { bleedRow, useLayout } from '@/hooks/useLayout';
 import { useT, type MessageKey } from '@/i18n';
 import { colors, spacing, typography, themedStyles } from '@/theme';
@@ -28,6 +29,8 @@ export function LibrarianPicksShelf({
   const router = useRouter();
   const [field, setField] = useState<PickField>(pickFields[0] ?? 'all');
   const [asking, setAsking] = useState<Book | null>(null);
+  // 서버에서 새 자료가 오면 다시 그린다
+  useHomeFeedVersion();
 
   if (!pickFields.length) return null;
   const books = librarianPicks(field);

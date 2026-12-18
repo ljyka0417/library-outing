@@ -5,7 +5,7 @@ import { nearbyApi } from '@/api/nearbyApi';
 import { formatDistance, isClosedToday, isOpenNow, koreaTime, todayHoursLabel, walkingMinutes } from './openingHours';
 import { parkingFor } from '@/data/parking';
 import { fetchNearbyEvents, isOngoing } from '@/api/culture';
-import { AGE_KEYS, booksForAge, keywordItems, keywordMonth, type AgeKey, type GenderKey } from '@/data/trendBooks';
+import { AGE_KEYS, booksForAge, keywordItems, keywordLabel, keywordMonth, type AgeKey, type GenderKey } from '@/data/trendBooks';
 import { buddyTitle } from '@/data/buddy';
 import { holidayName } from '@/data/holidays';
 import { holidayText, libText, specialtyCategory } from '@/i18n/libraryText';
@@ -1218,11 +1218,12 @@ async function answerQuestion(
   }
 
   // "이번 달 인기 키워드" — 정보나루 지난달 키워드 (미리 모아 둔 것. 그 달 것은 달이 끝나야 나온다)
-  if (ASK_KEYWORDS.test(text) && keywordItems.length) {
-    const monthNum = Number(keywordMonth.slice(5, 7));
+  const kwItems = ASK_KEYWORDS.test(text) ? keywordItems() : [];
+  if (kwItems.length) {
+    const monthNum = Number(keywordMonth().slice(5, 7));
     const month = lang === 'en' ? MONTHS_EN[monthNum - 1] ?? String(monthNum) : String(monthNum);
-    const words = keywordItems.slice(0, 8).map((k) => `#${libText(k.word, lang)}`).join(' ');
-    const first = keywordItems[0];
+    const words = kwItems.slice(0, 8).map((k) => `#${keywordLabel(k, lang)}`).join(' ');
+    const first = kwItems[0];
     return {
       text: tr('bot.keywords', { month, words, first: lang === 'ko' ? first.word : `${first.word} (${libText(first.word, lang)})` }),
       books: first.books.slice(0, 5),

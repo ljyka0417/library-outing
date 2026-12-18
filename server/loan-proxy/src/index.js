@@ -26,6 +26,7 @@ import { bus } from './bus.js';
 import { place } from './place.js';
 import { subway } from './subway.js';
 import { remembered } from './remember.js';
+import { home, scheduledHome } from './home.js';
 
 const ALLOWED = new Set(LIBS);
 const MAX_BOOKS = 10;
@@ -155,6 +156,8 @@ export async function handle(request, env) {
 
   const url = new URL(request.url);
   // 날씨·미세먼지·문화 행사는 공공데이터포털 키(DATA_GO_KR_KEY)를 쓴다 — 정보나루 키 검사보다 먼저
+  // 홈 책장 자료 (예약 실행이 모아 둔 것을 읽기만 한다)
+  if (url.pathname === '/home') return home(env, json);
   if (url.pathname === '/weather') return weather(url, env, json);
   if (url.pathname === '/air') return air(url, env, json);
   if (url.pathname === '/culture' || url.pathname === '/culture/detail') return culture(url, env, json);
@@ -309,7 +312,13 @@ async function search(url, env) {
   return json(body, 200, { 'Cache-Control': 'no-store' });
 }
 
-export default { fetch: handle };
+export { d4l };
+
+export default {
+  fetch: handle,
+  // wrangler.toml 의 crons — 홈 책장 자료를 6시간마다 한 조각씩 모은다 (src/home.js)
+  scheduled: (event, env, ctx) => ctx.waitUntil(scheduledHome(env, d4l, event.scheduledTime)),
+};
 
 /* ── 함께 빌린 책 ────────────────────────────────────────── */
 

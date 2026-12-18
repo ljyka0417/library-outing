@@ -17,6 +17,7 @@ import { WeatherCard } from '@/components/WeatherCard';
 import { libraryApi } from '@/api/libraryApi';
 import { useAsync } from '@/hooks/useAsync';
 import { useAppStore } from '@/store/useAppStore';
+import { loadHomeFeed } from '@/data/homeFeed';
 import { useTabBarPadding } from '@/hooks/useTabBarPadding';
 import { bleedRow, centered, useLayout } from '@/hooks/useLayout';
 import { colors, radius, spacing, typography, themedStyles } from '@/theme';
@@ -39,6 +40,11 @@ const HomeContent = memo(function HomeContent() {
   const bleed = useBleed();
   const { t, lang } = useT();
   const layout = useLayout();
+
+  // 홈 책장 자료(많이 빌린 책·이달의 키워드·사서추천)를 서버에서 받아 온다 — 못 받으면 앱에 담긴 것 그대로
+  useEffect(() => {
+    void loadHomeFeed();
+  }, []);
 
   const featured = useAsync(() => libraryApi.featured(), [], { cacheKey: 'featured' });
   const all = useAsync(() => libraryApi.list(), [], { cacheKey: 'all-libraries' });

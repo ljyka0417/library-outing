@@ -152,7 +152,7 @@ export function candidateIdeas(): Idea[] {
   }
 
   out.push({ k: 'today' }, { k: 'keywords' }, { k: 'closedToday' }, { k: 'myVisits' });
-  if (!keywordItems.length) out.splice(out.findIndex((i) => i.k === 'keywords'), 1);
+  if (!keywordItems().length) out.splice(out.findIndex((i) => i.k === 'keywords'), 1);
   for (const a of agesWithBooks) out.push({ k: 'trendAge', a });
 
   // 비슷한 책 — 20대·30대가 많이 빌린 책 중 제목이 짧은 것 몇 권
