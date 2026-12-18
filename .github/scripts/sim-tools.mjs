@@ -1,0 +1,106 @@
+/**
+ * 듀오 스크린샷 스크립트(.github/scripts/duo-shots.sh)가 쓰는 작은 도구들. 키를 쓰지 않는다.
+ *
+ *   node sim-tools.mjs pick "<기기 이름>" "<런타임 글자>"   ← 표준 입력: xcrun simctl list devices available -j
+ *       그 이름의 시뮬레이터 UDID 를 한 줄로 찍는다. 런타임 글자(예: iOS-27-1)를 주면 그 런타임 것만. 없으면 빈 줄.
+ *
+ *   node sim-tools.mjs typepath "<기기 이름>"                ← 표준 입력: xcrun simctl list devicetypes -j
+ *       그 기기 종류의 묶음(.simdevicetype) 경로를 찍는다.
+ *
+ *   node sim-tools.mjs crash <파일.ips>
+ *       앱이 죽은 기록(.ips)에서 "왜 죽었나"만 추려 찍는다. 읽지 못하면 앞부분을 그대로 찍는다.
+ *
+ *   node sim-tools.mjs menu-candidates <메뉴.tsv>
+ *       시뮬레이터 앱의 메뉴 목록(메뉴<탭>항목[<탭>아래 항목])에서 접기·펼치기로 보이는 항목만 찍는다.
+ */
+import { readFileSync } from 'node:fs';
+
+const [, , cmd, ...args] = process.argv;
+
+function pick(name, runtime) {
+  const list = JSON.parse(readFileSync(0, 'utf8'));
+  for (const [key, devices] of Object.entries(list.devices ?? {})) {
+    if (runtime && !key.includes(runtime)) continue;
+    const hit = (devices ?? []).find((d) => d.name === name && d.isAvailable !== false);
+    if (hit) return hit.udid;
+  }
+  return '';
+}
+
+function typepath(name) {
+  const list = JSON.parse(readFileSync(0, 'utf8'));
+  return (list.devicetypes ?? []).find((t) => t.name === name)?.bundlePath ?? '';
+}
+
+function crash(file) {
+  const raw = readFileSync(file, 'utf8');
+  const out = [];
+  // 첫 줄은 머리(JSON 한 줄), 나머지가 본문(JSON)
+  const cut = raw.indexOf('\n');
+  try {
+    const h = JSON.parse(raw.slice(0, cut));
+    out.push(`앱 ${h.app_name ?? '?'} ${h.app_version ?? ''} (${h.bundleID ?? '?'}) / ${h.os_version ?? ''}`);
+  } catch {
+    // 머리가 없어도 본문을 읽어 본다
+  }
+  let b;
+  try {
+    b = JSON.parse(raw.slice(cut + 1));
+  } catch {
+    return [...out, '(본문을 읽지 못해 앞부분을 그대로 적는다)', raw.slice(0, 1800)].join('\n');
+  }
+  const short = (v, n = 500) => {
+    const s = typeof v === 'string' ? v : JSON.stringify(v);
+    return s && s.length > n ? `${s.slice(0, n)}…` : s;
+  };
+  const exc = b.exception ?? {};
+  out.push(`예외: ${[exc.type, exc.signal, exc.subtype, exc.codes].filter(Boolean).join(' / ')}`);
+  if (b.termination) {
+    const t = b.termination;
+    const parts = [t.namespace, t.indicator, t.code, short(t.reasons), short(t.details)];
+    out.push(`종료: ${parts.filter((v) => v !== undefined && v !== '').join(' / ')}`);
+  }
+  if (b.asi) out.push(`덧붙은 설명: ${short(b.asi, 900)}`);
+  if (b.vmRegionInfo) out.push(`메모리: ${short(String(b.vmRegionInfo).split('\n')[0], 200)}`);
+  const images = b.usedImages ?? [];
+  const frames = (list, n) =>
+    (list ?? [])
+      .slice(0, n)
+      .map((f) => `  ${images[f.imageIndex]?.name ?? '?'}  ${f.symbol ?? `+${f.imageOffset ?? '?'}`}`);
+  if (b.lastExceptionBacktrace?.length) {
+    out.push('마지막 예외가 난 곳:', ...frames(b.lastExceptionBacktrace, 14));
+  }
+  const dead = (b.threads ?? []).find((t) => t.triggered);
+  if (dead) {
+    out.push(`죽은 스레드 (${dead.name ?? dead.queue ?? '이름 없음'}):`, ...frames(dead.frames, 14));
+  }
+  return out.join('\n');
+}
+
+function menuCandidates(file) {
+  const rows = readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.split('\t'))
+    .filter((r) => r.length >= 2 && r[1]);
+  const isParent = (r) => r.length === 2 && rows.some((o) => o.length === 3 && o[0] === r[0] && o[1] === r[1]);
+  const want = /fold|posture|hinge|flex|tent|flat/i;
+  return rows
+    .filter((r) => !isParent(r) && want.test(r.slice(1).join(' ')))
+    .slice(0, 6)
+    .map((r) => r.join('\t'))
+    .join('\n');
+}
+
+try {
+  if (cmd === 'pick') process.stdout.write(`${pick(args[0], args[1] ?? '')}\n`);
+  else if (cmd === 'typepath') process.stdout.write(`${typepath(args[0])}\n`);
+  else if (cmd === 'crash') process.stdout.write(`${crash(args[0])}\n`);
+  else if (cmd === 'menu-candidates') process.stdout.write(`${menuCandidates(args[0])}\n`);
+  else {
+    process.stderr.write('쓰는 법: sim-tools.mjs pick <이름> [런타임] | typepath <이름> | crash <파일> | menu-candidates <파일>\n');
+    process.exit(2);
+  }
+} catch (e) {
+  process.stderr.write(`sim-tools ${cmd}: ${e?.message ?? e}\n`);
+  process.exit(1);
+}
