@@ -263,6 +263,42 @@ index 02cb2c2..fb4a84d 100644
        return () => {
          alive = false;
          sub?.remove();
+diff --git a/app/library/[id].tsx b/app/library/[id].tsx
+index 830a1fb..e8355b6 100644
+--- a/app/library/[id].tsx
++++ b/app/library/[id].tsx
+@@ -1,6 +1,8 @@
+ import React from 'react';
+-import { useLocalSearchParams } from 'expo-router';
+-import { LibraryDetail } from '@/components/LibraryDetail';
++import { Stack, useLocalSearchParams } from 'expo-router';
++import { LibraryDetail, TWO_COLUMN } from '@/components/LibraryDetail';
++import { useLayout } from '@/hooks/useLayout';
++import { colors } from '@/theme';
+ 
+ /**
+  * 도서관 상세 화면.
+@@ -14,5 +16,19 @@ import { LibraryDetail } from '@/components/LibraryDetail';
+  */
+ export default function LibraryDetailScreen() {
+   const { id } = useLocalSearchParams<{ id: string }>();
+-  return <LibraryDetail id={id} />;
++  const layout = useLayout();
++  /*
++   * 위쪽 바의 바탕색을 그 밑에 깔린 화면 색과 맞춘다.
++   *
++   * 한 단 배치(폰)는 사진 아래가 흰 카드라 흰색(surface)이고, 두 단 배치(아이패드, 펼친 접는 아이폰의 가로 자세)는
++   * 화면 바탕색이다. 두 단 배치에서도 흰색으로 두었더니 접는 아이폰 가로 자세에서 맨 위에 흰 띠가 한 줄 보였다
++   * (2026-12-19, iOS 27.2 듀오 시뮬레이터 사진으로 확인).
++   */
++  const wide = layout.width >= TWO_COLUMN;
++  return (
++    <>
++      <Stack.Screen options={{ headerStyle: { backgroundColor: wide ? colors.background : colors.surface } }} />
++      <LibraryDetail id={id} />
++    </>
++  );
+ }
 diff --git a/app/records.tsx b/app/records.tsx
 index b735e75..c410387 100644
 --- a/app/records.tsx
@@ -372,7 +408,7 @@ index 3ae28b1..a4df879 100644
      // 위치를 알면 전부 가까운 순 (즐겨찾기는 줄에 표시만). 모르면 즐겨찾기·최근 본 곳을 앞에
      if (me) return [...COURSE_LIBS].sort((a, b) => distanceMeters(me, a.coords!) - distanceMeters(me, b.coords!)).slice(0, 10);
 diff --git a/src/components/LibraryDetail.tsx b/src/components/LibraryDetail.tsx
-index 2119c1c..1a4b1ff 100644
+index 2119c1c..ffbb1cf 100644
 --- a/src/components/LibraryDetail.tsx
 +++ b/src/components/LibraryDetail.tsx
 @@ -1,5 +1,5 @@
@@ -382,6 +418,15 @@ index 2119c1c..1a4b1ff 100644
  import { useSafeAreaInsets } from 'react-native-safe-area-context';
  import { useRouter } from 'expo-router';
  import { Ionicons } from '@expo/vector-icons';
+@@ -66,7 +66,7 @@ function booksHeading(first: Book, library: Library, lang: Lang) {
+ }
+ 
+ /** 이 폭부터 사진과 정보를 옆으로 나란히 둔다 */
+-const TWO_COLUMN = 900;
++export const TWO_COLUMN = 900;
+ /** 두 단 사이 */
+ const COLUMN_GAP = 28;
+ 
 @@ -484,7 +484,10 @@ export const LibraryDetail = memo(function LibraryDetail({
  
    /* ── 두 단 배치 ───────────────────────────────────────────── */
