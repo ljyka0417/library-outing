@@ -195,6 +195,15 @@ export function WhereToBorrowSheet({
           </View>
 
           <ScrollView style={styles.body} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          {/* 사서의 추천 글 (국립중앙도서관 사서추천도서) — 사서가 쓴 글이라 앞부분만 옮기고 출처를 적는다 */}
+          {book.librarianNote ? (
+            <View style={styles.about}>
+              <Text style={styles.aboutTitle}>{t('picks.note')}</Text>
+              <Text style={styles.aboutText}>{book.librarianNote}</Text>
+              <Text style={styles.pickSource}>{t('picks.source')}</Text>
+            </View>
+          ) : null}
+
           {/* 책 소개 — 세 줄로 접어 두고 누르면 펼친다. 소개 글은 카카오가 준 앞부분이라 끝에 … */}
           {info?.contents ? (
             <Pressable
@@ -342,6 +351,11 @@ const styles = themedStyles(() => ({
     ...typography.tiny,
     color: colors.primary,
     fontWeight: '700',
+  },
+  pickSource: {
+    ...typography.tiny,
+    color: colors.textMuted,
+    marginTop: 4,
   },
   aboutSource: {
     ...typography.tiny,

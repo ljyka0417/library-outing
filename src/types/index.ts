@@ -118,6 +118,8 @@ export interface Book {
   isbns?: string[];
   /** 이 책이 어울리는 주제 */
   category: CategoryId;
+  /** 사서가 쓴 추천 글의 앞부분 (국립중앙도서관 사서추천도서에만 있다) */
+  librarianNote?: string;
   /** 실제 대출 순위. 주제별 일반 추천에는 없다. */
   rank?: number;
   /**

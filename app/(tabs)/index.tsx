@@ -7,6 +7,7 @@ import { CategoryGrid } from '@/components/CategoryGrid';
 import { LibraryCard } from '@/components/LibraryCard';
 import { RegionBooksShelf } from '@/components/RegionBooksShelf';
 import { TrendBooksShelf } from '@/components/TrendBooksShelf';
+import { LibrarianPicksShelf } from '@/components/LibrarianPicksShelf';
 import { Mascot } from '@/components/Mascot';
 import { SearchBar } from '@/components/SearchBar';
 import { SectionHeader } from '@/components/common';
@@ -113,19 +114,6 @@ const HomeContent = memo(function HomeContent() {
           />
         </View>
 
-        {/* QR 안내 배너 - 책과 앱을 잇는 핵심 동선이라 홈 상단에 고정 노출.
-            아이콘은 검게 둔다. 실제 QR 이 검은색이라, 흐린 갈색보다
-            "이게 QR 이야기구나" 가 한눈에 읽힌다. */}
-        <View style={[styles.qrBanner, { marginHorizontal: layout.gutter }]}>
-          <View style={styles.qrIcon}>
-            <Ionicons name="qr-code" size={20} color={colors.black} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.qrTitle}>{t('home.qrTitle')}</Text>
-            <Text style={styles.qrBody}>{t('home.qrBody')}</Text>
-          </View>
-        </View>
-
         {/* 오늘 날씨 + 달곰이 한마디 — 홈에 올 때마다 무작위로 고른 도서관 자리. 날씨를 모르면 안 그린다 */}
         {weatherSpot ? (
           <View style={{ marginHorizontal: layout.gutter, marginBottom: spacing.xxl }}>
@@ -182,6 +170,9 @@ const HomeContent = memo(function HomeContent() {
 
         {/* 나이대별 많이 빌린 책 · 이달의 키워드 (정보나루, 미리 모아 둔 것). 책을 누르면 고른 지역에서 어디서 빌릴지 */}
         <TrendBooksShelf region={bookRegion} onRegionChange={setPickedRegion} />
+
+        {/* 사서가 추천하는 책 (국립중앙도서관 사서추천도서, 미리 모아 둔 것) */}
+        <LibrarianPicksShelf region={bookRegion} onRegionChange={setPickedRegion} />
 
         {/* 최근 본 도서관 */}
         {recentLibraries.length > 0 ? (
@@ -246,33 +237,6 @@ const styles = themedStyles(() => ({
   headline: {
     ...typography.h1,
     color: colors.text,
-  },
-  qrBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginHorizontal: spacing.xl,
-    marginBottom: spacing.xxl,
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.brownSoft,
-  },
-  qrIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: radius.sm,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  qrTitle: {
-    ...typography.captionBold,
-    color: colors.text,
-  },
-  qrBody: {
-    ...typography.tiny,
-    color: colors.brown,
-    marginTop: 1,
   },
   section: {
     marginBottom: spacing.xxl,
