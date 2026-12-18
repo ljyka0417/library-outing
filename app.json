@@ -4,8 +4,8 @@
     "name": "라키브",
     "//slug": "EAS 프로젝트를 가리키는 값이라 바꾸면 빌드가 다른 프로젝트로 붙는다. 표시 이름과 무관하므로 그대로 둔다.",
     "slug": "library-outing",
-    "version": "1.0.0",
-    "//orientation": "폰은 세로, 태블릿은 회전 (2026-10-05). 아이폰은 아래 ios.infoPlist 의 UISupportedInterfaceOrientations 로 세로 고정, 아이패드는 ~ipad 로 전부 허용. 안드로이드는 앱 설정으로 폰·태블릿을 못 나눠서 app/_layout.tsx 가 화면 크기를 보고 폰만 세로로 잠근다(expo-screen-orientation).",
+    "version": "1.0.1",
+    "//orientation": "폰은 세로, 태블릿·펼친 접는 폰은 회전. 설정은 모든 방향을 허락하고(아이폰은 아래 ios.infoPlist, 아이패드는 ~ipad), app/_layout.tsx 가 화면 크기를 보고 작은 화면만 세로로 잠근다(expo-screen-orientation). 아이폰도 같은 방식인 까닭: 접는 아이폰(듀오)의 펼친 화면은 가로가 기본이다 (2026-10-07).",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -37,7 +37,7 @@
           "nmap",
           "kakaomap"
         ],
-        "//UISupportedInterfaceOrientations~ipad": "위 orientation:portrait 은 아이폰용이다. 아이패드는 어느 방향으로 들어도 이상하지 않아야 한다 — 거치대에 가로로 세워 두고 쓰는 사람이 많고, 심사자도 가로로 열어 본다. ~ipad 접미사가 붙은 키는 아이패드에서만 적용되므로 아이폰은 세로 고정 그대로다. 화면은 이미 폭을 따라가므로(useLayout) 가로로 돌아가도 레이아웃이 따라온다.",
+        "//UISupportedInterfaceOrientations~ipad": "아이패드는 어느 방향으로 들어도 이상하지 않아야 한다 — 거치대에 가로로 세워 두고 쓰는 사람이 많고, 심사자도 가로로 열어 본다. ~ipad 접미사가 붙은 키는 아이패드에서만 적용된다(거꾸로 든 세로까지 허락). 화면은 이미 폭을 따라가므로(useLayout) 가로로 돌아가도 레이아웃이 따라온다.",
         "UISupportedInterfaceOrientations~ipad": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationPortraitUpsideDown",
@@ -91,6 +91,16 @@
     "plugins": [
       "expo-router",
       "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "//": "안드로이드 출시 빌드에서 안 쓰는 코드·리소스를 덜어 낸다(R8). 구글 플레이가 요구한다. 켠 뒤에는 출시 빌드로 지도·위치·아이콘 길게 누르기 메뉴를 다시 확인한다.",
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
       "expo-screen-orientation",
       [
         "expo-quick-actions",

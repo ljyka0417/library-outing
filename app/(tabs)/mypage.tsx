@@ -155,7 +155,7 @@ export default function MyPageScreen() {
  * npm run geocode / enrich / collect-nearby 를 돌린 뒤 여기서 확인한다.
  */
 /** 기기에 들어간 코드를 눈으로 확인하는 표시. 새 코드를 올릴 때마다 바꾼다 */
-const BUILD_MARK = '10-07 아이폰 듀오 회전';
+const BUILD_MARK = '12-18 1.0.1 책장 자동 갱신';
 
 function DataStatus() {
   const d = dataCompleteness();
