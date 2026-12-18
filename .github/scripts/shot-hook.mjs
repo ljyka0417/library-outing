@@ -14,11 +14,8 @@
  * 하는 일:
  *   - src/shot/useShotRoute.ts 를 새로 만든다
  *   - app/_layout.tsx 에 그것을 부르는 두 줄을 넣는다
- *   - (8회차) 탭바 방식을 실행할 때 붙이는 말로 바꿔 볼 수 있게 한다 — 듀오의 펼친 가로 자세에서
- *     탭바가 안 보이는 까닭을 찾으려는 것:
- *       -shotTabs tabSidebar | tabBar | automatic | ours      -shotMin off
- *     src/shot/shotFlags.ts 를 만들고, app/(tabs)/_layout.tsx 와 src/hooks/useNativeTabs.ts 에서 그 값을 읽게 한다.
- *     붙이는 말이 없으면 앱은 저장소의 코드와 똑같이 움직인다.
+ *   - (9회차) 앱이 지금 보는 화면 크기·안전 영역·탭바 방식·주소를 앱 저장소의 shot-debug 에 적어 둔다.
+ *     촬영 스크립트가 사진마다 그 값을 읽어 기록에 남긴다 — 접고 펼 때 무엇이 바뀌는지 보려는 것.
  * 넣을 자리를 정확히 한 번 찾지 못하면 아무것도 바꾸지 않고 오류로 끝난다.
  * 스토어에 올리는 앱(EAS 빌드)은 이 스크립트를 돌리지 않으므로 이 길잡이가 들어가지 않는다.
  */
@@ -26,48 +23,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const LAYOUT = 'app/_layout.tsx';
 const HOOK = 'src/shot/useShotRoute.ts';
-const TABS = 'app/(tabs)/_layout.tsx';
-const NATIVE = 'src/hooks/useNativeTabs.ts';
-const FLAGS = 'src/shot/shotFlags.ts';
 
-const flagsSource = `import { Platform, Settings } from 'react-native';
-
-/**
- * 촬영용 스위치 (CI 전용 — .github/scripts/shot-hook.mjs 가 만든 파일).
- * 실행할 때 붙인 말을 읽는다. 붙인 말이 없으면 빈 글자라서 앱은 원래대로 움직인다.
- */
-function read(key: string): string {
-  if (Platform.OS !== 'ios') return '';
-  try {
-    const value: unknown = Settings.get(key);
-    return typeof value === 'string' ? value : '';
-  } catch {
-    return '';
-  }
-}
-
-/** -shotTabs tabSidebar | tabBar | automatic | ours */
-export const SHOT_TABS = read('shotTabs');
-/** -shotMin off */
-export const SHOT_MIN = read('shotMin');
-
-/** 넓으면 사이드바로 바뀌기 — 원래 값은 true */
-export function shotSidebarAdaptable(): boolean | undefined {
-  if (SHOT_TABS === 'tabBar') return false;
-  if (SHOT_TABS === 'automatic') return undefined;
-  return true;
-}
-
-/** 스크롤하면 작아지기 — 원래 값은 onScrollDown */
-export function shotMinimize(): 'onScrollDown' | undefined {
-  return SHOT_MIN === 'off' ? undefined : 'onScrollDown';
-}
-`;
-
-const hookSource = `import { useEffect, useRef } from 'react';
-import { Platform, Settings } from 'react-native';
+const hookSource = `import { useContext, useEffect, useRef } from 'react';
+import { Platform, Settings, useWindowDimensions } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useRootNavigationState, useRouter } from 'expo-router';
+import { usePathname, useRootNavigationState, useRouter } from 'expo-router';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { useNativeTabs } from '@/hooks/useNativeTabs';
 
 /**
  * 촬영용 길잡이 (CI 전용 — .github/scripts/shot-hook.mjs 가 만든 파일).
@@ -77,6 +39,25 @@ export function useShotRoute(ready: boolean) {
   const router = useRouter();
   const navigationKey = useRootNavigationState()?.key;
   const done = useRef(false);
+
+  // 지금 보는 화면 크기 · 안전 영역 · 탭바 방식 · 주소를 적어 둔다 (촬영 스크립트가 읽는다)
+  const { width, height } = useWindowDimensions();
+  const insets = useContext(SafeAreaInsetsContext);
+  const native = useNativeTabs();
+  const pathname = usePathname();
+  const top = Math.round(insets?.top ?? -1);
+  const right = Math.round(insets?.right ?? -1);
+  const bottom = Math.round(insets?.bottom ?? -1);
+  const left = Math.round(insets?.left ?? -1);
+  useEffect(() => {
+    const line =
+      'w' + Math.round(width) + ' h' + Math.round(height) +
+      ' T' + top + ' R' + right + ' B' + bottom + ' L' + left +
+      ' tabs=' + (native ? 'apple' : 'ours') + ' at=' + pathname;
+    AsyncStorage.setItem('shot-debug', line).catch(() => {
+      // 못 적어도 앱은 그대로 돈다
+    });
+  }, [width, height, top, right, bottom, left, native, pathname]);
 
   useEffect(() => {
     if (!ready || !navigationKey || done.current) return;
@@ -118,13 +99,6 @@ export function useShotRoute(ready: boolean) {
 }
 `;
 
-/** find 가 정확히 한 번 있을 때만 put 으로 바꾼다 */
-function replaceOnce(source, find, put) {
-  const count = source.split(find).length - 1;
-  if (count !== 1) throw new Error(`'${find}' 가 ${count} 번 나와요 (한 번이어야 해요)`);
-  return source.replace(find, () => put);
-}
-
 /** find 가 정확히 한 번 있을 때만 그 뒤에 add 를 붙인다 */
 function addAfter(source, find, add) {
   const count = source.split(find).length - 1;
@@ -143,37 +117,10 @@ try {
   );
   layout = addAfter(layout, '  const pathname = usePathname();', `${eol}  useShotRoute(hydrated);`);
 
-  // 탭바 방식 스위치
-  let tabs = readFileSync(TABS, 'utf8');
-  const tabsEol = tabs.includes('\r\n') ? '\r\n' : '\n';
-  tabs = addAfter(
-    tabs,
-    "import { LayoutWidth, SIDEBAR_DOCK, navKind } from '@/hooks/useLayout';",
-    `${tabsEol}import { shotMinimize, shotSidebarAdaptable } from '@/shot/shotFlags';`,
-  );
-  tabs = replaceOnce(
-    tabs,
-    `      minimizeBehavior="onScrollDown"${tabsEol}      sidebarAdaptable${tabsEol}`,
-    `      minimizeBehavior={shotMinimize()}${tabsEol}      sidebarAdaptable={shotSidebarAdaptable()}${tabsEol}`,
-  );
-  let native = readFileSync(NATIVE, 'utf8');
-  const nativeEol = native.includes('\r\n') ? '\r\n' : '\n';
-  native = addAfter(
-    native,
-    "import { Platform } from 'react-native';",
-    `${nativeEol}import { SHOT_TABS } from '@/shot/shotFlags';`,
-  );
-  native = replaceOnce(native, '  return IOS_LIQUID;', "  return IOS_LIQUID && SHOT_TABS !== 'ours';");
-
   mkdirSync('src/shot', { recursive: true });
   writeFileSync(HOOK, hookSource);
-  writeFileSync(FLAGS, flagsSource);
   writeFileSync(LAYOUT, layout);
-  writeFileSync(TABS, tabs);
-  writeFileSync(NATIVE, native);
-  process.stdout.write(
-    `촬영용 길잡이를 넣었어요: ${HOOK} · ${FLAGS} 를 만들고 ${LAYOUT} · ${TABS} · ${NATIVE} 를 고쳤어요.\n`,
-  );
+  process.stdout.write(`촬영용 길잡이를 넣었어요: ${HOOK} 를 만들고 ${LAYOUT} 를 고쳤어요.\n`);
 } catch (e) {
   process.stderr.write(`shot-hook: ${e?.message ?? e}\n`);
   process.exit(1);

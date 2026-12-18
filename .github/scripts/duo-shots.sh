@@ -825,7 +825,7 @@ shoot_set() {
       snap "$udid" "$f" "$d"
     fi
     if lit "$f-d$d.png"; then ok=$((ok + 1)); fi
-    T="${T}$n $key ($route) 앱 살아 있나 $(alive "$udid") · $(read_shots | LC_ALL=en_US.UTF-8 cut -c1-150)$NL"
+    T="${T}$n $key ($route) 앱 살아 있나 $(alive "$udid") · $(shot_debug "$udid") · $(read_shots | LC_ALL=en_US.UTF-8 cut -c1-110)$NL"
   done
   SHOT_OK=$ok
   note notice "$group 사진 $ok / $n 장" "$T"
@@ -955,6 +955,106 @@ cmd_shoot() {
     fi
   fi
   echo "shoot outer=$outer_ok inner=$inner_ok turned=$turned_ok 방법=${how:-없음} 런타임=${used:-없음}" >> "$STATUS"
+  return 0
+}
+
+# shot_debug UDID — 앱(촬영용 길잡이)이 적어 둔 것: 화면 크기 · 안전 영역(T 위 R 오른쪽 B 아래 L 왼쪽) · 탭바 방식 · 주소
+shot_debug() {
+  local data f
+  data=$(xcrun simctl get_app_container "$1" "$BUNDLE_ID" data 2>/dev/null)
+  f="$data/Library/Application Support/$BUNDLE_ID/RCTAsyncLocalStorage_V1/manifest.json"
+  if [ -n "$data" ] && [ -f "$f" ]; then
+    LC_ALL=C grep -a -o '"shot-debug":"[^"]*"' "$f" | head -1 | LC_ALL=C sed 's/^"shot-debug":"//; s/"$//'
+  fi
+}
+
+# cmd_fixtest 라벨 기기 런타임 — 9회차: 탭바 고침이 듀오에서 통하는지 본다.
+# 고침: 접는 아이폰의 안쪽 화면(창 폭 600 이상)에서는 애플 기본 탭바 대신 우리가 그린 위쪽 탭바를 쓴다.
+#   1) 접힌 채로 홈 — 바깥 화면은 예전처럼 애플 탭바(오른쪽 세로 알약)여야 한다
+#   2) 접힌 채로 코스 탭 → 켜 둔 채로 펼치기 → 돌리기 → 다시 접기 — 탭바가 따라 바뀌는지, 보던 탭이 남는지
+#   3) 펼친 채로 일곱 화면 (가로) — 탭바가 보여야 한다. 이름은 스토어 사진과 같게 store-inner-*
+#   4) 돌려서 일곱 화면 (세로) — store-inner-turned-*
+cmd_fixtest() {
+  local label="$1" name="$2" runtime="$3" udid out rc data T="" tag
+  udid=$(pick "$name" "$runtime")
+  if [ -z "$udid" ]; then
+    note notice "고침 확인" "'$name' ($runtime) 시뮬레이터가 없어요."
+    return 0
+  fi
+  tag="$label-fix"
+  if ! xcrun simctl list devices 2>/dev/null | grep "$udid" | grep -q Booted; then boot "$udid"; fi
+  if ! xcrun simctl get_app_container "$udid" "$BUNDLE_ID" app >/dev/null 2>&1; then
+    out=$(limit 300 xcrun simctl install "$udid" "$APP_PATH" 2>&1)
+    rc=$?
+    echo "설치 exit $rc $(printf '%s' "$out" | tail -2 | flat | cut -c1-300)"
+  fi
+  xcrun simctl privacy "$udid" grant location "$BUNDLE_ID" >/dev/null 2>&1
+  xcrun simctl location "$udid" set 37.5663,126.9779 >/dev/null 2>&1
+  data=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null)
+  if [ -z "$data" ] || [ ! -d "$data/Library" ]; then
+    launch "$udid"
+    sleep 20
+    xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
+  fi
+
+  # 1) 접힌 채로 홈
+  set_pose "$udid" "$tag" closed
+  T="[접힌 상태] ${POSE_HOW:-못 만듦}$NL"
+  show "$udid" "/"
+  sleep 22
+  snap "$udid" "shots/duo-9-closed-home" 1
+  T="${T}  홈: $(dims shots/duo-9-closed-home-d1.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+  view_dump "$udid" "closed-apple"
+
+  # 2) 코스 탭을 켜 둔 채로 펼치고 · 돌리고 · 다시 접는다
+  show "$udid" "/course"
+  sleep 22
+  snap "$udid" "shots/duo-9-move-1-closed" 1
+  T="${T}[켜 둔 채로] 1 접힌 채 코스: $(dims shots/duo-9-move-1-closed-d1.png) · $(shot_debug "$udid")$NL"
+  set_pose "$udid" "$tag-move" open
+  if [ -n "$POSE_HOW" ]; then
+    sleep 8
+    snap "$udid" "shots/duo-9-move-2-opened" 3
+    T="${T}  2 펼침 ($POSE_HOW): $(dims shots/duo-9-move-2-opened-d3.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+    out=$(hinge_a "$udid" orient landscape-left)
+    sleep 8
+    snap "$udid" "shots/duo-9-move-3-turned" 3
+    T="${T}  3 돌림 ($out): $(dims shots/duo-9-move-3-turned-d3.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+    hinge_a "$udid" orient portrait >/dev/null 2>&1
+    sleep 6
+    set_pose "$udid" "$tag-move" closed
+    sleep 8
+    snap "$udid" "shots/duo-9-move-4-folded" 1
+    T="${T}  4 다시 접음 (${POSE_HOW:-못 접음}): $(dims shots/duo-9-move-4-folded-d1.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+  else
+    T="${T}  펼치지 못함$NL"
+  fi
+  note notice "고침 확인 — 접고 펴기" "$T"
+
+  # 3) 펼친 채로 일곱 화면 (가로)
+  set_pose "$udid" "$tag" open
+  note notice "$tag 펼치기" "결과: ${POSE_HOW:-실패 — 안쪽 화면이 켜지지 않음}$NL$POSE_LOG"
+  if [ -z "$POSE_HOW" ]; then
+    echo "fixtest inner=0 turned=0" >> "$STATUS"
+    return 0
+  fi
+  shoot_set "$udid" inner 3
+  local inner_ok=$SHOT_OK turned_ok=0
+
+  # 4) 돌려서 일곱 화면 (세로)
+  out=$(hinge_a "$udid" orient landscape-left)
+  sleep 8
+  snap "$udid" "shots/$tag-turn" 3
+  if [ "$(dims "shots/$tag-turn-d3.png")" != "$(dims shots/store-inner-1-home-d3.png)" ]; then
+    shoot_set "$udid" inner-turned 3
+    turned_ok=$SHOT_OK
+  else
+    note notice "$tag 기기 돌리기" "돌려도 사진 크기가 그대로예요 ($out) — 세로 사진은 건너뛰어요."
+  fi
+  hinge_a "$udid" orient portrait >/dev/null 2>&1
+  sleep 4
+  set_pose "$udid" "$tag" closed
+  echo "fixtest inner=$inner_ok turned=$turned_ok" >> "$STATUS"
   return 0
 }
 
@@ -1115,6 +1215,7 @@ case "${1:-}" in
   shoot) shift; cmd_shoot "$@" ;;
   shotverdict) cmd_shotverdict ;;
   tabtest) shift; cmd_tabtest "$@" ;;
+  fixtest) shift; cmd_fixtest "$@" ;;
   verdict) shift; cmd_verdict "$@" ;;
   lognote) shift; cmd_lognote "$@" ;;
   *)

@@ -1,0 +1,163 @@
+diff --git a/app/(tabs)/_layout.tsx b/app/(tabs)/_layout.tsx
+index 7c062d4..b725907 100644
+--- a/app/(tabs)/_layout.tsx
++++ b/app/(tabs)/_layout.tsx
+@@ -1,6 +1,7 @@
+ import React, { useEffect, useState } from 'react';
+-import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
++import { Animated, Easing, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
+ import { useReducedMotion } from 'react-native-reanimated';
++import { useSafeAreaInsets } from 'react-native-safe-area-context';
+ import { Ionicons } from '@expo/vector-icons';
+ import { Tabs, router } from 'expo-router';
+ import { NativeTabs } from 'expo-router/unstable-native-tabs';
+@@ -67,6 +68,7 @@ export default function TabsLayout() {
+   // 앱 아이콘 길게 누르기 메뉴 — 메뉴 글자를 적고, 누르면 그 화면으로
+   useQuickActions();
+   // 스위치를 바꾸면 내비게이터가 통째로 바뀐다. 그때 첫 탭(홈)으로 돌아간다.
++  // 접는 아이폰은 접고 펼 때 바뀐다 — 바깥 화면은 애플 탭바, 안쪽 화면은 우리 탭바 (useNativeTabs 참고).
+   return useNativeTabs() ? <AppleTabs /> : <OurTabs />;
+ }
+ 
+@@ -140,6 +142,7 @@ function AppleTabs() {
+ function OurTabs() {
+   const { t } = useT();
+   const { width } = useWindowDimensions();
++  const insets = useSafeAreaInsets();
+   // 설정에서 「동작 줄이기」를 켠 사람에게는 넘어가는 효과를 주지 않는다
+   const reduceMotion = useReducedMotion();
+   const nav = navKind(width);
+@@ -204,30 +207,48 @@ function OurTabs() {
+ 
+   if (nav === 'bottom') return tabs;
+ 
++  /*
++   * 옆 안전 영역 (iOS).
++   *
++   * 접는 아이폰을 펼쳐 가로로 들면 iOS 27 이 시계·배터리를 화면 오른쪽 세로 띠로 옮기고, 그 폭을
++   * 오른쪽 안전 영역으로 알려 준다. 비우지 않으면 화면 오른쪽 위(언어 단추)가 시계 밑에 깔린다.
++   * 붙여 둔 사이드바는 왼쪽 여백을 스스로 잡는다(TabletSidebar) — 그때는 왼쪽을 여기서 비우지 않는다.
++   * 아이패드는 옆 안전 영역이 0 이라 달라지는 것이 없다.
++   */
++  const sideLeft = Platform.OS === 'ios' && !docked ? insets.left : 0;
++  const sideRight = Platform.OS === 'ios' ? insets.right : 0;
++
+   /*
+    * 사이드바가 붙어 있으면 그만큼 화면이 쓸 폭이 준다. 그 폭을 LayoutWidth 로
+    * 알려 준다. 알려 주지 않으면 화면들이 창 전체 폭을 믿고 사이드바 밑으로 파고든다.
+    * 덮어 띄울 때와 위쪽 탭바일 때는 창 전체를 쓴다.
+    */
+   return (
+-    <View style={[styles.frame, docked && styles.frameRow]}>
+-      {docked ? <TabletSidebar onToggle={() => setOpenChoice(false)} /> : null}
++    <View style={[styles.safe, { paddingLeft: sideLeft, paddingRight: sideRight }]}>
++      <View style={[styles.frame, docked && styles.frameRow]}>
++        {docked ? <TabletSidebar onToggle={() => setOpenChoice(false)} /> : null}
+ 
+-      <TopOverlayContext.Provider value={docked ? 0 : topH}>
+-        <LayoutWidth width={docked ? width - SIDEBAR_WIDTH : width}>
+-          <View style={styles.content}>{tabs}</View>
+-        </LayoutWidth>
+-      </TopOverlayContext.Provider>
++        <TopOverlayContext.Provider value={docked ? 0 : topH}>
++          <LayoutWidth width={(docked ? width - SIDEBAR_WIDTH : width) - sideLeft - sideRight}>
++            <View style={styles.content}>{tabs}</View>
++          </LayoutWidth>
++        </TopOverlayContext.Provider>
+ 
+-      {/* 위쪽 탭바는 본문 **위에** 떠 있다 — 나중에 그려야 위에 온다 */}
+-      {docked ? null : <TabletTopBar onToggle={() => setOpenChoice(true)} onHeight={setTopH} />}
++        {/* 위쪽 탭바는 본문 **위에** 떠 있다 — 나중에 그려야 위에 온다 */}
++        {docked ? null : <TabletTopBar onToggle={() => setOpenChoice(true)} onHeight={setTopH} />}
+ 
+-      {overlay ? <TabletSidebarOverlay onClose={() => setOpenChoice(false)} /> : null}
++        {overlay ? <TabletSidebarOverlay onClose={() => setOpenChoice(false)} /> : null}
++      </View>
+     </View>
+   );
+ }
+ 
+ const styles = themedStyles(() => ({
++  // 옆 안전 영역을 비우는 바깥 틀 — 비운 자리에도 화면 바탕색이 깔린다
++  safe: {
++    flex: 1,
++    backgroundColor: colors.background,
++  },
+   frame: {
+     flex: 1,
+     backgroundColor: colors.background,
+diff --git a/src/components/TabScreen.tsx b/src/components/TabScreen.tsx
+index 470f4bf..04d68e7 100644
+--- a/src/components/TabScreen.tsx
++++ b/src/components/TabScreen.tsx
+@@ -1,6 +1,6 @@
+ import React, { useState, type ReactNode } from 'react';
+-import { StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
++import { Platform, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
++import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
+ import { BlurView } from 'expo-blur';
+ import { SafeAreaView as ControllerSafeAreaView } from 'react-native-screens/experimental';
+ import { LayoutWidth, navKind } from '@/hooks/useLayout';
+@@ -11,6 +11,15 @@ import { currentScheme, themedStyles } from '@/theme';
+ /** 애플 탭바(폰)가 홈 인디케이터 위로 차지하는 높이 — 알약과 그 아래위 틈 */
+ const NATIVE_BAR = 50;
+ 
++/**
++ * 우리 탭바를 쓸 때 옆으로 비울 안전 영역 (iOS 만).
++ *
++ * 접는 아이폰을 펼쳐 가로로 들면 iOS 27 이 시계와 뒤로 가기 단추를 화면 오른쪽 세로 띠로 옮긴다.
++ * 탭 바깥 화면(검색)이 그 밑으로 들어가지 않게 옆도 비운다. 그 밖의 iOS 기기는 이 값이 0 이라
++ * 달라지는 것이 없고, 안드로이드·웹은 예전 그대로 위쪽만 비운다.
++ */
++const SIDE_EDGES: Edge[] = Platform.OS === 'ios' ? ['left', 'right'] : [];
++
+ /**
+  * 화면 끝까지 깔기(bleed). 폰에서 애플 탭바를 쓸 때만 켜진다.
+  *
+@@ -108,7 +117,11 @@ export function TabScreen({
+ 
+   if (!native) {
+     return (
+-      <SafeAreaView style={style} edges={underHeader ? [] : ['top']} pointerEvents={overlay ? 'box-none' : 'auto'}>
++      <SafeAreaView
++        style={style}
++        edges={underHeader ? SIDE_EDGES : ['top', ...SIDE_EDGES]}
++        pointerEvents={overlay ? 'box-none' : 'auto'}
++      >
+         {/* 한 겹 더 — 안전 영역은 padding 이라, 바로 안의 position:absolute 는 그걸 무시하고
+             상태 표시줄 밑으로 올라간다(안드로이드 내 주변 제목이 시계와 겹쳤다) */}
+         <View style={styles.fill} pointerEvents={overlay ? 'box-none' : 'auto'}>
+diff --git a/src/hooks/useNativeTabs.ts b/src/hooks/useNativeTabs.ts
+index 23b2b55..e9c55e5 100644
+--- a/src/hooks/useNativeTabs.ts
++++ b/src/hooks/useNativeTabs.ts
+@@ -1,4 +1,5 @@
+-import { Platform } from 'react-native';
++import { Platform, useWindowDimensions } from 'react-native';
++import { navKind } from './useLayout';
+ 
+ /**
+  * 애플 기본 탭바(NativeTabs)를 쓰고 있는가.
+@@ -13,7 +14,21 @@ import { Platform } from 'react-native';
+  * 모양이라 QR 로 들어온 사람이 보는 화면으로는 맞지 않다.
+  */
+ const IOS_LIQUID = Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) >= 26;
++/** 아이패드가 아닌 iOS 기기 — 아이폰. 접는 아이폰(듀오)도 여기 든다 */
++const IPHONE = Platform.OS === 'ios' && !Platform.isPad;
+ 
+ export function useNativeTabs() {
++  const { width } = useWindowDimensions();
++  /*
++   * 접는 아이폰을 펼친 안쪽 화면(창 폭 600 이상)에서는 애플 기본 탭바를 쓰지 않는다.
++   *
++   * iOS 27 은 접는 아이폰에서 탭바를 화면 오른쪽 세로 띠로 옮긴다. 접힌 바깥 화면과 펼친 세로 자세에서는
++   * 잘 나오는데, 펼친 가로 자세에서는 탭바 자리만 잡히고 아무것도 그려지지 않았다 — 탭을 옮길 길이 없다.
++   * (2026-12-18, iOS 27.2 듀오 시뮬레이터. 사이드바로 바뀌기를 끄거나 iOS 에 맡겨도 똑같았다)
++   * 그래서 안쪽 화면에서는 안드로이드 폴드를 펼쳤을 때처럼 우리가 그린 위쪽 탭바를 쓴다.
++   *
++   * 일반 아이폰은 세로로 잠겨 있어(app/_layout.tsx) 폭이 600 을 넘지 않고, 아이패드는 여기 들지 않는다.
++   */
++  if (IPHONE && navKind(width) === 'tablet') return false;
+   return IOS_LIQUID;
+ }
