@@ -204,6 +204,10 @@ export function LiquidTabBar({ state, descriptors, navigation }: TabBarProps) {
       }
     })
     .onFinalize(() => {
+      // 톡 누르기만 한 경우(끌기를 시작한 적이 없음)에는 건드리지 않는다. onFinalize 는 끌기가 시작되지 않고
+      // 끝나도 불리는데, 그때 아래로 내려가면 지금 탭을 한 번 더 눌렀을 때 방울이 마지막으로 끈 칸
+      // (끈 적이 없으면 홈)으로 가 버린다 — 글자색은 지금 탭인데 방울만 다른 칸에 남는다.
+      if (!dragging.value) return;
       dragging.value = false;
       // 손을 떼면 그 칸에 정확히 맞춰 앉는다
       slide.value = withSpring(draggedIndex.value * itemWidth + INSET, {
