@@ -784,11 +784,12 @@ APPLESCRIPT
   pose_ok open
 }
 
-# show UDID 경로 — 앱을 끄고, "켜지면 이 화면으로" 쪽지를 남기고, 다시 켠다.
+# show UDID 경로 [붙일 말…] — 앱을 끄고, "켜지면 이 화면으로" 쪽지를 남기고, 다시 켠다.
 # 쪽지는 CI 에서만 끼워 넣는 촬영용 길잡이(shot-hook.mjs)가 읽는다. 두 군데에 다 남긴다 —
 # 실행할 때 붙이는 말(-shotRoute)과 앱 저장소(AsyncStorage)의 shot-route. 첫 안내는 본 것으로 해 둔다.
 show() {
   local udid="$1" route="$2" data dir out rc
+  shift 2
   xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
   sleep 1
   data=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null)
@@ -797,7 +798,7 @@ show() {
     mkdir -p "$dir"
     printf '%s%s%s' '{"library-outing-store":"{\"state\":{\"hasSeenOnboarding\":true},\"version\":0}","shot-route":"' "$route" '"}' > "$dir/manifest.json"
   fi
-  out=$(limit 90 xcrun simctl launch "$udid" "$BUNDLE_ID" -shotRoute "$route" 2>&1)
+  out=$(limit 90 xcrun simctl launch "$udid" "$BUNDLE_ID" -shotRoute "$route" "$@" 2>&1)
   rc=$?
   PID=$(printf '%s\n' "$out" | sed -n 's/^.*: \([0-9][0-9]*\)[[:space:]]*$/\1/p' | tail -1)
   LAUNCHED="exit $rc $(printf '%s' "$out" | tail -1 | cut -c1-200)"
@@ -958,6 +959,116 @@ cmd_shoot() {
 }
 
 # cmd_shotverdict — 바깥·안쪽 사진이 다 찍혔나
+# view_dump UDID 이름 — 떠 있는 앱의 화면 구성(뷰 계층)을 적어 둔다. 탭바가 어디에 있는지 보려는 것.
+view_dump() {
+  local udid="$1" name="$2" pid out
+  pid="$PID"
+  if [ -z "$pid" ] || ! ps -p "$pid" >/dev/null 2>&1; then
+    pid=$(pgrep -f "$udid/data/Containers/Bundle/Application/[^/]*/[^/]*\.app/" 2>/dev/null | head -1)
+  fi
+  if [ -z "$pid" ]; then
+    note notice "화면 구성 $name" "앱 프로세스를 못 찾음"
+    return 0
+  fi
+  out=$(limit 180 xcrun lldb --batch -p "$pid" \
+    -o 'expr -l objc -O -- (id)[(id)[(id)[(id)[(id)[UIApplication sharedApplication] connectedScenes] anyObject] keyWindow] traitCollection]' \
+    -o 'expr -l objc -O -- (id)[(id)[(id)[(id)[(id)[(id)[UIApplication sharedApplication] connectedScenes] anyObject] keyWindow] rootViewController] _printHierarchy]' \
+    -o 'expr -l objc -O -- (id)[(id)[(id)[(id)[(id)[UIApplication sharedApplication] connectedScenes] anyObject] keyWindow] recursiveDescription]' \
+    -o 'detach' 2>&1)
+  printf '%s\n' "$out" > "shots/view-$name.txt"
+  note notice "화면 구성 $name" "pid $pid · $(printf '%s\n' "$out" | grep -c .) 줄 (전체는 view-$name.txt)$NL$(printf '%s\n' "$out" | LC_ALL=C grep -a -i -E 'error|SizeClass|TabBar|Sidebar|UITab|Floating' | head -45 | LC_ALL=C cut -c1-210)"
+  return 0
+}
+
+# cmd_tabtest 라벨 기기 런타임 — 탭바가 자세마다 어떻게 보이나.
+# 7회차 사진에서 펼친 가로 자세에만 탭바가 없었다. 탭바 방식을 바꿔 가며 같은 화면(홈)을 찍어 견준다.
+#   tabSidebar       지금 앱 그대로 (넓으면 사이드바로 바뀌기 켬)
+#   tabBar           늘 탭바
+#   automatic        iOS 에 맡김
+#   automatic-nomin  iOS 에 맡김 + 스크롤하면 작아지기 끔
+#   ours             우리가 그린 탭바
+cmd_tabtest() {
+  local label="$1" name="$2" runtime="$3" udid out rc data dir pose variant d f T="" poses=0
+  udid=$(pick "$name" "$runtime")
+  if [ -z "$udid" ]; then
+    note notice "탭바 시험" "'$name' ($runtime) 시뮬레이터가 없어요."
+    return 0
+  fi
+  if ! xcrun simctl list devices 2>/dev/null | grep "$udid" | grep -q Booted; then boot "$udid"; fi
+  if ! xcrun simctl get_app_container "$udid" "$BUNDLE_ID" app >/dev/null 2>&1; then
+    out=$(limit 300 xcrun simctl install "$udid" "$APP_PATH" 2>&1)
+    rc=$?
+    echo "설치 exit $rc $(printf '%s' "$out" | tail -2 | flat | cut -c1-300)"
+  fi
+  xcrun simctl privacy "$udid" grant location "$BUNDLE_ID" >/dev/null 2>&1
+  xcrun simctl location "$udid" set 37.5663,126.9779 >/dev/null 2>&1
+  data=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null)
+  if [ -z "$data" ] || [ ! -d "$data/Library" ]; then
+    launch "$udid"
+    sleep 20
+    xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
+    data=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null)
+  fi
+
+  # 0) 실행할 때 붙인 말이 앱에 닿는지 — 저장소 쪽지는 홈(/), 붙인 말은 마이(/mypage). 마이가 뜨면 닿는 것.
+  set_pose "$udid" "$label-tabs" closed
+  xcrun simctl terminate "$udid" "$BUNDLE_ID" >/dev/null 2>&1
+  sleep 1
+  dir="$data/Library/Application Support/$BUNDLE_ID/RCTAsyncLocalStorage_V1"
+  if [ -n "$data" ] && [ -d "$data" ]; then
+    mkdir -p "$dir"
+    printf '%s' '{"library-outing-store":"{\"state\":{\"hasSeenOnboarding\":true},\"version\":0}","shot-route":"/"}' > "$dir/manifest.json"
+  fi
+  limit 90 xcrun simctl launch "$udid" "$BUNDLE_ID" -shotRoute /mypage >/dev/null 2>&1
+  sleep 22
+  snap "$udid" "shots/duo-8-check-args" 1
+  T="[붙인 말 확인] 홈이 아니라 마이 화면이면 닿는 것 — $(read_shots | LC_ALL=en_US.UTF-8 cut -c1-160)$NL"
+
+  for pose in closed open turned; do
+    case "$pose" in
+      closed)
+        set_pose "$udid" "$label-tabs" closed
+        d=1
+        ;;
+      open)
+        set_pose "$udid" "$label-tabs" open
+        d=3
+        ;;
+      turned)
+        out=$(hinge_a "$udid" orient landscape-left)
+        sleep 8
+        POSE_HOW="돌리기 $out"
+        d=3
+        ;;
+    esac
+    T="${T}[$pose] ${POSE_HOW:-자세를 못 만듦}$NL"
+    if [ -z "$POSE_HOW" ]; then continue; fi
+    poses=$((poses + 1))
+    for variant in tabSidebar tabBar automatic automatic-nomin ours; do
+      f="shots/duo-8-tabs-$pose-$variant"
+      case "$variant" in
+        automatic-nomin) show "$udid" "/" -shotTabs automatic -shotMin off ;;
+        *) show "$udid" "/" -shotTabs "$variant" ;;
+      esac
+      sleep 22
+      snap "$udid" "$f" "$d"
+      T="${T}  $variant: $(dims "$f-d$d.png") 밝기 $(bright "$f-d$d.png") 앱 $(alive "$udid")$NL"
+      # 펼친 가로 자세에서, 지금 방식과 iOS 에 맡긴 방식의 화면 구성을 적어 둔다
+      if [ "$pose" = "open" ]; then
+        case "$variant" in
+          tabSidebar | automatic) view_dump "$udid" "$pose-$variant" ;;
+        esac
+      fi
+    done
+  done
+  hinge_a "$udid" orient portrait >/dev/null 2>&1
+  sleep 4
+  set_pose "$udid" "$label-tabs" closed
+  note notice "탭바 시험" "$T"
+  echo "tabtest poses=$poses" >> "$STATUS"
+  return 0
+}
+
 cmd_shotverdict() {
   local line
   line=$(grep -E '^shoot ' "$STATUS" 2>/dev/null | tail -1)
@@ -1003,6 +1114,7 @@ case "${1:-}" in
   tools) cmd_tools ;;
   shoot) shift; cmd_shoot "$@" ;;
   shotverdict) cmd_shotverdict ;;
+  tabtest) shift; cmd_tabtest "$@" ;;
   verdict) shift; cmd_verdict "$@" ;;
   lognote) shift; cmd_lognote "$@" ;;
   *)

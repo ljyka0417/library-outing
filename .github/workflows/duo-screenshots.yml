@@ -22,6 +22,10 @@
 #   - 화면 옮기기: 시뮬레이터에는 손가락이 없어서, "켜지면 이 화면으로" 쪽지를 읽는 촬영용 길잡이를
 #     여기서만 앱 소스에 끼워 넣는다 (shot-hook.mjs). 스토어에 올리는 앱에는 들어가지 않는다.
 #   - 찍은 사진은 Artifacts 말고도 저장소의 duo-shots-out 가지에 올린다 (로그인 없이 바로 볼 수 있게).
+#   결과: 방법 A(시뮬레이터 안에서 경첩 신호)로 한 번에 펼쳐졌고, 21장이 찍혔다.
+#
+# 8회차: 7회차 사진에서 펼친 가로 자세에만 탭바가 없었다 — 탭바 방식을 바꿔 가며 찍어 까닭을 찾는다.
+#   스토어 사진을 다시 찍을 때는 7회차의 단계(device · shoot · 판정 둘)를 되살린다 (커밋 7fbeff4).
 
 name: 아이폰 듀오 스크린샷
 
@@ -122,12 +126,10 @@ jobs:
       - name: 접기·펼치기 도구 만들기
         run: bash .github/scripts/duo-shots.sh tools
 
-      - name: 듀오에서 켜 보기
-        run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
-
-      # 앞의 iOS 판에서 펼치기가 안 되면 다음 판으로 넘어간다
-      - name: 스토어 사진 찍기 (바깥 화면 · 펼친 안쪽 화면)
-        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
+      # 8회차: 스토어 사진은 7회차에서 나왔다 (바깥 7 · 안쪽 세로 7 · 안쪽 가로 7).
+      # 그런데 펼친 가로 자세에서만 탭바가 안 보였다. 탭바 방식을 바꿔 가며 세 자세를 찍어 까닭을 찾는다.
+      - name: 탭바 시험 (접힌 바깥 · 펼친 가로 · 펼친 세로)
+        run: bash .github/scripts/duo-shots.sh tabtest "duo" "iPhone Duo" "iOS-27-2"
 
       - name: 사진 크기 정리
         if: always()
@@ -168,7 +170,7 @@ jobs:
           rm -rf "$OUT"
           mkdir -p "$OUT"
           cp shots/store-*.png shots/duo-[0-9]*.png shots/duo-hub-*.png "$OUT/" 2>/dev/null || true
-          cp shots/notes.txt shots/sizes.md shots/status.txt shots/ocr.txt shots/hub-ui.txt "$OUT/" 2>/dev/null || true
+          cp shots/notes.txt shots/sizes.md shots/status.txt shots/ocr.txt shots/hub-ui.txt shots/view-*.txt "$OUT/" 2>/dev/null || true
           cd "$OUT"
           if [ -z "$(ls 2>/dev/null)" ]; then
             echo "올릴 것이 없어요."
@@ -186,9 +188,3 @@ jobs:
           echo "올렸어요: https://github.com/${GITHUB_REPOSITORY}/tree/duo-shots-out"
           ls -l
 
-      - name: 판정 — 듀오에서 앱이 떠 있었나
-        run: bash .github/scripts/duo-shots.sh verdict "duo"
-
-      - name: 판정 — 바깥·안쪽 사진이 다 찍혔나
-        if: always()
-        run: bash .github/scripts/duo-shots.sh shotverdict
