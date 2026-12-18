@@ -1,0 +1,158 @@
+# 아이폰 듀오 스크린샷 (시험용)
+#
+# GitHub 의 클라우드 맥(Xcode 27)에서 앱을 시뮬레이터용으로 빌드하고,
+# 아이폰 듀오 시뮬레이터에 깔아 화면을 찍는다. 찍은 사진은 실행 결과의
+# Artifacts 에서 내려받는다.
+#
+# - 키·인증서를 쓰지 않는다. (시뮬레이터 빌드는 서명이 필요 없고, 앱은 키 없이
+#   우리 Cloudflare 서버만 부른다) 이 저장소는 공개라 기록도 공개된다. 여기에 키를 넣지 말 것.
+# - 스토어에 올리는 앱과는 관계없다. 정식 빌드는 지금처럼 EAS 로 한다.
+
+name: 아이폰 듀오 스크린샷
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/duo-screenshots
+    paths:
+      - .github/workflows/duo-screenshots.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duo-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUNDLE_ID: com.libraryouting.app
+  DEVICE_NAME: iPhone Duo
+  # 딥링크로 열어 볼 도서관 (서울도서관)
+  LIBRARY_ID: seoul-library
+
+jobs:
+  screenshots:
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.20.0
+          cache: npm
+
+      - name: Xcode 와 시뮬레이터 확인
+        run: |
+          xcodebuild -version
+          mkdir -p shots
+          {
+            echo "== 듀오 기기 종류 =="
+            xcrun simctl list devicetypes | grep -i duo || echo "(없음)"
+            echo "== 쓸 수 있는 듀오 기기 =="
+            xcrun simctl list devices available | grep -i -B8 duo || echo "(없음)"
+            echo "== simctl 명령 목록 =="
+            xcrun simctl help 2>&1 | head -80
+          } | tee shots/simulator-info.txt
+
+      - name: 패키지 설치
+        run: npm ci
+
+      - name: iOS 프로젝트 만들기 (prebuild)
+        env:
+          CI: "1"
+        run: npx expo prebuild --platform ios --clean
+
+      - name: 시뮬레이터용 앱 빌드 (Release)
+        run: |
+          set -o pipefail
+          WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          echo "workspace=$WORKSPACE scheme=$SCHEME"
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tail -40
+          APP=$(find build/Build/Products/Release-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP"
+          echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+
+      - name: 아이폰 듀오 켜기
+        run: |
+          UDID=$(xcrun simctl list devices available -j \
+            | jq -r --arg n "$DEVICE_NAME" '[.devices[][] | select(.name == $n)][0].udid // empty')
+          if [ -z "$UDID" ]; then
+            echo "::error::'$DEVICE_NAME' 시뮬레이터를 찾지 못했어요. shots/simulator-info.txt 를 보세요."
+            exit 1
+          fi
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          {
+            echo "== 화면(디스플레이) 목록 =="
+            xcrun simctl io "$UDID" enumerate 2>&1 || true
+            echo "== io 도움말 =="
+            xcrun simctl io 2>&1 | head -60 || true
+            echo "== ui 도움말 =="
+            xcrun simctl ui 2>&1 | head -40 || true
+          } | tee -a shots/simulator-info.txt
+          # 스토어 사진처럼: 9:41, 배터리 가득
+          xcrun simctl status_bar "$UDID" override --time "9:41" \
+            --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+
+      - name: 앱 깔고 화면 찍기
+        run: |
+          shot() { sleep "${2:-8}"; xcrun simctl io "$UDID" screenshot "shots/$1.png"; }
+          xcrun simctl install "$UDID" "$APP_PATH"
+          # 위치 권한을 미리 허락하고, 위치를 서울시청으로 둔다
+          xcrun simctl privacy "$UDID" grant location "$BUNDLE_ID" || true
+          xcrun simctl location "$UDID" set 37.5663,126.9779 || true
+
+          # 1) 처음 켰을 때 (첫 안내 화면이 나오는 게 정상)
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          shot 01-first-launch 20
+
+          # 2) 도서관 상세 — 딥링크로 열면 첫 안내를 건너뛴다
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+          xcrun simctl openurl "$UDID" "libraryapp://library/$LIBRARY_ID"
+          shot 02-library-detail 20
+
+          # 3) 다른 화면들 — 첫 안내를 아직 안 넘겨서 안내 화면으로 돌아갈 수 있다 (시험)
+          for route in nearby course chat search; do
+            xcrun simctl openurl "$UDID" "libraryapp://$route" || true
+            shot "03-$route" 10 || true
+          done
+
+      - name: 사진 크기 정리
+        if: always()
+        run: |
+          {
+            echo "### 아이폰 듀오 스크린샷"
+            echo ""
+            echo "| 파일 | 가로 | 세로 |"
+            echo "|---|---|---|"
+            for f in shots/*.png; do
+              [ -e "$f" ] || continue
+              w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
+              h=$(sips -g pixelHeight "$f" | awk '/pixelHeight/{print $2}')
+              echo "| $(basename "$f") | $w | $h |"
+            done
+            echo ""
+            echo "스토어가 요구하는 크기(기록): 바깥 1398×2034, 안쪽 1878×2670"
+          } | tee -a "$GITHUB_STEP_SUMMARY" shots/sizes.md
+
+      - name: 결과 올리기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duo-screenshots
+          path: shots/
+          if-no-files-found: warn
+          retention-days: 14
