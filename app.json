@@ -98,6 +98,10 @@
           "android": {
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true
+          },
+          "//ios": "iOS 27 SDK(Xcode 27)로 만든 앱은 새 화면 방식(UIScene)을 써야 켜진다. 끄면 Xcode 27 빌드가 실행 직후 꺼진다. expo 57.0.23 이상이 필요하고, SDK 58 로 올리면 기본으로 들어가므로 이 줄은 지워도 된다.",
+          "ios": {
+            "enableSceneSupport": true
           }
         }
       ],
@@ -113,6 +117,7 @@
           }
         }
       ],
+      "./plugins/withKeepQuickActionIcons",
       [
         "expo-location",
         {
