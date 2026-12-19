@@ -41,6 +41,9 @@
 #     ② 애플 탭바 그대로                                      — 두 화면 · 세 자세     store-plain-*
 #     ③ 우리가 그린 알약 (-lkTabs ours, 16회차의 모양)         — 한 화면 · 세 자세     store-ours-*
 #   기록의 bars=a/b 는 "답을 바꾼 클래스 수 / iOS 가 물어본 횟수" — b 가 0 이면 iOS 가 그 답을 안 쓴다는 뜻.
+#   결과: 세 모양 다 화면 전체 + 탭바 아래. 사용자가 ②(가운데에 모인 탭바 — iOS 가 놓는 그대로)로 정했다.
+# 18회차 (1.0.2 후보 확인): 시험용 조각과 스위치를 다 빼고 **내보낼 코드 그대로** 찍는다
+#   (플러그인 withHorizontalBars 가 만든 조각 그대로). 일곱 화면 · 세 자세 + 앱을 켜 둔 채로 접고 펴기.
 
 name: 아이폰 듀오 스크린샷
 
@@ -121,14 +124,6 @@ jobs:
             exit 1
           }
 
-      # 17회차: 플러그인이 만든 조각을 스위치와 기록이 달린 시험용으로 바꾼다 (이 빌드에서만)
-      - name: 세로 막대 조각을 시험용으로 바꾸기
-        run: |
-          F=$(ls ios/*/LKHorizontalBars.m | head -1)
-          test -n "$F"
-          cp .github/scripts/LKHorizontalBars.experiment.m "$F"
-          echo "바꿨어요: $F"
-
       # 여기서만 넣는다. 저장소의 앱 코드와 스토어에 올리는 앱에는 없다.
       # (prebuild 뒤에 넣는다 — 앱의 화면 코드는 다음 단계인 빌드에서 묶인다)
       - name: 촬영용 길잡이 끼우기
@@ -185,23 +180,12 @@ jobs:
         run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
 
       # 앞의 iOS 판에서 펼치기가 안 되면 다음 판으로 넘어간다
-      - name: 사진 찍기 ① 애플 탭바 + 좁은 폭 알림 (일곱 화면)
-        env:
-          SHOW_ARGS: "-lkCompact 1"
+      - name: 스토어 사진 찍기 (바깥 화면 · 펼친 안쪽 화면)
         run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
 
-      - name: 사진 찍기 ② 애플 탭바 그대로 (두 화면)
-        env:
-          GROUP_PREFIX: "plain-"
-          SCREENS: "home:/ mypage:/mypage"
-        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
-
-      - name: 사진 찍기 ③ 우리가 그린 알약 (한 화면)
-        env:
-          SHOW_ARGS: "-lkTabs ours"
-          GROUP_PREFIX: "ours-"
-          SCREENS: "home:/"
-        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
+      # 18회차: 앱을 켜 둔 채로 접고 펴 본다 — 보던 탭이 남는지, 자세마다 탭바가 아래에 그려지는지
+      - name: 켜 둔 채 접고 펴기
+        run: bash .github/scripts/duo-shots.sh livefold "duo" "iPhone Duo" "iOS-27-2"
 
       - name: 사진 크기 정리
         if: always()

@@ -54,25 +54,9 @@ export function useShotRoute(ready: boolean) {
       'w' + Math.round(width) + ' h' + Math.round(height) +
       ' T' + top + ' R' + right + ' B' + bottom + ' L' + left +
       ' tabs=' + (native ? 'apple' : 'ours') + ' at=' + pathname;
-    // 17회차: 시험용 네이티브 조각이 적어 둔 것도 같이 적는다 —
-    // bars=답을 바꾼 클래스 수/iOS 가 물어본 횟수 · compact=좁은 폭을 알린 횟수 · sw=켠 스위치(탭바/좁은 폭)
-    const write = () => {
-      let extra = '';
-      try {
-        extra =
-          ' bars=' + String(Settings.get('lkBarInstalled')) + '/' + String(Settings.get('lkBarAsked')) +
-          ' compact=' + String(Settings.get('lkCompactSet')) +
-          ' sw=' + String(Settings.get('lkTabs') ?? '-') + '/' + String(Settings.get('lkCompact') ?? '-');
-      } catch {
-        // 못 읽으면 뺀다
-      }
-      AsyncStorage.setItem('shot-debug', line + extra).catch(() => {
-        // 못 적어도 앱은 그대로 돈다
-      });
-    };
-    write();
-    const again = setTimeout(write, 6000);
-    return () => clearTimeout(again);
+    AsyncStorage.setItem('shot-debug', line).catch(() => {
+      // 못 적어도 앱은 그대로 돈다
+    });
   }, [width, height, top, right, bottom, left, native, pathname]);
 
   useEffect(() => {
@@ -133,19 +117,7 @@ try {
   );
   layout = addAfter(layout, '  const pathname = usePathname();', `${eol}  useShotRoute(hydrated);`);
 
-  // 17회차: 탭바 방식을 실행할 때 붙이는 말로 바꿔 볼 수 있게 한다 (-lkTabs ours → 우리가 그린 탭바)
-  const TABS = 'src/hooks/useNativeTabs.ts';
-  let tabs = readFileSync(TABS, 'utf8');
-  const tabsEol = tabs.includes('\r\n') ? '\r\n' : '\n';
-  tabs = addAfter(tabs, 'import { Platform', ', Settings');
-  tabs = addAfter(
-    tabs,
-    'export function useNativeTabs() {',
-    tabsEol + "  if (Platform.OS === 'ios' && Settings.get('lkTabs') === 'ours') return false; // 촬영용 (CI 전용)",
-  );
-
   mkdirSync('src/shot', { recursive: true });
-  writeFileSync(TABS, tabs);
   writeFileSync(HOOK, hookSource);
   writeFileSync(LAYOUT, layout);
   process.stdout.write(`촬영용 길잡이를 넣었어요: ${HOOK} 를 만들고 ${LAYOUT} 를 고쳤어요.\n`);

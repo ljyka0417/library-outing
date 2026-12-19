@@ -971,6 +971,49 @@ shot_debug() {
   fi
 }
 
+# cmd_livefold 라벨 기기 런타임 — 18회차: 앱을 켜 둔 채로 접고 펴 본다.
+# 접힌 채로 코스 탭을 연다 → 켜 둔 채로 펼친다 → 돌린다 → 다시 접는다.
+# 볼 것: 앱이 살아 있나 · 보던 탭(at=/course)이 남나 · 탭바가 자세마다 아래에 그려지나 · 옆 안전 영역(R·L)이 0 인가
+cmd_livefold() {
+  local label="$1" name="$2" runtime="$3" udid out T="" tag ok=0
+  udid=$(pick "$name" "$runtime")
+  if [ -z "$udid" ]; then
+    note notice "접고 펴기" "'$name' ($runtime) 시뮬레이터가 없어요."
+    echo "livefold 기기 없음" >> "$STATUS"
+    return 0
+  fi
+  tag="$label-live"
+  if ! xcrun simctl list devices 2>/dev/null | grep "$udid" | grep -q Booted; then boot "$udid"; fi
+  set_pose "$udid" "$tag" closed
+  T="[접힌 상태] ${POSE_HOW:-못 만듦}$NL"
+  show "$udid" "/course"
+  sleep 24
+  snap "$udid" "shots/duo-18-live-1-closed" 1
+  T="${T}1 접힌 채 코스: $(dims shots/duo-18-live-1-closed-d1.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+  set_pose "$udid" "$tag" open
+  if [ -n "$POSE_HOW" ]; then
+    sleep 10
+    snap "$udid" "shots/duo-18-live-2-opened" 3
+    T="${T}2 켜 둔 채 펼침 ($POSE_HOW): $(dims shots/duo-18-live-2-opened-d3.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+    out=$(hinge_a "$udid" orient landscape-left)
+    sleep 10
+    snap "$udid" "shots/duo-18-live-3-turned" 3
+    T="${T}3 돌림 ($out): $(dims shots/duo-18-live-3-turned-d3.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+    hinge_a "$udid" orient portrait >/dev/null 2>&1
+    sleep 6
+    set_pose "$udid" "$tag" closed
+    sleep 10
+    snap "$udid" "shots/duo-18-live-4-folded" 1
+    T="${T}4 다시 접음 (${POSE_HOW:-못 접음}): $(dims shots/duo-18-live-4-folded-d1.png) 앱 $(alive "$udid") · $(shot_debug "$udid")$NL"
+    ok=1
+  else
+    T="${T}펼치지 못함$NL"
+  fi
+  note notice "켜 둔 채 접고 펴기" "$T"
+  echo "livefold 끝=$ok" >> "$STATUS"
+  return 0
+}
+
 # cmd_fixtest 라벨 기기 런타임 — 9회차: 탭바 고침이 듀오에서 통하는지 본다.
 # 고침: 접는 아이폰의 안쪽 화면(창 폭 600 이상)에서는 애플 기본 탭바 대신 우리가 그린 위쪽 탭바를 쓴다.
 #   1) 접힌 채로 홈 — 바깥 화면은 예전처럼 애플 탭바(오른쪽 세로 알약)여야 한다
@@ -1219,6 +1262,7 @@ case "${1:-}" in
   shotverdict) cmd_shotverdict ;;
   tabtest) shift; cmd_tabtest "$@" ;;
   fixtest) shift; cmd_fixtest "$@" ;;
+  livefold) shift; cmd_livefold "$@" ;;
   verdict) shift; cmd_verdict "$@" ;;
   lognote) shift; cmd_lognote "$@" ;;
   *)
