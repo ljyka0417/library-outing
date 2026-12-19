@@ -44,6 +44,8 @@
 #   결과: 세 모양 다 화면 전체 + 탭바 아래. 사용자가 ②(가운데에 모인 탭바 — iOS 가 놓는 그대로)로 정했다.
 # 18회차 (1.0.2 후보 확인): 시험용 조각과 스위치를 다 빼고 **내보낼 코드 그대로** 찍는다
 #   (플러그인 withHorizontalBars 가 만든 조각 그대로). 일곱 화면 · 세 자세 + 앱을 켜 둔 채로 접고 펴기.
+# 19회차 (1.0.2): 셋째 패치 stat-center.patch — 설정 탭 숫자 칸의 글씨가 오른쪽 화살표 때문에 왼쪽으로 치우쳐 있었다.
+#   화살표 자리만큼 왼쪽도 비워 글씨를 숫자와 같은 가운데에 둔다. 사용자가 사진 틀에 넣을 다섯 탭 화면을 이 코드로 다시 찍는다.
 
 name: 아이폰 듀오 스크린샷
 
@@ -99,9 +101,10 @@ jobs:
       # 여기서만 앱 코드에 적용해 빌드한다. 앱 코드에 이미 들어가 있으면(나중에 올린 뒤) 건너뛴다.
       # 16회차: 둘째 패치(1.0.2 시험 — 화면 전체 쓰기 · 아래쪽 탭바)를 그 위에 얹는다. 플러그인과 app.json 이
       # 들어 있어서 prebuild 앞에서 적용한다.
+      # 19회차: 셋째 패치(1.0.2 — 설정 탭 숫자 칸 글씨를 가운데로)를 그 위에 얹는다.
       - name: 고침 적용 (시험용 — 1.0.1 출시 코드 + 1.0.2 시험)
         run: |
-          for P in .github/scripts/duo-tabbar-fix.patch .github/scripts/duo-fullscreen.patch; do
+          for P in .github/scripts/duo-tabbar-fix.patch .github/scripts/duo-fullscreen.patch .github/scripts/stat-center.patch; do
             if [ ! -f "$P" ]; then
               echo "$P 없음 — 건너뛰어요."
             elif git apply --reverse --check "$P" 2>/dev/null; then
