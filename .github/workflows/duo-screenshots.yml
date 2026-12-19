@@ -35,6 +35,12 @@
 #   iOS 에 "세로 막대 안 씀"(preferredVerticalBarBehavior = disabled)을 알리는 조각을 플러그인으로 넣고,
 #   접었을 때도 펼쳤을 때도 우리가 그린 아래쪽 알약 탭바를 쓴다. 플러그인은 prebuild 때 돌므로
 #   패치를 prebuild 앞에서 적용한다. 볼 것: 시계 줄이 가로로 눕는가 · 오른쪽 안전 영역(R)이 0 인가 · 탭바가 아래에 있는가.
+# 17회차 (1.0.2 시험): 우리가 그린 알약이 아니라 **애플 기본 탭바(리퀴드 글래스)** 를 접었을 때도 펼쳤을 때도 아래에 둔다.
+#   한 번 빌드해서 켤 때 붙이는 말로 세 모양을 찍어 견준다 (시험용 조각 LKHorizontalBars.experiment.m · shot-hook):
+#     ① 애플 탭바 + 탭바 틀에 "좁은 폭" 알림 (-lkCompact 1)  — 일곱 화면 · 세 자세   store-*
+#     ② 애플 탭바 그대로                                      — 두 화면 · 세 자세     store-plain-*
+#     ③ 우리가 그린 알약 (-lkTabs ours, 16회차의 모양)         — 한 화면 · 세 자세     store-ours-*
+#   기록의 bars=a/b 는 "답을 바꾼 클래스 수 / iOS 가 물어본 횟수" — b 가 0 이면 iOS 가 그 답을 안 쓴다는 뜻.
 
 name: 아이폰 듀오 스크린샷
 
@@ -115,6 +121,14 @@ jobs:
             exit 1
           }
 
+      # 17회차: 플러그인이 만든 조각을 스위치와 기록이 달린 시험용으로 바꾼다 (이 빌드에서만)
+      - name: 세로 막대 조각을 시험용으로 바꾸기
+        run: |
+          F=$(ls ios/*/LKHorizontalBars.m | head -1)
+          test -n "$F"
+          cp .github/scripts/LKHorizontalBars.experiment.m "$F"
+          echo "바꿨어요: $F"
+
       # 여기서만 넣는다. 저장소의 앱 코드와 스토어에 올리는 앱에는 없다.
       # (prebuild 뒤에 넣는다 — 앱의 화면 코드는 다음 단계인 빌드에서 묶인다)
       - name: 촬영용 길잡이 끼우기
@@ -171,7 +185,22 @@ jobs:
         run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
 
       # 앞의 iOS 판에서 펼치기가 안 되면 다음 판으로 넘어간다
-      - name: 스토어 사진 찍기 (바깥 화면 · 펼친 안쪽 화면)
+      - name: 사진 찍기 ① 애플 탭바 + 좁은 폭 알림 (일곱 화면)
+        env:
+          SHOW_ARGS: "-lkCompact 1"
+        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
+
+      - name: 사진 찍기 ② 애플 탭바 그대로 (두 화면)
+        env:
+          GROUP_PREFIX: "plain-"
+          SCREENS: "home:/ mypage:/mypage"
+        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
+
+      - name: 사진 찍기 ③ 우리가 그린 알약 (한 화면)
+        env:
+          SHOW_ARGS: "-lkTabs ours"
+          GROUP_PREFIX: "ours-"
+          SCREENS: "home:/"
         run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
 
       - name: 사진 크기 정리

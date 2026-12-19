@@ -11,7 +11,7 @@ index e9d6f43..3100c48 100644
          "expo-location",
          {
 diff --git a/app/(tabs)/_layout.tsx b/app/(tabs)/_layout.tsx
-index b725907..fb50d5b 100644
+index b725907..96bd14e 100644
 --- a/app/(tabs)/_layout.tsx
 +++ b/app/(tabs)/_layout.tsx
 @@ -68,7 +68,7 @@ export default function TabsLayout() {
@@ -19,7 +19,7 @@ index b725907..fb50d5b 100644
    useQuickActions();
    // 스위치를 바꾸면 내비게이터가 통째로 바뀐다. 그때 첫 탭(홈)으로 돌아간다.
 -  // 접는 아이폰은 접고 펼 때 바뀐다 — 바깥 화면은 애플 탭바, 안쪽 화면은 우리 탭바 (useNativeTabs 참고).
-+  // 접는 아이폰은 접었을 때도 펼쳤을 때도 우리 탭바(아래쪽 알약)라 접고 펴도 바뀌지 않는다 (useNativeTabs 참고).
++  // 접는 아이폰도 접었을 때나 펼쳤을 때나 애플 탭바라, 접고 펴도 탭 틀이 바뀌지 않는다 (useNativeTabs 참고).
    return useNativeTabs() ? <AppleTabs /> : <OurTabs />;
  }
  
@@ -97,7 +97,7 @@ index 0000000..c147965
 +  });
 +};
 diff --git a/src/hooks/useLayout.ts b/src/hooks/useLayout.ts
-index d911b50..5b1493a 100644
+index d911b50..84adc0a 100644
 --- a/src/hooks/useLayout.ts
 +++ b/src/hooks/useLayout.ts
 @@ -1,5 +1,5 @@
@@ -107,7 +107,7 @@ index d911b50..5b1493a 100644
  
  /**
   * 화면 크기에 따라 달라지는 값들을 한곳에 모은다.
-@@ -64,14 +64,35 @@ const SPLIT = 880;
+@@ -64,14 +64,34 @@ const SPLIT = 880;
  /** 카드 한 장이 이보다 좁아지면 열을 줄인다. 이름이 두 줄로 잘리지 않는 폭이다 */
  const MIN_CARD = 290;
  
@@ -134,9 +134,8 @@ index d911b50..5b1493a 100644
   *   bottom  폰의 아래 떠 있는 알약
   *   tablet  사이드바 ⇄ 위쪽 탭바 (TabletNav)
 + *
-+ * 접는 아이폰은 펼쳐서 폭이 넓어져도 bottom 이다 — 접었을 때와 같은 자리(아래)에 탭바가 있어야
-+ * 접고 펼 때 손이 헤매지 않고, 탭 틀이 바뀌지 않아 보던 탭도 그대로 남는다.
-+ * 넓어진 폭은 본문 배치(열 수 · 목록과 상세 나란히)에만 쓴다.
++ * 접는 아이폰은 펼쳐서 폭이 넓어져도 bottom 이다 — 접었을 때와 같은 자리(아래)에 애플 탭바가 있다
++ * (useNativeTabs 참고). 넓어진 폭은 본문 배치(열 수 · 목록과 상세 나란히)에만 쓴다.
   */
  export function navKind(windowWidth: number): NavKind {
 +  if (isFoldPhone()) return 'bottom';
@@ -144,45 +143,46 @@ index d911b50..5b1493a 100644
  }
  
 diff --git a/src/hooks/useNativeTabs.ts b/src/hooks/useNativeTabs.ts
-index e9c55e5..9d32d60 100644
+index e9c55e5..e89f4fe 100644
 --- a/src/hooks/useNativeTabs.ts
 +++ b/src/hooks/useNativeTabs.ts
-@@ -1,5 +1,5 @@
- import { Platform, useWindowDimensions } from 'react-native';
+@@ -1,5 +1,4 @@
+-import { Platform, useWindowDimensions } from 'react-native';
 -import { navKind } from './useLayout';
-+import { isFoldPhone } from './useLayout';
++import { Platform } from 'react-native';
  
  /**
   * 애플 기본 탭바(NativeTabs)를 쓰고 있는가.
-@@ -14,21 +14,21 @@ import { navKind } from './useLayout';
+@@ -14,21 +13,18 @@ import { navKind } from './useLayout';
   * 모양이라 QR 로 들어온 사람이 보는 화면으로는 맞지 않다.
   */
  const IOS_LIQUID = Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) >= 26;
 -/** 아이패드가 아닌 iOS 기기 — 아이폰. 접는 아이폰(듀오)도 여기 든다 */
 -const IPHONE = Platform.OS === 'ios' && !Platform.isPad;
  
++/*
++ * 접는 아이폰(iPhone Duo)도 다른 아이폰과 똑같이 애플 기본 탭바(리퀴드 글래스)를 쓴다 — 접었을 때도 펼쳤을 때도.
++ *
++ * iOS 27.1 은 접는 아이폰에서 탭바를 화면 오른쪽 세로 띠로 옮기려 하고, 본문은 그만큼 좁아진다.
++ * 그 세로 띠를 쓰지 않겠다고 네이티브 쪽에서 iOS 에 알린다(plugins/withHorizontalBars.js) —
++ * 그래서 탭바가 다른 아이폰처럼 아래에 가로로 놓이고 본문이 화면 전체를 쓴다.
++ *
++ * 1.0.1 에는 그 알림이 없어서 바깥 화면은 오른쪽 세로 띠, 안쪽 화면은 우리가 그린 위쪽 탭바(TabletNav)였다.
++ * (펼친 가로 자세에서 애플 탭바가 자리만 잡히고 그려지지 않았다 — 2026-12-18, iOS 27.2 듀오 시뮬레이터)
++ * 접고 펼 때마다 탭 틀이 통째로 바뀌어 첫 탭으로 돌아가던 것도 같이 없어진다.
++ */
  export function useNativeTabs() {
 -  const { width } = useWindowDimensions();
-+  // 접고 펴면 창 크기가 바뀐다 — 그때 다시 정한다
-+  useWindowDimensions();
-   /*
+-  /*
 -   * 접는 아이폰을 펼친 안쪽 화면(창 폭 600 이상)에서는 애플 기본 탭바를 쓰지 않는다.
-+   * 접는 아이폰(iPhone Duo)에서는 접었을 때도 펼쳤을 때도 애플 기본 탭바를 쓰지 않는다.
-    *
+-   *
 -   * iOS 27 은 접는 아이폰에서 탭바를 화면 오른쪽 세로 띠로 옮긴다. 접힌 바깥 화면과 펼친 세로 자세에서는
 -   * 잘 나오는데, 펼친 가로 자세에서는 탭바 자리만 잡히고 아무것도 그려지지 않았다 — 탭을 옮길 길이 없다.
 -   * (2026-12-18, iOS 27.2 듀오 시뮬레이터. 사이드바로 바뀌기를 끄거나 iOS 에 맡겨도 똑같았다)
 -   * 그래서 안쪽 화면에서는 안드로이드 폴드를 펼쳤을 때처럼 우리가 그린 위쪽 탭바를 쓴다.
-+   * iOS 27 은 접는 아이폰에서 애플 탭바를 화면 오른쪽 세로 띠로 옮기고, 본문은 그만큼 좁아진다.
-+   * 1.0.1 은 바깥 화면에서 그 세로 띠를, 안쪽 화면에서는 위쪽 탭바(TabletNav)를 썼다 — 접고 펼 때마다
-+   * 탭바 자리가 바뀌고, 탭 틀이 통째로 바뀌어 첫 탭으로 돌아갔다.
-+   * (펼친 가로 자세에서는 애플 탭바가 자리만 잡히고 그려지지도 않았다. 2026-12-18, iOS 27.2 듀오 시뮬레이터)
-    *
+-   *
 -   * 일반 아이폰은 세로로 잠겨 있어(app/_layout.tsx) 폭이 600 을 넘지 않고, 아이패드는 여기 들지 않는다.
-+   * 이제 두 화면 모두 우리가 그린 아래쪽 알약(LiquidTabBar)을 쓴다. 본문이 화면 전체를 쓰고 탭바는 늘 아래에 있다.
-+   * 오른쪽 세로 띠 자체를 쓰지 않겠다는 것은 네이티브 쪽에서 iOS 에 알린다 — plugins/withHorizontalBars.js.
-    */
+-   */
 -  if (IPHONE && navKind(width) === 'tablet') return false;
-+  if (isFoldPhone()) return false;
    return IOS_LIQUID;
  }

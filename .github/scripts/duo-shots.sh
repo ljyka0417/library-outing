@@ -798,7 +798,9 @@ show() {
     mkdir -p "$dir"
     printf '%s%s%s' '{"library-outing-store":"{\"state\":{\"hasSeenOnboarding\":true},\"version\":0}","shot-route":"' "$route" '"}' > "$dir/manifest.json"
   fi
-  out=$(limit 90 xcrun simctl launch "$udid" "$BUNDLE_ID" -shotRoute "$route" "$@" 2>&1)
+  # 17회차: SHOW_ARGS — 켤 때 더 붙일 말 (시험용 스위치. 띄어 쓴 낱말마다 따로 넘긴다)
+  # shellcheck disable=SC2086
+  out=$(limit 90 xcrun simctl launch "$udid" "$BUNDLE_ID" -shotRoute "$route" ${SHOW_ARGS:-} "$@" 2>&1)
   rc=$?
   PID=$(printf '%s\n' "$out" | sed -n 's/^.*: \([0-9][0-9]*\)[[:space:]]*$/\1/p' | tail -1)
   LAUNCHED="exit $rc $(printf '%s' "$out" | tail -1 | cut -c1-200)"
@@ -815,7 +817,7 @@ shoot_set() {
     key="${item%%:*}"
     route="${item#*:}"
     n=$((n + 1))
-    f="shots/store-$group-$n-$key"
+    f="shots/store-${GROUP_PREFIX:-}$group-$n-$key"
     show "$udid" "$route"
     sleep 24
     snap "$udid" "$f" "$d"
@@ -828,7 +830,7 @@ shoot_set() {
     T="${T}$n $key ($route) 앱 살아 있나 $(alive "$udid") · $(shot_debug "$udid") · $(read_shots | LC_ALL=en_US.UTF-8 cut -c1-110)$NL"
   done
   SHOT_OK=$ok
-  note notice "$group 사진 $ok / $n 장" "$T"
+  note notice "${GROUP_PREFIX:-}$group 사진 $ok / $n 장 (스위치: ${SHOW_ARGS:-없음})" "$T"
 }
 
 # 접기 도구 둘을 만든다. 못 만들어도 끝까지 간다 (하나만 있어도 된다).
@@ -922,7 +924,7 @@ cmd_shoot() {
     inner_ok=$SHOT_OK
 
     # 4) 기기를 돌려서 안쪽 화면의 다른 방향도 찍는다 (애플은 2007×2853 과 2853×2007 을 둘 다 받는다)
-    before=$(dims "shots/store-inner-1-home-d3.png")
+    before=$(dims "shots/store-${GROUP_PREFIX:-}inner-1-home-d3.png")
     tries=""
     after="$before"
     for turn in "a landscape-left" "devicectl landscapeLeft" "a landscape-right" "devicectl landscapeRight"; do
@@ -954,7 +956,8 @@ cmd_shoot() {
       inner_ok=$SHOT_OK
     fi
   fi
-  echo "shoot outer=$outer_ok inner=$inner_ok turned=$turned_ok 방법=${how:-없음} 런타임=${used:-없음}" >> "$STATUS"
+  # 17회차: GROUP_PREFIX 를 준 덧촬영은 줄 머리가 달라 판정(shotverdict)에 끼지 않는다
+  echo "${GROUP_PREFIX:+extra-$GROUP_PREFIX }shoot outer=$outer_ok inner=$inner_ok turned=$turned_ok 방법=${how:-없음} 런타임=${used:-없음}" >> "$STATUS"
   return 0
 }
 
