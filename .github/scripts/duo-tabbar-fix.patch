@@ -556,10 +556,10 @@ index d22a740..20bb47d 100644
  };
 diff --git a/src/utils/librarySearch.ts b/src/utils/librarySearch.ts
 new file mode 100644
-index 0000000..0895b6d
+index 0000000..24cefbe
 --- /dev/null
 +++ b/src/utils/librarySearch.ts
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,141 @@
 +import { regionName, type Lang } from '@/i18n';
 +import { libText } from '@/i18n/libraryText';
 +import { readableName } from './romanize';
@@ -585,9 +585,9 @@ index 0000000..0895b6d
 +/** 이름에 이 낱말(한글)이 들어 있으면 오른쪽 말로도 찾힌다. 뜻이 분명한 보통 낱말만 둔다 */
 +const NAME_WORDS_RAW: [string, string[]][] = [
 +  ['영어', ['english', '英語', '英语']],
-+  ['어린이', ['children', 'child', 'kids', 'こども', '子ども', '子供', '児童', '儿童', '少儿']],
-+  ['청소년', ['youth', 'teen', 'teens', '青少年']],
-+  ['미술', ['art', '美術', '美术']],
++  ['어린이', ['children', 'childrens', 'child', 'kids', 'こども', '子ども', '子供', '児童', '儿童', '少儿']],
++  ['청소년', ['youth', 'teen', 'teens', 'teenagers', '青少年']],
++  ['미술', ['art', 'arts', '美術', '美术']],
 +  ['음악', ['music', '音楽', '音乐']],
 +  ['과학', ['science', '科学']],
 +  ['문학', ['literature', '文学']],
@@ -597,7 +597,7 @@ index 0000000..0895b6d
 +  ['식물', ['plant', 'plants', 'botanical', '植物']],
 +  ['점자', ['braille', '点字', '盲文']],
 +  ['한옥', ['hanok', '韓屋', '韩屋']],
-+  ['헌책', ['used', 'secondhand', '古本', '旧书']],
++  ['헌책', ['used', 'secondhand', 'books', '古本', '旧书']],
 +  ['숲', ['forest', '森', '森林']],
 +  ['호수', ['lake', '湖']],
 +  ['바다', ['sea', 'beach', 'seaside', '海']],
@@ -609,8 +609,45 @@ index 0000000..0895b6d
 +  ['중앙', ['central', '中央']],
 +  ['작은도서관', ['small', '小さな', '小']],
 +  ['기적의도서관', ['miracle']],
++  // 2026-12-19 — 127곳 이름을 전부 훑어, 뜻이 분명한데 표에 없던 낱말을 더했다
++  ['그림책', ['picture', 'picturebook', 'books', '絵本', '绘本']],
++  ['인문학', ['humanities', '人文']],
++  ['식문화', ['food', 'culture', '食文化', '饮食文化', '文化']],
++  ['문화', ['culture', 'cultural', '文化']],
++  ['가족', ['family', '家族', '家庭']],
++  ['기념', ['memorial', '記念', '纪念']],
++  ['민주', ['democracy', 'democratic', '民主']],
++  ['마을', ['village', '村']],
++  ['정보', ['information', '情報', '信息']],
++  ['생태', ['ecology', 'ecological', '生態', '生态']],
++  ['바닷가', ['beach', 'seaside', 'sea', '海辺', '海边', '海']],
++  ['하늘', ['sky', '空', '天空']],
++  ['별빛', ['starlight', 'star', '星明かり', '星光', '星']],
++  ['별똥별', ['shooting', 'star', 'meteor', '流れ星', '流星']],
++  ['철새', ['birds', 'migratory', '渡り鳥', '候鸟']],
++  ['이야기', ['story', 'stories', '物語', '故事']],
++  ['소리', ['sound', '音', '声音']],
++  ['군립', ['county', '郡立']],
++  ['꿈', ['dream', '夢', '梦']],
 +];
-+const NAME_WORDS = NAME_WORDS_RAW.map(([ko, words]): [string, string[]] => [ko, words.map(squash)]);
++// 긴 낱말부터 견준다 — 「인문학」 속의 「문학」, 「식문화」 속의 「문화」를 따로 세지 않게
++const NAME_WORDS = NAME_WORDS_RAW.map(([ko, words]): [string, string[]] => [ko, words.map(squash)]).sort(
++  (a, b) => b[0].length - a[0].length,
++);
++
++/** 이름 속 낱말을 다른 말로 옮긴 것. 한 번 센 낱말 자리는 지워서, 그 안의 짧은 낱말이 또 걸리지 않게 한다 */
++function wordsOf(name: string): string[] {
++  let rest = name;
++  const out: string[] = [];
++  for (const [ko, words] of NAME_WORDS) {
++    if (!rest.includes(ko)) continue;
++    out.push(...words);
++    rest = rest.split(ko).join(' ');
++  }
++  // "english libraries" 처럼 여럿을 가리키는 말로 쳐도 (이름 표기에는 Library 만 있다)
++  out.push('libraries');
++  return out;
++}
 +
 +interface Hay {
 +  /** 한글 이름 · 로마자 표기 · 지금 화면 말로 보이는 표기 */
@@ -628,7 +665,7 @@ index 0000000..0895b6d
 +  if (!hay) {
 +    const shown = lang === 'ko' || lang === 'en' ? [] : [readableName(name, lang)];
 +    const names = [name, readableName(name, 'en'), ...shown].map(squash).filter(Boolean);
-+    const words = NAME_WORDS.filter(([ko]) => name.includes(ko)).flatMap(([, w]) => w);
++    const words = wordsOf(name);
 +    hay = { names: [...new Set(names)], words };
 +    cache.set(key, hay);
 +  }
