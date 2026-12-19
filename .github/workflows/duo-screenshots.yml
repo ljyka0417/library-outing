@@ -29,6 +29,8 @@
 #   우리가 그린 탭바만 세 자세에서 다 보였다.
 # 9회차: 고침(접는 아이폰의 안쪽 화면에서는 우리 탭바를 쓴다)을 패치로 적용해 듀오에서 확인한다.
 #   스토어 사진을 다시 찍을 때는 7회차의 단계(device · shoot · 판정 둘)를 되살린다 (커밋 7fbeff4).
+# 15회차: 출시 후보 코드(패치 적용)로 스토어 사진을 다시 찍는다 — 낮 시간에, 바깥 7 · 안쪽 세로 7 · 안쪽 가로 7.
+#   7회차 사진은 밤에 찍혀 "운영종료"였고, 그 뒤 고친 것(탭바 · 설정 탭 코스 칸 · 하트 단추)이 안 들어 있었다.
 
 name: 아이폰 듀오 스크린샷
 
@@ -147,8 +149,13 @@ jobs:
 
       # 9회차: 8회차에서 애플 기본 탭바는 어느 방식으로도 펼친 가로 자세에서 안 보였고, 우리가 그린 탭바만 보였다.
       # 고침(안쪽 화면에서는 우리 탭바)을 적용한 앱으로 접고 펴 보고, 안쪽 화면의 일곱 화면을 가로·세로로 찍는다.
-      - name: 고침 확인 (접고 펴기 · 펼친 가로 · 펼친 세로)
-        run: bash .github/scripts/duo-shots.sh fixtest "duo" "iPhone Duo" "iOS-27-2"
+      # 15회차: 고침 확인은 14회차까지 했다. 여기서는 스토어 사진만 찍는다 (7회차의 단계 그대로).
+      - name: 듀오에서 켜 보기
+        run: bash .github/scripts/duo-shots.sh device "duo" "iPhone Duo" "iOS-27-2" inner
+
+      # 앞의 iOS 판에서 펼치기가 안 되면 다음 판으로 넘어간다
+      - name: 스토어 사진 찍기 (바깥 화면 · 펼친 안쪽 화면)
+        run: bash .github/scripts/duo-shots.sh shoot "duo" "iPhone Duo" "iOS-27-2" "iOS-27-1"
 
       - name: 사진 크기 정리
         if: always()
@@ -207,3 +214,9 @@ jobs:
           echo "올렸어요: https://github.com/${GITHUB_REPOSITORY}/tree/duo-shots-out"
           ls -l
 
+      - name: 판정 — 듀오에서 앱이 떠 있었나
+        run: bash .github/scripts/duo-shots.sh verdict "duo"
+
+      - name: 판정 — 바깥·안쪽 사진이 다 찍혔나
+        if: always()
+        run: bash .github/scripts/duo-shots.sh shotverdict
