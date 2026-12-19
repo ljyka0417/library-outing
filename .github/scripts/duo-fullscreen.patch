@@ -1,0 +1,188 @@
+diff --git a/app.json b/app.json
+index e9d6f43..3100c48 100644
+--- a/app.json
++++ b/app.json
+@@ -118,6 +118,7 @@
+         }
+       ],
+       "./plugins/withKeepQuickActionIcons",
++      "./plugins/withHorizontalBars",
+       [
+         "expo-location",
+         {
+diff --git a/app/(tabs)/_layout.tsx b/app/(tabs)/_layout.tsx
+index b725907..fb50d5b 100644
+--- a/app/(tabs)/_layout.tsx
++++ b/app/(tabs)/_layout.tsx
+@@ -68,7 +68,7 @@ export default function TabsLayout() {
+   // 앱 아이콘 길게 누르기 메뉴 — 메뉴 글자를 적고, 누르면 그 화면으로
+   useQuickActions();
+   // 스위치를 바꾸면 내비게이터가 통째로 바뀐다. 그때 첫 탭(홈)으로 돌아간다.
+-  // 접는 아이폰은 접고 펼 때 바뀐다 — 바깥 화면은 애플 탭바, 안쪽 화면은 우리 탭바 (useNativeTabs 참고).
++  // 접는 아이폰은 접었을 때도 펼쳤을 때도 우리 탭바(아래쪽 알약)라 접고 펴도 바뀌지 않는다 (useNativeTabs 참고).
+   return useNativeTabs() ? <AppleTabs /> : <OurTabs />;
+ }
+ 
+@@ -214,6 +214,7 @@ function OurTabs() {
+    * 오른쪽 안전 영역으로 알려 준다. 비우지 않으면 화면 오른쪽 위(언어 단추)가 시계 밑에 깔린다.
+    * 붙여 둔 사이드바는 왼쪽 여백을 스스로 잡는다(TabletSidebar) — 그때는 왼쪽을 여기서 비우지 않는다.
+    * 아이패드는 옆 안전 영역이 0 이라 달라지는 것이 없다.
++   * (1.0.2 부터 접는 아이폰은 이 틀로 오지 않는다 — navKind 가 bottom 을 준다. 옆 안전 영역이 있는 기기가 또 나오면 그대로 맞는다)
+    */
+   const sideLeft = Platform.OS === 'ios' && !docked ? insets.left : 0;
+   const sideRight = Platform.OS === 'ios' ? insets.right : 0;
+diff --git a/plugins/withHorizontalBars.js b/plugins/withHorizontalBars.js
+new file mode 100644
+index 0000000..c147965
+--- /dev/null
++++ b/plugins/withHorizontalBars.js
+@@ -0,0 +1,59 @@
++/**
++ * 접는 아이폰(iPhone Duo)에서 화면 전체를 쓴다 — iOS 가 화면 옆에 세우는 "세로 막대"를 쓰지 않겠다고 알린다.
++ *
++ * 왜 필요한가:
++ *   iOS 27.1 은 접는 아이폰에서 시계와 탭바·머리말 단추를 화면 오른쪽 세로 띠에 모은다. 본문은 그 띠만큼 좁아진다.
++ *   애플이 이것을 끄는 길을 열어 두었다 — 화면(UIViewController)마다 preferredVerticalBarBehavior 로
++ *   "세로 막대 안 씀"(UIVerticalBarBehaviorDisabled)을 돌려주면, 시계 줄이 가로로 눕고 옆 안전 영역이 없어진다.
++ *   https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredverticalbarbehavior
++ *
++ * 하는 일:
++ *   iOS 프로젝트에 작은 Objective-C 파일 하나를 넣는다. 앱이 켜질 때 한 번, 모든 화면이 "세로 막대 안 씀"을
++ *   돌려주게 바꿔 둔다. React Native 의 화면들(react-native-screens · Modal)은 우리가 만든 클래스가 아니라
++ *   하나하나 고칠 수 없어서, 바탕 클래스의 답을 바꾼다.
++ *
++ * 영향: 접는 아이폰만 달라진다. 다른 아이폰과 아이패드에는 세로 막대가 없어 그대로다.
++ *       iOS 27.1 SDK(Xcode 27.1) 보다 옛 것으로 빌드하면 이 파일은 빈 파일처럼 지나간다.
++ *
++ * 같이 봐야 하는 곳: src/hooks/useNativeTabs.ts (접는 아이폰에서는 아래쪽 알약 탭바를 쓴다)
++ */
++const { IOSConfig } = require('expo/config-plugins');
++
++const SOURCE = `// plugins/withHorizontalBars.js 가 만든 파일 — 여기서 고치지 말고 플러그인을 고친다.
++#import <UIKit/UIKit.h>
++#import <objc/runtime.h>
++
++@interface LKHorizontalBars : NSObject
++@end
++
++@implementation LKHorizontalBars
++
+++ (void)load {
++#if defined(__IPHONE_27_1)
++  if (@available(iOS 27.1, *)) {
++    SEL sel = @selector(preferredVerticalBarBehavior);
++    NSArray<Class> *classes = @[ [UIViewController class], [UINavigationController class], [UITabBarController class] ];
++    for (Class cls in classes) {
++      Method method = class_getInstanceMethod(cls, sel);
++      if (method == NULL) {
++        continue;
++      }
++      IMP imp = imp_implementationWithBlock(^UIVerticalBarBehavior(__unused id controller) {
++        return UIVerticalBarBehaviorDisabled;
++      });
++      class_replaceMethod(cls, sel, imp, method_getTypeEncoding(method));
++    }
++  }
++#endif
++}
++
++@end
++`;
++
++module.exports = function withHorizontalBars(config) {
++  return IOSConfig.XcodeProjectFile.withBuildSourceFile(config, {
++    filePath: 'LKHorizontalBars.m',
++    contents: SOURCE,
++    overwrite: true,
++  });
++};
+diff --git a/src/hooks/useLayout.ts b/src/hooks/useLayout.ts
+index d911b50..5b1493a 100644
+--- a/src/hooks/useLayout.ts
++++ b/src/hooks/useLayout.ts
+@@ -1,5 +1,5 @@
+ import { createContext, createElement, useContext, type ReactNode } from 'react';
+-import { Dimensions, useWindowDimensions } from 'react-native';
++import { Dimensions, Platform, useWindowDimensions } from 'react-native';
+ 
+ /**
+  * 화면 크기에 따라 달라지는 값들을 한곳에 모은다.
+@@ -64,14 +64,35 @@ const SPLIT = 880;
+ /** 카드 한 장이 이보다 좁아지면 열을 줄인다. 이름이 두 줄로 잘리지 않는 폭이다 */
+ const MIN_CARD = 290;
+ 
++/**
++ * 접는 아이폰(iPhone Duo)인가.
++ *
++ * 기기 이름을 묻지 않고 화면 모양으로 가른다. 듀오는 바깥 화면(466×678)도 안쪽 화면(669×951)도 짧은 변이
++ * 긴 변의 0.69~0.70 배다. 다른 아이폰은 가장 뭉툭한 SE·8 이 0.56 이고 요즘 것은 0.46 이다.
++ * 아이패드는 여기 들지 않는다 (아이패드는 사이드바 ⇄ 위쪽 탭바 그대로).
++ */
++const FOLD_RATIO = 0.62;
++const squat = ({ width, height }: { width: number; height: number }) =>
++  width > 0 && height > 0 && Math.min(width, height) / Math.max(width, height) > FOLD_RATIO;
++
++export function isFoldPhone(): boolean {
++  if (Platform.OS !== 'ios' || Platform.isPad) return false;
++  return squat(Dimensions.get('screen')) || squat(Dimensions.get('window'));
++}
++
+ export type NavKind = 'bottom' | 'tablet';
+ 
+ /**
+  * 창 폭으로 이동 메뉴를 정한다.
+  *   bottom  폰의 아래 떠 있는 알약
+  *   tablet  사이드바 ⇄ 위쪽 탭바 (TabletNav)
++ *
++ * 접는 아이폰은 펼쳐서 폭이 넓어져도 bottom 이다 — 접었을 때와 같은 자리(아래)에 탭바가 있어야
++ * 접고 펼 때 손이 헤매지 않고, 탭 틀이 바뀌지 않아 보던 탭도 그대로 남는다.
++ * 넓어진 폭은 본문 배치(열 수 · 목록과 상세 나란히)에만 쓴다.
+  */
+ export function navKind(windowWidth: number): NavKind {
++  if (isFoldPhone()) return 'bottom';
+   return windowWidth < TABLET ? 'bottom' : 'tablet';
+ }
+ 
+diff --git a/src/hooks/useNativeTabs.ts b/src/hooks/useNativeTabs.ts
+index e9c55e5..9d32d60 100644
+--- a/src/hooks/useNativeTabs.ts
++++ b/src/hooks/useNativeTabs.ts
+@@ -1,5 +1,5 @@
+ import { Platform, useWindowDimensions } from 'react-native';
+-import { navKind } from './useLayout';
++import { isFoldPhone } from './useLayout';
+ 
+ /**
+  * 애플 기본 탭바(NativeTabs)를 쓰고 있는가.
+@@ -14,21 +14,21 @@ import { navKind } from './useLayout';
+  * 모양이라 QR 로 들어온 사람이 보는 화면으로는 맞지 않다.
+  */
+ const IOS_LIQUID = Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) >= 26;
+-/** 아이패드가 아닌 iOS 기기 — 아이폰. 접는 아이폰(듀오)도 여기 든다 */
+-const IPHONE = Platform.OS === 'ios' && !Platform.isPad;
+ 
+ export function useNativeTabs() {
+-  const { width } = useWindowDimensions();
++  // 접고 펴면 창 크기가 바뀐다 — 그때 다시 정한다
++  useWindowDimensions();
+   /*
+-   * 접는 아이폰을 펼친 안쪽 화면(창 폭 600 이상)에서는 애플 기본 탭바를 쓰지 않는다.
++   * 접는 아이폰(iPhone Duo)에서는 접었을 때도 펼쳤을 때도 애플 기본 탭바를 쓰지 않는다.
+    *
+-   * iOS 27 은 접는 아이폰에서 탭바를 화면 오른쪽 세로 띠로 옮긴다. 접힌 바깥 화면과 펼친 세로 자세에서는
+-   * 잘 나오는데, 펼친 가로 자세에서는 탭바 자리만 잡히고 아무것도 그려지지 않았다 — 탭을 옮길 길이 없다.
+-   * (2026-12-18, iOS 27.2 듀오 시뮬레이터. 사이드바로 바뀌기를 끄거나 iOS 에 맡겨도 똑같았다)
+-   * 그래서 안쪽 화면에서는 안드로이드 폴드를 펼쳤을 때처럼 우리가 그린 위쪽 탭바를 쓴다.
++   * iOS 27 은 접는 아이폰에서 애플 탭바를 화면 오른쪽 세로 띠로 옮기고, 본문은 그만큼 좁아진다.
++   * 1.0.1 은 바깥 화면에서 그 세로 띠를, 안쪽 화면에서는 위쪽 탭바(TabletNav)를 썼다 — 접고 펼 때마다
++   * 탭바 자리가 바뀌고, 탭 틀이 통째로 바뀌어 첫 탭으로 돌아갔다.
++   * (펼친 가로 자세에서는 애플 탭바가 자리만 잡히고 그려지지도 않았다. 2026-12-18, iOS 27.2 듀오 시뮬레이터)
+    *
+-   * 일반 아이폰은 세로로 잠겨 있어(app/_layout.tsx) 폭이 600 을 넘지 않고, 아이패드는 여기 들지 않는다.
++   * 이제 두 화면 모두 우리가 그린 아래쪽 알약(LiquidTabBar)을 쓴다. 본문이 화면 전체를 쓰고 탭바는 늘 아래에 있다.
++   * 오른쪽 세로 띠 자체를 쓰지 않겠다는 것은 네이티브 쪽에서 iOS 에 알린다 — plugins/withHorizontalBars.js.
+    */
+-  if (IPHONE && navKind(width) === 'tablet') return false;
++  if (isFoldPhone()) return false;
+   return IOS_LIQUID;
+ }

@@ -31,6 +31,10 @@
 #   스토어 사진을 다시 찍을 때는 7회차의 단계(device · shoot · 판정 둘)를 되살린다 (커밋 7fbeff4).
 # 15회차: 출시 후보 코드(패치 적용)로 스토어 사진을 다시 찍는다 — 낮 시간에, 바깥 7 · 안쪽 세로 7 · 안쪽 가로 7.
 #   7회차 사진은 밤에 찍혀 "운영종료"였고, 그 뒤 고친 것(탭바 · 설정 탭 코스 칸 · 하트 단추)이 안 들어 있었다.
+# 16회차 (1.0.2 시험): 접는 아이폰에서 화면 전체를 쓰고 탭바를 아래에 둔다 — duo-fullscreen.patch.
+#   iOS 에 "세로 막대 안 씀"(preferredVerticalBarBehavior = disabled)을 알리는 조각을 플러그인으로 넣고,
+#   접었을 때도 펼쳤을 때도 우리가 그린 아래쪽 알약 탭바를 쓴다. 플러그인은 prebuild 때 돌므로
+#   패치를 prebuild 앞에서 적용한다. 볼 것: 시계 줄이 가로로 눕는가 · 오른쪽 안전 영역(R)이 0 인가 · 탭바가 아래에 있는가.
 
 name: 아이폰 듀오 스크린샷
 
@@ -82,6 +86,25 @@ jobs:
       - name: 패키지 설치
         run: npm ci
 
+      # 9회차: 탭바 고침을 시험한다. 고침은 아직 저장소의 앱 코드에 없고 패치 파일로만 있다 —
+      # 여기서만 앱 코드에 적용해 빌드한다. 앱 코드에 이미 들어가 있으면(나중에 올린 뒤) 건너뛴다.
+      # 16회차: 둘째 패치(1.0.2 시험 — 화면 전체 쓰기 · 아래쪽 탭바)를 그 위에 얹는다. 플러그인과 app.json 이
+      # 들어 있어서 prebuild 앞에서 적용한다.
+      - name: 고침 적용 (시험용 — 1.0.1 출시 코드 + 1.0.2 시험)
+        run: |
+          for P in .github/scripts/duo-tabbar-fix.patch .github/scripts/duo-fullscreen.patch; do
+            if [ ! -f "$P" ]; then
+              echo "$P 없음 — 건너뛰어요."
+            elif git apply --reverse --check "$P" 2>/dev/null; then
+              echo "$P 이미 들어가 있어요 — 건너뛰어요."
+            else
+              git apply --check "$P"
+              git apply "$P"
+              echo "$P 적용했어요."
+            fi
+          done
+          git status --short -- app src plugins app.json
+
       - name: iOS 프로젝트 만들기 (prebuild)
         env:
           CI: "1"
@@ -91,22 +114,6 @@ jobs:
             bash .github/scripts/duo-shots.sh lognote "prebuild 실패" shots/prebuild.log
             exit 1
           }
-
-      # 9회차: 탭바 고침을 시험한다. 고침은 아직 저장소의 앱 코드에 없고 패치 파일로만 있다 —
-      # 여기서만 앱 코드에 적용해 빌드한다. 앱 코드에 이미 들어가 있으면(나중에 올린 뒤) 건너뛴다.
-      - name: 탭바 고침 적용 (시험용)
-        run: |
-          P=.github/scripts/duo-tabbar-fix.patch
-          if [ ! -f "$P" ]; then
-            echo "패치 파일이 없어요 — 저장소의 앱 코드 그대로 빌드해요."
-          elif git apply --reverse --check "$P" 2>/dev/null; then
-            echo "이미 들어가 있어요 — 건너뛰어요."
-          else
-            git apply --check "$P"
-            git apply "$P"
-            echo "적용했어요:"
-            git diff --stat -- app src
-          fi
 
       # 여기서만 넣는다. 저장소의 앱 코드와 스토어에 올리는 앱에는 없다.
       # (prebuild 뒤에 넣는다 — 앱의 화면 코드는 다음 단계인 빌드에서 묶인다)
@@ -139,6 +146,16 @@ jobs:
           APP=$(find build/Build/Products/Release-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
           test -n "$APP"
           echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+
+      # 16회차: "세로 막대 안 씀" 조각이 실제로 앱에 들어갔는지 본다.
+      # (Xcode 가 27.1 보다 옛 것이면 그 조각은 빈 채로 지나간다 — 그러면 글자가 0 번 나온다)
+      - name: 세로 막대 끄는 조각이 앱에 들어갔나
+        run: |
+          ls ios/*/LKHorizontalBars.m || echo "소스 파일이 없어요"
+          BIN="$APP_PATH/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")"
+          N=$(strings -a "$BIN" | grep -c "preferredVerticalBarBehavior" || true)
+          M=$(strings -a "$BIN" | grep -c "LKHorizontalBars" || true)
+          echo "::notice title=세로 막대 끄는 조각::앱 안에 preferredVerticalBarBehavior $N 번 · LKHorizontalBars $M 번 (0 이면 안 들어간 것)"
 
       # 여기부터는 무엇이 실패해도 끝까지 가고, 알아낸 것을 주석(annotation)으로 남긴다 — 주석은 누구나 볼 수 있다.
       - name: 준비 (글자 읽기 도구 · 빌드한 앱 상태)
