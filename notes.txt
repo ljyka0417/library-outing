@@ -1,0 +1,217 @@
+== [notice] 빌드한 앱 ==
+경로 build/Build/Products/Release-iphonesimulator/app.app
+실행 파일 app — Mach-O 64-bit executable arm64
+버전 1.0.1 / 가장 낮은 iOS 16.4 / SDK iphonesimulator27.1 / Xcode 2710
+패키지 expo 57.0.34 / expo-modules-core 57.0.26 / expo-build-properties 57.0.24 / expo-router 57.0.32 / react-native 0.86.3
+아이콘 메뉴 보정(patches/) — 들어간 곳 4 곳 (4 곳이어야 한다)
+새 화면 방식(UIScene) 설정 — Info.plist 의 UIApplicationSceneManifest: Dict { UIApplicationSupportsMultipleScenes = false UISceneConfigurations = Dict { UIWindowSceneSessionRoleApplication = Array { Dict { UISceneDelegateClassName = EXExpoAppSceneDelegate UISceneConfigurationName = Default Configuration } } } } 
+새 화면 방식(UIScene) 코드 — AppDelegate 에 ExpoReactNativeFactoryProvider 1 곳 / 예전 방식 창 만들기 0 곳
+화면 방향 Array { UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight } 
+main.jsbundle 6392797 바이트 / 프레임워크 ExpoFileSystem.framework ExpoFont.framework ExpoLocation.framework ExpoModulesCore.framework ExpoModulesJSI.framework ExpoModulesWorklets.framework hermesvm.framework React.framework ReactNativeDependencies.framework 
+서명 Executable=/Users/runner/work/library-outing/library-outing/build/Build/Products/Release-iphonesimulator/app.app/app Identifier=app Format=app bundle with Mach-O thin (arm64) CodeDirectory v=20400 size=136348 flags=0x20002(adhoc,linker-signed) hashes=4258+0 location=embedded Signature=adhoc Info.plist=not bound 
+아이폰 시뮬레이터 -- iOS 27.0 -- iPhone 18 Pro (60A4A74A-640F-4600-ABC5-2D85354622DE) (Shutdown) iPhone 18 Pro Max (F009E434-8C1E-4D9B-B5D1-8995E032D0AB) (Shutdown) iPhone 17e (FEE5AA99-E41B-40E7-94AA-3E9AAFF2632B) (Shutdown) iPhone Air (B883A340-82CD-4A04-82B4-3E4F736D7CE5) (Shutdown) iPhone 17 (67A19394-84B0-410F-B0E3-A58B4380B622) (Shutdown) -- iOS 27.1 -- iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9) (Shutdown) -- iOS 27.2 -- iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Shutdown) iPhone 17e (E0512A00-C77B-4564-9BF2-EE24E6EBFC23) (Shutdown) iPhone Air (148FB4DA-67C9-427F-9871-08BCB3F2B4B4) (Shutdown) iPhone 17 (05C22DCA-6EC8-42A1-8643-809849D2E8EC) (Shutdown) iPhone 18 Pro (F852F897-E237-4
+
+== [notice] 접기 도구 A (시뮬레이터 안에서) ==
+만들었어요 — IOKit 을 링크해서
+Mach-O 64-bit executable arm64
+경고 0 개
+
+== [notice] 접기 도구 B (맥에서) ==
+만들었어요
+Mach-O 64-bit executable arm64
+경고 0 개
+
+== [notice] 깔려 있는 Xcode ==
+/Applications/Xcode_27.0.0.app /Applications/Xcode_27.0.app /Applications/Xcode_27.1.0.app /Applications/Xcode_27.1.app /Applications/Xcode_27.2.0.app /Applications/Xcode_27.2.app /Applications/Xcode_27.3_Release_Candidate.app /Applications/Xcode_27.3.0.app /Applications/Xcode_27.3.app /Applications/Xcode_27.app /Applications/Xcode.app 
+지금 쓰는 것 /Applications/Xcode_27.1.app/Contents/Developer — Xcode 27.1 Build version 27A9275 
+Xcode 안의 앱 
+촬영용 길잡이 — 앱 묶음 안에 shot-route 글자 1 줄 (0 이면 길잡이가 안 들어간 것)
+
+== [notice] duo 결과 ==
+기기 iPhone Duo / iOS-27-2 / 76F23A9A-4125-41F1-BB30-303F85A79E46
+설치 exit 0 
+실행 exit 0 com.libraryouting.app: 29348
+앱이 살아 있나 — 3초 뒤 예 / 10초 뒤 예 / 22초 뒤 예
+[처음 켠 화면]
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+duo-1-first-d1.png [1398x2034, 밝기 234/255] (빠른 방식, 영어만) 9:41 | 74L-1"171 | oFL41 LF- | 010 | 711 EFLI- AI•OII O | AI 7FOI 7F7JFO? | (IIEEd &AILIFOI 01
+duo-1-first-d3.png [2007x2853, 밝기 0/255] (빠른 방식, 영어만) (글자 없음)
+앱이 만든 파일 28 개 / 앱 저장소 폴더 있음
+[첫 안내를 건너뛰고 다시 켠 화면] 실행 exit 0 com.libraryouting.app: 29849 / 앱이 살아 있나 예
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+duo-2-home-d1.png [1398x2034, 밝기 239/255] (빠른 방식, 영어만) 9:41 | OFLaoFA4101 | AILIFD4 Aioa XAII, 74AH | tIlAIIU4AI &= | xtIlAIID4AI | xO LFOII [IF"- | ap #A410 | 11
+duo-2-home-d3.png [2007x2853, 밝기 0/255] (빠른 방식, 영어만) (글자 없음)
+
+
+== [notice] duo 로그 ==
+화면 방식(scene)을 말하는 줄
+2026-12-20 00:22:05.185 Df SpringBoard[27952:11edc] [preflight:PreflightSceneExtension] sceneID:com.libraryouting.app-default: returning requiresPreflight FALSE as there's no highestPriorityPreflightSource
+2026-12-20 00:22:09.155 Df SpringBoard[27952:11edc] [com.apple.SpringBoard:HostedScenePolicy] Hosting assertion requested for sceneID:com.libraryouting.app-default (valid: YES) with policy Default, reason: SBSwitcherController
+2026-12-20 00:22:09.223 Df runningboardd[27955:13573] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.libraryouting.app((null))>:29849](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.libraryouting.app-default) from originator [osservice<com.apple.SpringBoard>:27952] with descripti
+2026-12-20 00:22:09.223 Df runningboardd[27955:13573] [com.apple.runningboard:ttl] Assertion 27955-27952-5676 (target:[app<com.libraryouting.app((null))>:29849](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.libraryouting.app-default)) will be created as active
+죽음·오류와 관련된 줄
+2026-12-20 00:22:12.504 E  app[29849:1459c] [com.apple.UIKit:Assert] <compose failure [shared UUID]>
+2026-12-20 00:22:12.760 E  app[29849:1459c] [com.apple.UIKit:Assert] <compose failure [shared UUID]>
+2026-12-20 00:22:12.762 E  app[29849:1459c] [com.apple.UIKit:Assert] <compose failure [shared UUID]>
+2026-12-20 00:22:13.548 Df runningboardd[27955:12664] [com.apple.runningboard:ttl] Invalidating assertion 27955-29849-5682 (target:[app<com.libraryouting.app((null))>:29849]) from originator [app<com.libraryouting.app((null))>:298
+2026-12-20 00:22:15.076 Df runningboardd[27955:11f6f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.libraryouting.app((null))>:29849] from originator [app<com.libraryouting.app((null))>:29849] with descriptio
+2026-12-20 00:22:15.076 Df runningboardd[27955:11f6f] [com.apple.runningboard:ttl] Assertion 27955-29849-5686 (target:[app<com.libraryouting.app((null))>:29849]) will be created as inactive as start-time-defining assertions exist
+2026-12-20 00:22:16.109 Df runningboardd[27955:13209] [com.apple.runningboard:ttl] Invalidating assertion 27955-29849-5686 (target:[app<com.libraryouting.app((null))>:29849]) from originator [app<com.libraryouting.app((null))>:298
+2026-12-20 00:22:16.259 Df runningboardd[27955:12664] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.libraryouting.app((null))>:29849] from originator [app<com.libraryouting.app((null))>:29849] with descriptio
+2026-12-20 00:22:16.259 Df runningboardd[27955:12664] [com.apple.runningboard:ttl] Assertion 27955-29849-5688 (target:[app<com.libraryouting.app((null))>:29849]) will be created as inactive as start-time-defining assertions exist
+2026-12-20 00:22:17.275 Df runningboardd[27955:12664] [com.apple.runningboard:ttl] Invalidating assertion 27955-29849-5688 (target:[app<com.libraryouting.app((null))>:29849]) from originator [app<com.libraryouting.app((null))>:298
+앱이 찍은 글자의 끝
+() is written to STDERR
+W1220 00:21:26.517275 1801875456 ReactInstance.cpp:267] ReactInstance: evaluateJavaScript() with JS bundle
+I1220 00:21:27.121115 1801875456 UIManagerBinding.cpp:143] instanceHandle is null, event of type topLayout will be dropped
+I1220 00:21:27.121299 1801875456 UIManagerBinding.cpp:143] instanceHandle is null, event of type topLayout will be dropped
+I1220 00:21:27.121403 1801875456 UIManagerBinding.cpp:143] instanceHandle is null, event of type topLayout will be dropped
+
+== [notice] duo 화면 목록 ==
+Port:
+    Class: Unknown
+    Port Identifier: com.apple.display.captureservice
+    Power state: On
+Port:
+    Class: Display
+    Port Identifier: com.apple.framebuffer.display
+    Power state: On
+    Display class: 1
+Port:
+    Class: Display
+    Port Identifier: com.apple.framebuffer.display
+    Power state: On
+    Display class: 1
+Port:
+    Class: Display
+    Port Identifier: com.apple.framebuffer.display
+    Power state: On
+    Display class: 0
+    IOSurface port:
+        size               = 23006592
+        Pixel size casting = Yes
+Port:
+    Class: Display
+    Port Identifier: com.apple.framebuffer.display
+    Power state: On
+    Display class: 1
+Port:
+    Class: Display
+    Port Identifier: com.apple.framebuffer.display
+    Power state: On
+    Display class: 0
+    IOSurface port:
+        size               = 11455488
+        Pixel size casting = Yes
+Port:
+    Class: DisplayAdapter
+    Port Identifier: com.apple.framebuffer.server
+    Power state: On
+    Creatable Screen Properties:
+    Connected Screens:
+        Screen ID: 1
+        Screen Type: Integrated
+        Pixel Size: {1398, 2034}
+        Preferred UI Scale: 3
+        UI Orientation: Portrait
+        Screen ID: 2
+        Screen Type: TVOut
+        Pixel Size: {720, 480}
+        Preferred UI Scale: 1
+        Screen ID: 3
+        Screen Type: Integrated
+        Pixel Size: {2007, 2853}
+        Preferred UI Scale: 3
+        UI Orientation: Portrait
+        Screen ID: 4
+        Screen Type: CarPlay
+        Pixel Size: {720, 480}
+        Preferred UI Scale: 1
+        Screen ID: 5
+        Screen Type: Scene
+        Pixel Size: {7680, 4320}
+        Preferred UI Scale: 3
+Port:
+    Class: Accelerator
+    Port Identifier: com.apple.accelerator.metal
+    Power state: On
+Port:
+    Class: Accelerator
+    Port Identifier: com.apple.accelerator.iosurface
+
+== [notice] duo-iOS-27-2 접힌 상태 ==
+결과: 처음부터 그 상태
+처음: 바깥 켜짐 예 (밝기 239, 1398x2034) / 안쪽 켜짐 아니오 (밝기 -1, x) / 각도 0
+
+
+== [notice] outer 사진 7 / 7 장 (스위치: -AppleLanguages (ko-KR) -AppleLocale ko_KR) ==
+1 home (/) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/ · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-1-home-d1.png [1398x2034, 밝기 239/255] (빠른 방식, 영어만) 9:41 | OFLaoFA4101 | AILIFD4 Aioa XAII, 74AH | 
+2 chat (/chat) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/chat · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-2-chat-d1.png [1398x2034, 밝기 243/255] (빠른 방식, 영어만) 9:41 | 0101111 | OHoii CF71127 | EFoHO | O OFI 
+3 nearby (/nearby) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/nearby · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-3-nearby-d1.png [1398x2034, 밝기 227/255] (빠른 방식, 영어만) 9:41 | AILIF 74AH | IF74 5km . 3. | 7421 | 16
+4 course (/course) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/course · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-4-course-d1.png [1398x2034, 밝기 244/255] (빠른 방식, 영어만) 9:41 | (y L EAIIFOIIAI *° | oF7JIO? | OIIA4 7
+5 mypage (/mypage) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/mypage · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-5-mypage-d1.png [1398x2034, 밝기 245/255] (빠른 방식, 영어만) 9:41 | O AHLH71 LF- | 1010401& 71g= 0171710II
+6 library (/library/national-library) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/library\/national-library · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-6-library-d1.png [1398x2034, 밝기 219/255] (빠른 방식, 영어만) 9:41 | HCtIF | 09:00 - 18:00 | rJ tllAIIU4AI
+7 search (/search) 앱 살아 있나 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/search · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-outer-7-search-d1.png [1398x2034, 밝기 239/255] (빠른 방식, 영어만) 74AH | 9:41 | AI 74AH | AILIFD4 Aioa XAII 74A
+
+
+== [notice] duo-iOS-27-2 펼치기 ==
+결과: 방법 a
+처음: 바깥 켜짐 예 (밝기 239, 1398x2034) / 안쪽 켜짐 아니오 (밝기 0, 2007x2853) / 각도 0
+[방법 a] 보냄 (sweep)  (각도 0 → 180)
+  6초 더 기다린 뒤: 바깥 켜짐 아니오 (밝기 0, 1398x2034) / 안쪽 켜짐 예 (밝기 239, 2007x2853) / 각도 180
+화면 상태(devicectl): LCD#1 주화면=true 켜짐=false 불빛=off 방향=rot0 크기=[1398,2034] / LCD-1#3 주화면=false 켜짐=true 불빛=activeOn 방향=rot0 크기=[2007,2853]
+
+== [notice] inner 사진 7 / 7 장 (스위치: -AppleLanguages (ko-KR) -AppleLocale ko_KR) ==
+1 home (/) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/ · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-1-home-d3.png [2853x2007, 밝기 241/255] (빠른 방식, 영어만) 9:41 | A-ILIFD4 Aioa XAII, &AI 74AH | irJ | tIl
+2 chat (/chat) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/chat · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-2-chat-d3.png [2853x2007, 밝기 245/255] (빠른 방식, 영어만) 9:41 | 0 |011741 È(11*7 | | OHoii CF71127. | CF
+3 nearby (/nearby) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/nearby · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-3-nearby-d3.png [2853x2007, 밝기 226/255] (빠른 방식, 영어만) 9:41 | i/ | nu | IF7a 5km . &A-I | 74al | /7 
+4 course (/course) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/course · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-4-course-d3.png [2853x2007, 밝기 246/255] (빠른 방식, 영어만) 9:41 | (yL | FOIIAI *klFoF7JFO? | OIIA-17F7JF
+5 mypage (/mypage) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/mypage · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-5-mypage-d3.png [2853x2007, 밝기 246/255] (빠른 방식, 영어만) 9:41 | O AHLH71 LF-0141 | 1010401& 71&0 01717
+6 library (/library/national-library) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/library\/national-library · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-6-library-d3.png [2853x2007, 밝기 229/255] (빠른 방식, 영어만) 9:41 | <alXOF&Al&lF | 09:00 - 18:00 | tl | '
+7 search (/search) 앱 살아 있나 예 · w951 h669 T82 R0 B34 L0 tabs=apple at=\/search · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-7-search-d3.png [2853x2007, 밝기 195/255] (빠른 방식, 영어만) 74AH | 9:41 | AI 74AH | A-ILIFD4 Aioa XAII 74
+
+
+== [notice] duo-iOS-27-2 기기 돌리기 ==
+돌리기 전 안쪽 사진 2853x2007
+[a landscape-left] 보냄 (orient)  → 2007x2853
+
+
+== [notice] inner-turned 사진 7 / 7 장 (스위치: -AppleLanguages (ko-KR) -AppleLocale ko_KR) ==
+1 home (/) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/ · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-1-home-d3.png [2007x2853, 밝기 232/255] (빠른 방식, 영어만) 9:41 | 114 | A-ILIFD4 Aioa XAdl, &A-174A
+2 chat (/chat) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/chat · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-2-chat-d3.png [2007x2853, 밝기 245/255] (빠른 방식, 영어만) 9:41 | 0 |011741 È(11*7 | | OHoii CF7112
+3 nearby (/nearby) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/nearby · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-3-nearby-d3.png [2007x2853, 밝기 227/255] (빠른 방식, 영어만) ??IEILY | 9:41 | IF74 5km . &A-I | 74a
+4 course (/course) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/course · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-4-course-d3.png [2007x2853, 밝기 247/255] (빠른 방식, 영어만) 9:41 | (y L EAI IFOIIA4 *EIFtF7?FO? | 
+5 mypage (/mypage) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/mypage · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-5-mypage-d3.png [2007x2853, 밝기 246/255] (빠른 방식, 영어만) 9:41 | O AHLH71 LF- | 7010401& 71&0 01
+6 library (/library/national-library) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/library\/national-library · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-6-library-d3.png [2007x2853, 밝기 214/255] (빠른 방식, 영어만) 9:41 | , I I | 11 | IjII7F | o]11 | 2
+7 search (/search) 앱 살아 있나 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/search · IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+store-inner-turned-7-search-d3.png [2007x2853, 밝기 239/255] (빠른 방식, 영어만) 74AH | 9:41 | AI 74AH | AILIFD4 Aioa X
+
+
+== [notice] 켜 둔 채 접고 펴기 ==
+[접힌 상태] 방법 a
+1 접힌 채 코스: 1398x2034 앱 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/course
+2 켜 둔 채 펼침 (방법 a): 2007x2853 앱 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/course
+3 돌림 (보냄 (orient) ): 2007x2853 앱 예 · w669 h951 T82 R0 B34 L0 tabs=apple at=\/course
+4 다시 접음 (방법 a): 1398x2034 앱 예 · w466 h678 T82 R0 B34 L0 tabs=apple at=\/course
+
+

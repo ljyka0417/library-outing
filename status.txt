@@ -1,0 +1,3 @@
+duo 처음=예 홈=예
+shoot outer=7 inner=7 turned=7 방법=방법 a 런타임=iOS-27-2
+livefold 끝=1
