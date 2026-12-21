@@ -1,6 +1,6 @@
 import React, { useState, type ReactNode } from 'react';
-import { StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Platform, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
 import { SafeAreaView as ControllerSafeAreaView } from 'react-native-screens/experimental';
 import { LayoutWidth, navKind } from '@/hooks/useLayout';
@@ -10,6 +10,15 @@ import { currentScheme, themedStyles } from '@/theme';
 
 /** 애플 탭바(폰)가 홈 인디케이터 위로 차지하는 높이 — 알약과 그 아래위 틈 */
 const NATIVE_BAR = 50;
+
+/**
+ * 우리 탭바를 쓸 때 옆으로 비울 안전 영역 (iOS 만).
+ *
+ * 접는 아이폰을 펼쳐 가로로 들면 iOS 27 이 시계와 뒤로 가기 단추를 화면 오른쪽 세로 띠로 옮긴다.
+ * 탭 바깥 화면(검색)이 그 밑으로 들어가지 않게 옆도 비운다. 그 밖의 iOS 기기는 이 값이 0 이라
+ * 달라지는 것이 없고, 안드로이드·웹은 예전 그대로 위쪽만 비운다.
+ */
+const SIDE_EDGES: Edge[] = Platform.OS === 'ios' ? ['left', 'right'] : [];
 
 /**
  * 화면 끝까지 깔기(bleed). 폰에서 애플 탭바를 쓸 때만 켜진다.
@@ -108,7 +117,11 @@ export function TabScreen({
 
   if (!native) {
     return (
-      <SafeAreaView style={style} edges={underHeader ? [] : ['top']} pointerEvents={overlay ? 'box-none' : 'auto'}>
+      <SafeAreaView
+        style={style}
+        edges={underHeader ? SIDE_EDGES : ['top', ...SIDE_EDGES]}
+        pointerEvents={overlay ? 'box-none' : 'auto'}
+      >
         {/* 한 겹 더 — 안전 영역은 padding 이라, 바로 안의 position:absolute 는 그걸 무시하고
             상태 표시줄 밑으로 올라간다(안드로이드 내 주변 제목이 시계와 겹쳤다) */}
         <View style={styles.fill} pointerEvents={overlay ? 'box-none' : 'auto'}>

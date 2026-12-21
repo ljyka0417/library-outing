@@ -838,7 +838,7 @@ const en: Messages = {
   'my.taglineSub': 'Your records stay on this device, no sign-in needed',
   'my.statFavorites': 'Saved',
   'my.statVisits': 'Visits',
-  'my.statRecent': 'Recently viewed',
+  'my.statRecent': 'Recent',
   'rec.title': "My records",
   'rec.visitSummary': "{times} visits · {places} libraries",
   'rec.timesThatDay': "{n} times this day",

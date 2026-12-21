@@ -16,6 +16,7 @@ import { useLayout, navKind } from '@/hooks/useLayout';
 import { useT, type MessageKey } from '@/i18n';
 import { libText } from '@/i18n/libraryText';
 import { distanceMeters } from '@/utils/geo';
+import { matchesLibrary } from '@/utils/librarySearch';
 import { searchPlaces, type Place } from '@/api/place';
 import { formatDistance, isOpenNow, walkingMinutes } from '@/utils/openingHours';
 import { categoryColors, colors, radius, shadow, spacing, typography, themedStyles } from '@/theme';
@@ -34,6 +35,11 @@ type Perm = 'unknown' | 'ask' | 'denied' | 'granted' | 'off';
 const LIBS = MOCK_LIBRARIES.filter((l) => l.coords);
 /** 이 안이면 걸어서 몇 분, 밖이면 거리만 */
 const WALKABLE = 3000;
+/**
+ * 안드로이드 — "위치 정확도를 켤까요?" 시스템 창을 사람이 닫았거나 기기 설정이 안 맞아서 위치 요청이 거절된 적이 있는지.
+ * 한 번 거절됐으면 앱을 다시 켤 때까지는 그 창을 다시 띄우지 않고 GPS 만으로 따라간다.
+ */
+let settingsDialogRefused = false;
 
 export default function NearbyScreen() {
   const router = useRouter();
@@ -75,13 +81,9 @@ export default function NearbyScreen() {
     };
   }, [query]);
   const libHits = useMemo(() => {
-    const q = query.replace(/\s+/g, '').toLowerCase();
-    if (!q) return [];
-    return LIBS.filter((l) =>
-      [l.name, libText(l.name, lang), l.region.sido, l.region.sigungu ?? ''].some((v) =>
-        v.replace(/\s+/g, '').toLowerCase().includes(q)
-      )
-    ).slice(0, 5);
+    if (!query.trim()) return [];
+    // 한글 이름뿐 아니라 화면에 보이는 로마자 표기, "english" 같은 낱말로도 찾힌다 (utils/librarySearch)
+    return LIBS.filter((l) => matchesLibrary(l, query, lang)).slice(0, 5);
   }, [query, lang]);
   const centeredOnce = useRef(false);
   /*
@@ -102,7 +104,9 @@ export default function NearbyScreen() {
    */
   const checkPerm = useCallback(async () => {
     if (!(await Location.hasServicesEnabledAsync().catch(() => true))) return setPerm('off');
-    const p = await Location.getForegroundPermissionsAsync();
+    // 권한을 못 읽으면 그대로 둔다 (다음에 앱이 앞으로 올 때 다시 본다) — 받아 주는 곳 없는 오류로 남기지 않는다
+    const p = await Location.getForegroundPermissionsAsync().catch(() => null);
+    if (!p) return;
     setPerm(p.granted ? 'granted' : p.canAskAgain ? 'ask' : 'denied');
   }, []);
   useEffect(() => {
@@ -146,11 +150,28 @@ export default function NearbyScreen() {
        * 안 와서 화면이 빈 채로 있었다(안드로이드 가상 폰에서 봤다). 마지막으로 알던 자리를 먼저 쓴다.
        */
       void Location.getLastKnownPositionAsync().then(got).catch(() => {});
-      // 걸으며 따라가도 어색하지 않게 10m 마다 (이 화면을 보는 동안만 켜져 있다)
-      void Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 10 }, got).then((s) => {
-        if (alive) sub = s;
-        else s.remove();
-      });
+      /*
+       * 걸으며 따라가도 어색하지 않게 10m 마다 (이 화면을 보는 동안만 켜져 있다).
+       *
+       * 안드로이드는 기기의 "위치 정확도"(와이파이·기지국으로 위치 찾기)가 꺼져 있으면 켜겠느냐고 시스템 창으로 묻고,
+       * 사람이 닫으면 요청을 통째로 거절한다. 예전에는 그 거절을 받아 주는 곳이 없어서 그 뒤로 위치가 끝내 안 잡혔다.
+       * 거절되면 그 창 없이 GPS 만으로 다시 따라간다. ("와이파이 없이 데이터로 쓸 때 가끔 오류"라는 제보를 보고 찾은
+       * 빈틈이다 — 그 오류가 바로 이것이었는지는 실제 폰에서 확인하지 못했다. 2026-12-18)
+       */
+      const watch = (ask: boolean) =>
+        Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 10, mayShowUserSettingsDialog: ask }, got);
+      const started = settingsDialogRefused
+        ? watch(false)
+        : watch(true).catch(() => {
+            settingsDialogRefused = true;
+            return watch(false);
+          });
+      void started
+        .then((s) => {
+          if (alive) sub = s;
+          else s.remove();
+        })
+        .catch(() => {});
       return () => {
         alive = false;
         sub?.remove();

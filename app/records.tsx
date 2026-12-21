@@ -14,12 +14,13 @@ import type { Library } from '@/types';
 import { useFavoriteToggle } from '@/components/FavoritePopup';
 
 /**
- * 내 기록 — 설정 탭의 숫자 세 칸(즐겨찾기 · 방문 기록 · 최근 본 곳)을 누르면 열린다.
+ * 내 기록 — 설정 탭의 숫자 네 칸(즐겨찾기 · 방문 기록 · 최근 본 곳 · 코스)을 누르면 열린다.
  * 누른 칸이 처음 보이는 목록이고, 위쪽 단추로 오간다. 기록은 이 기기에만 있다.
  *
  *   즐겨찾기   하트를 누른 도서관 (여기서 하트를 다시 누르면 빠진다)
  *   방문 기록  "여기 다녀왔어요" 를 누른 날짜별로. 같은 날 같은 곳을 여러 번 눌렀으면 한 번만 보이고 횟수를 적는다
  *   최근 본 곳 도서관 화면을 연 차례 (최근 것부터)
+ *   코스       오늘의 나들이에서 저장한 코스 (누르면 코스 화면으로)
  */
 type Tab = 'favorites' | 'visits' | 'recent' | 'courses';
 const TABS: Tab[] = ['favorites', 'visits', 'recent', 'courses'];
@@ -93,7 +94,7 @@ export default function RecordsScreen() {
       <Stack.Screen options={{ title: t('rec.title') }} />
       <ScrollView style={styles.safe} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={[styles.inner, centered(layout, true), { paddingHorizontal: layout.gutter }]}>
-          {/* 세 목록 사이를 오가는 단추 */}
+          {/* 네 목록 사이를 오가는 단추 */}
           <View style={styles.segment}>
             {TABS.map((k) => {
               const on = k === tab;

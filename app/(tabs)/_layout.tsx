@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, router } from 'expo-router';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
@@ -67,6 +68,7 @@ export default function TabsLayout() {
   // 앱 아이콘 길게 누르기 메뉴 — 메뉴 글자를 적고, 누르면 그 화면으로
   useQuickActions();
   // 스위치를 바꾸면 내비게이터가 통째로 바뀐다. 그때 첫 탭(홈)으로 돌아간다.
+  // 접는 아이폰은 접고 펼 때 바뀐다 — 바깥 화면은 애플 탭바, 안쪽 화면은 우리 탭바 (useNativeTabs 참고).
   return useNativeTabs() ? <AppleTabs /> : <OurTabs />;
 }
 
@@ -140,6 +142,7 @@ function AppleTabs() {
 function OurTabs() {
   const { t } = useT();
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   // 설정에서 「동작 줄이기」를 켠 사람에게는 넘어가는 효과를 주지 않는다
   const reduceMotion = useReducedMotion();
   const nav = navKind(width);
@@ -205,29 +208,47 @@ function OurTabs() {
   if (nav === 'bottom') return tabs;
 
   /*
+   * 옆 안전 영역 (iOS).
+   *
+   * 접는 아이폰을 펼쳐 가로로 들면 iOS 27 이 시계·배터리를 화면 오른쪽 세로 띠로 옮기고, 그 폭을
+   * 오른쪽 안전 영역으로 알려 준다. 비우지 않으면 화면 오른쪽 위(언어 단추)가 시계 밑에 깔린다.
+   * 붙여 둔 사이드바는 왼쪽 여백을 스스로 잡는다(TabletSidebar) — 그때는 왼쪽을 여기서 비우지 않는다.
+   * 아이패드는 옆 안전 영역이 0 이라 달라지는 것이 없다.
+   */
+  const sideLeft = Platform.OS === 'ios' && !docked ? insets.left : 0;
+  const sideRight = Platform.OS === 'ios' ? insets.right : 0;
+
+  /*
    * 사이드바가 붙어 있으면 그만큼 화면이 쓸 폭이 준다. 그 폭을 LayoutWidth 로
    * 알려 준다. 알려 주지 않으면 화면들이 창 전체 폭을 믿고 사이드바 밑으로 파고든다.
    * 덮어 띄울 때와 위쪽 탭바일 때는 창 전체를 쓴다.
    */
   return (
-    <View style={[styles.frame, docked && styles.frameRow]}>
-      {docked ? <TabletSidebar onToggle={() => setOpenChoice(false)} /> : null}
+    <View style={[styles.safe, { paddingLeft: sideLeft, paddingRight: sideRight }]}>
+      <View style={[styles.frame, docked && styles.frameRow]}>
+        {docked ? <TabletSidebar onToggle={() => setOpenChoice(false)} /> : null}
 
-      <TopOverlayContext.Provider value={docked ? 0 : topH}>
-        <LayoutWidth width={docked ? width - SIDEBAR_WIDTH : width}>
-          <View style={styles.content}>{tabs}</View>
-        </LayoutWidth>
-      </TopOverlayContext.Provider>
+        <TopOverlayContext.Provider value={docked ? 0 : topH}>
+          <LayoutWidth width={(docked ? width - SIDEBAR_WIDTH : width) - sideLeft - sideRight}>
+            <View style={styles.content}>{tabs}</View>
+          </LayoutWidth>
+        </TopOverlayContext.Provider>
 
-      {/* 위쪽 탭바는 본문 **위에** 떠 있다 — 나중에 그려야 위에 온다 */}
-      {docked ? null : <TabletTopBar onToggle={() => setOpenChoice(true)} onHeight={setTopH} />}
+        {/* 위쪽 탭바는 본문 **위에** 떠 있다 — 나중에 그려야 위에 온다 */}
+        {docked ? null : <TabletTopBar onToggle={() => setOpenChoice(true)} onHeight={setTopH} />}
 
-      {overlay ? <TabletSidebarOverlay onClose={() => setOpenChoice(false)} /> : null}
+        {overlay ? <TabletSidebarOverlay onClose={() => setOpenChoice(false)} /> : null}
+      </View>
     </View>
   );
 }
 
 const styles = themedStyles(() => ({
+  // 옆 안전 영역을 비우는 바깥 틀 — 비운 자리에도 화면 바탕색이 깔린다
+  safe: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   frame: {
     flex: 1,
     backgroundColor: colors.background,

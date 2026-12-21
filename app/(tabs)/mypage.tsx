@@ -22,7 +22,7 @@ import { libText } from '@/i18n/libraryText';
 import { colors, radius, spacing, typography, themedStyles } from '@/theme';
 
 export default function MyPageScreen() {
-  const { favorites, visits, recentLibraryIds, resetAll } = useAppStore();
+  const { favorites, visits, recentLibraryIds, courses, resetAll } = useAppStore();
   const { data } = useAsync(() => libraryApi.list(), [], { cacheKey: 'all-libraries' });
   const tabPad = useTabBarPadding();
   const bleed = useBleed();
@@ -83,6 +83,9 @@ export default function MyPageScreen() {
           <Stat label={t('my.statVisits')} value={visits.length} onPress={() => router.push('/records?tab=visits')} />
           <View style={styles.statDivider} />
           <Stat label={t('my.statRecent')} value={recentLibraryIds.length} onPress={() => router.push('/records?tab=recent')} />
+          <View style={styles.statDivider} />
+          {/* 저장한 코스 — 예전에는 여기 칸이 없어서 다른 칸을 눌러 「내 기록」에 들어가야 코스가 보였다 */}
+          <Stat label={t('rec.courses')} value={courses.length} onPress={() => router.push('/records?tab=courses')} />
         </View>
 
         {visitedNames.length > 0 ? (
@@ -218,7 +221,8 @@ function Stat({ label, value, onPress }: { label: string; value: number; onPress
     >
       <Text style={styles.statValue}>{value}</Text>
       <View style={styles.statLabelRow}>
-        <Text style={styles.statLabel}>{label}</Text>
+        {/* 네 칸이라 좁다 — 긴 말(영어)은 한 줄에서 조금 줄여 넣는다 */}
+        <Text style={styles.statLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label}</Text>
         <Ionicons name="chevron-forward" size={11} color={colors.textMuted} />
       </View>
     </Pressable>
@@ -270,10 +274,10 @@ const styles = themedStyles(() => ({
     borderColor: colors.border,
     paddingVertical: spacing.lg,
   },
-  stat: { flex: 1, alignItems: 'center', gap: 2 },
+  stat: { flex: 1, minWidth: 0, alignItems: 'center', gap: 2, paddingHorizontal: 4 },
   statValue: { ...typography.h2, color: colors.primary },
-  statLabel: { ...typography.tiny, color: colors.textSub },
-  statLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  statLabel: { ...typography.tiny, color: colors.textSub, flexShrink: 1 },
+  statLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 2, maxWidth: '100%' },
   statDivider: { width: 1, backgroundColor: colors.divider, marginVertical: spacing.xs },
 
   card: {

@@ -30,6 +30,6 @@ export function appSchemeUrl(libraryId: string): string {
  * 웹 랜딩은 이 앱 저장소 밖(별도 정적 사이트)에 두는 것을 전제로 한다.
  */
 export const STORE_LINKS = {
-  ios: 'https://apps.apple.com/kr/app/idAPPLE_APP_ID', // TODO: 앱 등록 후 교체
+  ios: 'https://apps.apple.com/kr/app/id6819382520',
   android: 'https://play.google.com/store/apps/details?id=com.libraryouting.app',
 };

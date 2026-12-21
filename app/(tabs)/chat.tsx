@@ -57,6 +57,22 @@ const askedTexts = (list: Message[]) => list.filter((m) => m.role === 'user').ma
 /* 인사말은 화면에서 t('chat.greeting') 으로 갈아 끼운다. 말을 바꾸면
    그 자리에서 같이 바뀌어야 하기 때문이다. 여기 text 는 쓰이지 않으므로
    도서관 수도 적지 않는다 — 목록이 바뀌면 곧바로 거짓말이 된다. */
+/**
+ * 지금까지의 대화 — 앱이 켜져 있는 동안만 화면 밖에 들고 있는다 (기기에 저장하지 않는다. 앱을 끄면 사라진다).
+ *
+ * 탭 화면은 보통 한 번 만들어지면 그대로 살아 있지만, 통째로 새로 만들어질 때가 있다:
+ * 접는 아이폰을 접고 펼 때(탭바 종류가 바뀐다 — hooks/useNativeTabs), 밝은·어두운 화면 모드가 바뀔 때(app/_layout.tsx).
+ * 그때마다 대화가 인사말로 돌아가지 않게 여기서 다시 꺼내 쓴다.
+ */
+let keptMessages: Message[] | null = null;
+
+/** 새로 만들어진 화면이 이어 갈 대화. 답을 기다리던 중에 화면이 바뀌어 답을 못 받은 마지막 질문은 뺀다 */
+const restoreMessages = (): Message[] => {
+  if (!keptMessages || keptMessages.length === 0) return [GREETING];
+  const last = keptMessages[keptMessages.length - 1];
+  return last.role === 'user' ? keptMessages.slice(0, -1) : keptMessages;
+};
+
 const GREETING: Message = {
   id: 'greeting',
   role: 'dalgomi',
@@ -91,7 +107,7 @@ export default function ChatScreen() {
   // 담으면 "즐겨찾기에 담았어요" 창이 뜬다 (FavoritePopup)
   const toggleFavorite = useFavoriteToggle();
 
-  const [messages, setMessages] = useState<Message[]>([GREETING]);
+  const [messages, setMessages] = useState<Message[]>(restoreMessages);
   const [input, setInput] = useState('');
   const [thinking, setThinking] = useState(false);
 
@@ -136,6 +152,7 @@ export default function ChatScreen() {
   const langRef = useRef(lang);
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
+  keptMessages = messages;
 
   useEffect(() => {
     if (langRef.current === lang) return;

@@ -14,6 +14,7 @@ import { useT, type MessageKey } from '@/i18n';
 import { libText } from '@/i18n/libraryText';
 import { useAppStore, type CourseStop, type SavedCourse } from '@/store/useAppStore';
 import { distanceMeters } from '@/utils/geo';
+import { matchesLibrary } from '@/utils/librarySearch';
 import { formatDistance, walkingMinutes } from '@/utils/openingHours';
 import { openKakaoMap } from '@/utils/mapLinks';
 import { categoryColors, colors, radius, spacing, typography, themedStyles } from '@/theme';
@@ -120,11 +121,9 @@ export function CourseFlow({
   }, [library?.id]);
 
   const libChoices = useMemo(() => {
-    const q = query.replace(/\s+/g, '').toLowerCase();
-    if (q) {
-      return COURSE_LIBS.filter((l) =>
-        [l.name, libText(l.name, lang), l.region.sido, l.region.sigungu ?? ''].some((v) => v.replace(/\s+/g, '').toLowerCase().includes(q))
-      ).slice(0, 10);
+    if (query.trim()) {
+      // 한글 이름뿐 아니라 화면에 보이는 로마자 표기, "english" 같은 낱말로도 찾힌다 (utils/librarySearch)
+      return COURSE_LIBS.filter((l) => matchesLibrary(l, query, lang)).slice(0, 10);
     }
     // 위치를 알면 전부 가까운 순 (즐겨찾기는 줄에 표시만). 모르면 즐겨찾기·최근 본 곳을 앞에
     if (me) return [...COURSE_LIBS].sort((a, b) => distanceMeters(me, a.coords!) - distanceMeters(me, b.coords!)).slice(0, 10);

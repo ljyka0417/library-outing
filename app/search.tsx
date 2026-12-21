@@ -9,8 +9,8 @@ import { BookSearchPane } from '@/components/BookSearchPane';
 import { loanLookupEnabled } from '@/api/loanStatus';
 import { Chip, ChipRow, EmptyState } from '@/components/common';
 import { CATEGORIES, CATEGORY_MAP, SIDO_LIST } from '@/data/categories';
-import { regionName, useT, type MessageKey } from '@/i18n';
-import { libText } from '@/i18n/libraryText';
+import { regionName, translate, useT, type MessageKey } from '@/i18n';
+import { nameRank, regionMatch, squash } from '@/utils/librarySearch';
 import { libraryApi } from '@/api/libraryApi';
 import { useAsync } from '@/hooks/useAsync';
 import { useAppStore } from '@/store/useAppStore';
@@ -91,25 +91,24 @@ export default function SearchScreen() {
 
   const results = useMemo(() => {
     const list = data ?? [];
-    const q = keyword.trim().toLowerCase();
+    const q = squash(keyword);
     /*
      * 검색어가 있으면 가까운 것부터 — 이름 > 지역 > 주제 > 주소.
      * 걸러내기만 하면 "대구" 에 주소가 「해운대구」인 부산 도서관이 대구도서관보다 먼저 나왔다.
-     * 영어·일본어·중국어로 보는 사람도 찾을 수 있게 그 말로 옮긴 이름·지역·주제도 본다.
-     * 영어 이름("Daegu", "Seoul Library")은 어느 화면 언어에서든 찾힌다 — 한국어 화면으로 둔 외국인도 있다.
+     * 영어·일본어·중국어로 보는 사람도 찾을 수 있게 그 말로 옮긴 지역·주제도 본다.
+     * 영어로 친 것("Daegu", "Seoul Library", "english")은 어느 화면 언어에서든 찾힌다 — 한국어 화면으로 둔 외국인도 있다.
+     * 이름은 카드에 보이는 로마자 표기와 이름 속 낱말까지 견준다 (utils/librarySearch).
      */
-    const langs = lang === 'en' ? (['en'] as const) : ([lang, 'en'] as const);
     const rank = (lib: Library): number => {
       if (!q) return 0;
-      const has = (...xs: (string | undefined)[]) => xs.some((x) => x?.toLowerCase().includes(q));
-      const names = [lib.name, ...langs.map((l) => libText(lib.name, l))].map((n) => n.toLowerCase());
-      if (names.some((n) => n.startsWith(q))) return 1;
-      if (names.some((n) => n.includes(q))) return 2;
-      if (has(lib.region.sido, ...langs.map((l) => regionName(l, lib.region.sido)))) return 3;
-      if (has(lib.region.sigungu, ...langs.map((l) => libText(lib.region.sigungu, l)))) return 4;
-      const cats = lib.categories.map((c) => t(`cat.${c}` as MessageKey));
-      if (has(...cats, ...lib.categories.map((c) => CATEGORY_MAP[c]?.name), lib.specialty)) return 5;
-      if (has(lib.address)) return 6;
+      const byName = nameRank(lib.name, keyword, lang); // 1 이름이 그 말로 시작 · 2 이름에 들어 있음 · 3 이름 속 낱말
+      if (byName) return byName;
+      const region = regionMatch(lib, keyword, lang);
+      if (region) return region === 'sido' ? 4 : 5;
+      const has = (...xs: (string | undefined)[]) => xs.some((x) => !!x && squash(x).includes(q));
+      const cats = lib.categories.flatMap((c) => [t(`cat.${c}` as MessageKey), translate('en', `cat.${c}` as MessageKey), CATEGORY_MAP[c]?.name]);
+      if (has(...cats, lib.specialty)) return 6;
+      if (has(lib.address)) return 7;
       return -1;
     };
     return list

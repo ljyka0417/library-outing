@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -66,7 +66,7 @@ function booksHeading(first: Book, library: Library, lang: Lang) {
 }
 
 /** 이 폭부터 사진과 정보를 옆으로 나란히 둔다 */
-const TWO_COLUMN = 900;
+export const TWO_COLUMN = 900;
 /** 두 단 사이 */
 const COLUMN_GAP = 28;
 
@@ -484,7 +484,10 @@ export const LibraryDetail = memo(function LibraryDetail({
 
   /* ── 두 단 배치 ───────────────────────────────────────────── */
   if (wide) {
-    const inner = layout.maxContentWidth - gutter * 2;
+    // 옆 안전 영역 — 다른 화면 옆 칸에 끼워 넣은 것(embedded)은 그 화면이 이미 비워 두었다
+    const sideLeft = !embedded && Platform.OS === 'ios' ? insets.left : 0;
+    const sideRight = !embedded && Platform.OS === 'ios' ? insets.right : 0;
+    const inner = layout.maxContentWidth - gutter * 2 - sideLeft - sideRight;
     const left = Math.round(inner * 0.46);
 
     return (
@@ -495,7 +498,13 @@ export const LibraryDetail = memo(function LibraryDetail({
               style={[
                 styles.wideTop,
                 {
-                  paddingHorizontal: gutter,
+                  /*
+                   * 접는 아이폰을 펼친 가로 자세에서는 iOS 가 시계와 뒤로 가기 단추를 화면 오른쪽 세로 띠에 둔다.
+                   * 그 띠만큼 옆을 비우지 않으면 맨 위 오른쪽의 하트 단추가 뒤로 가기 단추 밑에 깔린다
+                   * (2026-12-18, iOS 27.2 듀오 시뮬레이터 사진으로 확인). 다른 기기는 옆 안전 영역이 0 이라 그대로다.
+                   */
+                  paddingLeft: gutter + sideLeft,
+                  paddingRight: gutter + sideRight,
                   // 전체 화면일 때는 투명한 머리글(뒤로 가기) 밑으로 들어가지 않게 내린다
                   paddingTop: embedded ? spacing.xl : insets.top + 56,
                   gap: COLUMN_GAP,
