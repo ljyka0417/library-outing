@@ -34,9 +34,9 @@ const SITE = process.env.SITE_URL || 'https://ljyka0417.github.io/library-outing
 const BUNDLE_ID = 'com.libraryouting.app';
 const APP_SCHEME = 'libraryapp';
 
-/** 스토어 링크 — 앱 등록 후 실제 ID 로 교체 */
+/** 스토어 링크 — 애플 2026-10-10, 구글 2026-10-28 출시 */
 const STORE = {
-  ios: 'https://apps.apple.com/kr/app/idAPPLE_APP_ID',
+  ios: 'https://apps.apple.com/kr/app/id6819382520',
   android: `https://play.google.com/store/apps/details?id=${BUNDLE_ID}`,
 };
 
